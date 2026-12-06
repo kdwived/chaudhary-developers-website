@@ -1,0 +1,5009 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chaudhary Developers — We Make Homes</title>
+  <meta name="description" content="Luxury real estate showcase by Chaudhary Developers — We Make Homes. Call +91 99539 03512." />
+  <meta property="og:title" content="Chaudhary Developers — We Make Homes" />
+  <meta property="og:description" content="Luxury real estate showcase by Chaudhary Developers — We Make Homes. Call +91 99539 03512." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    @font-face {
+      font-family: 'Poppins';
+      font-style: normal;
+      font-weight: 300;
+      font-display: swap;
+      src: url('https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLDz8Z1xlFQ.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Poppins';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('https://fonts.gstatic.com/s/poppins/v24/pxiEyp8kv8JHgFVrJJfecg.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Poppins';
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: url('https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLGT9Z1xlFQ.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Poppins';
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: url('https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLEj6Z1xlFQ.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Pinyon Script';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('https://fonts.gstatic.com/s/pinyonscript/v24/6xKpdSJbL9-e9LuoeQiDRQR8WOXaOg.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Outfit';
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+      src: url('https://fonts.gstatic.com/s/outfit/v15/QGYvz_MVcBeNP4NJtEtq.woff2') format('woff2');
+    }
+
+    :root {
+      --bg-primary: #F8F5EF;
+      --bg-secondary: #F0E9DF;
+      --surface-card: #FFFFFF;
+      --brown-primary: #493329;
+      --brown-secondary: #705448;
+      --brown-dark: #38251F;
+      --gold: #F39800;
+      --gold-soft: #E7B66A;
+      --text-primary: #38251F;
+      --text-secondary: #75665D;
+      --border: #E5DACE;
+      --bg-muted: #EAE1D5;
+
+      --sky: #493329;
+      --room: #38251F;
+      --brown: #38251F;
+      --muted: #75665D;
+      --s: 1;
+      --travel: 340vh;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+    }
+
+    html, body {
+      background: #F8F5EF;
+      color: #38251F;
+      font-family: 'Poppins', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid #F39800;
+      outline-offset: 2px;
+    }
+
+    /* Header navigation */
+    header.nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 0;
+      z-index: 20;
+      opacity: 0;
+      pointer-events: none;
+      will-change: opacity;
+    }
+
+    header.nav > * {
+      position: absolute;
+      pointer-events: auto;
+      z-index: 1;
+    }
+
+    header.nav::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: calc(114px * var(--s));
+      background: linear-gradient(to bottom, rgba(56, 37, 31, 0.88) 0%, rgba(56, 37, 31, 0.52) 68%, transparent 100%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 0;
+      transition: opacity 0.25s ease, background 0.25s ease;
+    }
+
+    body.phone header.nav::before {
+      height: 148px;
+    }
+
+    header.nav.scrolled::before {
+      opacity: 0;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.98);
+      border: 1px solid #E5DACE;
+      border-radius: calc(12px * var(--s));
+      padding: calc(5px * var(--s)) calc(12px * var(--s));
+      box-shadow: 0 calc(4px * var(--s)) calc(18px * var(--s)) rgba(56, 37, 31, 0.24);
+      line-height: 1;
+    }
+
+    .logo img {
+      display: block;
+      height: calc(50px * var(--s));
+      width: auto;
+      object-fit: contain;
+    }
+
+    body.phone .logo {
+      border-radius: calc(10px * var(--s));
+      padding: calc(4px * var(--s)) calc(9px * var(--s));
+    }
+
+    body.phone .logo img {
+      height: calc(38px * var(--s));
+    }
+
+    nav.pill {
+      display: flex;
+      align-items: center;
+      padding: calc(5px * var(--s));
+      gap: calc(4px * var(--s));
+      border-radius: 999px;
+      background: rgba(56, 37, 31, 0.62);
+      border: 1px solid rgba(243, 152, 0, 0.42);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      white-space: nowrap;
+      transition: background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    header.nav.scrolled nav.pill {
+      background: rgba(73, 51, 41, 0.94);
+      border-color: rgba(243, 152, 0, 0.5);
+      box-shadow: 0 8px 24px rgba(56, 37, 31, 0.16);
+    }
+
+    nav.pill a {
+      font-weight: 400;
+      font-size: max(11px, calc(15px * var(--s)));
+      padding: calc(10px * var(--s)) calc(20px * var(--s));
+      line-height: 1.1;
+      border-radius: 999px;
+      white-space: nowrap;
+      color: #F8F5EF;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    nav.pill a:hover:not(.active) {
+      color: #E7B66A;
+    }
+
+    nav.pill a.active {
+      background: #FFFFFF;
+      color: #38251F;
+      font-weight: 500;
+    }
+
+    .lang {
+      display: inline-flex;
+      align-items: center;
+      gap: calc(8px * var(--s));
+      font-weight: 400;
+      font-size: max(11px, calc(15px * var(--s)));
+      line-height: 1.1;
+      white-space: nowrap;
+      color: #F8F5EF;
+      padding: calc(7px * var(--s)) calc(13px * var(--s));
+      border-radius: 999px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .lang svg {
+      width: max(16px, calc(24px * var(--s)));
+      height: max(16px, calc(24px * var(--s)));
+      flex-shrink: 0;
+      display: block;
+      stroke: #F8F5EF;
+      transition: stroke 0.25s ease;
+    }
+
+    header.nav.scrolled .lang {
+      color: #38251F;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.96);
+      border-color: #E5DACE;
+      box-shadow: 0 calc(4px * var(--s)) calc(16px * var(--s)) rgba(56, 37, 31, 0.14);
+    }
+
+    header.nav.scrolled .lang svg {
+      stroke: #38251F;
+    }
+
+    .callnow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: calc(6px * var(--s));
+      background: linear-gradient(135deg, #F39800 0%, #E7B66A 100%);
+      color: #38251F;
+      font-weight: 600;
+      font-size: max(11px, calc(14px * var(--s)));
+      letter-spacing: 0.03em;
+      padding: calc(12px * var(--s)) calc(21px * var(--s));
+      line-height: 1.1;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 calc(6px * var(--s)) calc(20px * var(--s)) rgba(56, 37, 31, 0.24);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .callnow:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 calc(8px * var(--s)) calc(24px * var(--s)) rgba(243, 152, 0, 0.42);
+      filter: brightness(1.05);
+    }
+
+    body.phone nav.pill a {
+      font-size: max(11.5px, calc(12px * var(--s)));
+      padding: calc(8px * var(--s)) max(9px, calc(11px * var(--s)));
+    }
+
+    /* Scroll story stage */
+    main#story {
+      position: relative;
+      width: 100%;
+      height: calc(100vh + var(--travel));
+      height: calc(100svh + var(--travel));
+    }
+
+    div.stage {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      overflow: hidden;
+      background: var(--sky);
+    }
+
+    /* Transformed layers */
+    #view,
+    #head,
+    #tower,
+    #script,
+    #room,
+    #build,
+    #para,
+    .card {
+      position: absolute;
+      left: 0;
+      top: 0;
+      transform-origin: 0 0;
+      will-change: transform;
+    }
+
+    #view {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Warm chocolate -> amber brown -> golden sunlight -> off-white horizon sky */
+    .sky {
+      position: absolute;
+      left: 0;
+      top: 0;
+      background: linear-gradient(
+        to bottom,
+        rgb(56, 37, 31) 0%,
+        rgb(65, 44, 36) 36%,
+        rgb(73, 51, 41) 42%,
+        rgb(92, 66, 54) 47%,
+        rgb(112, 84, 72) 52%,
+        rgb(142, 102, 76) 57%,
+        rgb(176, 128, 82) 62%,
+        rgb(208, 154, 92) 67%,
+        rgb(231, 182, 106) 72%,
+        rgb(240, 214, 166) 76.5%,
+        rgb(248, 245, 239) 81%
+      );
+      pointer-events: none;
+    }
+
+    #heroImg,
+    #heroVid {
+      position: absolute;
+      left: 0;
+      top: 0;
+      display: block;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 61%, rgba(56, 37, 31, 1) 66.5%);
+      mask-image: linear-gradient(to bottom, transparent 61%, rgba(56, 37, 31, 1) 66.5%);
+      filter: sepia(0.72) hue-rotate(-14deg) saturate(1.18) brightness(0.92) contrast(1.06);
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    #heroVid {
+      object-fit: fill;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    #heroVid.on {
+      opacity: 1;
+    }
+
+    #head {
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    #word {
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-weight: 330;
+      color: #F8F5EF;
+      line-height: 1;
+      letter-spacing: 0;
+      white-space: nowrap;
+      transform-origin: 0 0;
+      user-select: none;
+      text-shadow: 0 4px 28px rgba(56, 37, 31, 0.36);
+    }
+
+    #tower {
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    #tower img {
+      position: absolute;
+      left: 0;
+      top: 0;
+      display: block;
+      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2048 1360'%3E%3Cdefs%3E%3Cfilter id='b' x='-60%25' y='-100%25' width='220%25' height='300%25'%3E%3CfeGaussianBlur stdDeviation='9'/%3E%3C/filter%3E%3C/defs%3E%3Cellipse cx='1024' cy='322' rx='40' ry='22' fill='white' filter='url(%23b)'/%3E%3Cpolygon points='978,1222 986,1150 990,700 994,420 990,340 994,316 1054,316 1058,340 1062,420 1065,1000 1068,1200 1074,1222' fill='white'/%3E%3C/svg%3E");
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2048 1360'%3E%3Cdefs%3E%3Cfilter id='b' x='-60%25' y='-100%25' width='220%25' height='300%25'%3E%3CfeGaussianBlur stdDeviation='9'/%3E%3C/filter%3E%3C/defs%3E%3Cellipse cx='1024' cy='322' rx='40' ry='22' fill='white' filter='url(%23b)'/%3E%3Cpolygon points='978,1222 986,1150 990,700 994,420 990,340 994,316 1054,316 1058,340 1062,420 1065,1000 1068,1200 1074,1222' fill='white'/%3E%3C/svg%3E");
+      -webkit-mask-size: 100% 100%;
+      mask-size: 100% 100%;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      filter: sepia(0.72) hue-rotate(-14deg) saturate(1.22) brightness(0.94) contrast(1.06);
+      pointer-events: none;
+    }
+
+    #script {
+      font-family: 'Pinyon Script', cursive;
+      font-weight: 400;
+      color: #F39800;
+      line-height: 1;
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      opacity: 0;
+      text-shadow: 0 2px 18px rgba(56, 37, 31, 0.42);
+    }
+
+    .shade {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 36%;
+      background: linear-gradient(to top, rgba(56, 37, 31, 0.84), transparent);
+      pointer-events: none;
+      display: none;
+      opacity: 0;
+      will-change: opacity;
+    }
+
+    body.phone .shade {
+      display: block;
+    }
+
+    /* Room layer — warm deep chocolate architectural tones (zero pure black) */
+    #room {
+      pointer-events: none;
+      background: linear-gradient(to bottom, transparent 75%, #493329 75%);
+      visibility: hidden;
+    }
+
+    #room::before {
+      content: '';
+      position: absolute;
+      left: -1200px;
+      right: -1200px;
+      bottom: 100%;
+      height: 1200px;
+      background: #38251F;
+      pointer-events: none;
+    }
+
+    #room::after {
+      content: '';
+      position: absolute;
+      left: -1200px;
+      right: -1200px;
+      top: 100%;
+      height: 2200px;
+      background: linear-gradient(#493329, #38251F 900px, #38251F);
+      pointer-events: none;
+    }
+
+    #room .ext {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1200px;
+      background: linear-gradient(#38251F, #493329 58%, #493329 61%, #38251F);
+      pointer-events: none;
+    }
+
+    #room .ext-l {
+      right: 100%;
+    }
+
+    #room .ext-r {
+      left: 100%;
+    }
+
+    #roomCv {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Introduction block */
+    #build {
+      display: flex;
+      align-items: center;
+      gap: calc(28px * var(--s));
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    #build .thumb {
+      position: relative;
+      width: calc(121px * var(--s));
+      height: calc(95px * var(--s));
+      border-radius: calc(14px * var(--s));
+      background-image: url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_114207_afc537ef-59b8-44f3-bea8-6e64ae6af08f.png&w=1400&q=85');
+      background-size: 205% 205%;
+      background-position: 2% 2%;
+      box-shadow: 0 calc(6px * var(--s)) calc(18px * var(--s)) rgba(56, 37, 31, 0.48);
+      border: 1px solid rgba(231, 182, 106, 0.48);
+      flex-shrink: 0;
+    }
+
+    #build .thumb svg {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: calc(34px * var(--s));
+      height: calc(38px * var(--s));
+      transform: translate(-40%, -50%);
+      display: block;
+    }
+
+    #build .build-copy {
+      display: flex;
+      flex-direction: column;
+      gap: calc(4px * var(--s));
+    }
+
+    #build .build-kicker {
+      font-weight: 500;
+      font-size: max(11px, calc(11.5px * var(--s)));
+      letter-spacing: 0.16em;
+      color: #E7B66A;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    #build .build-txt {
+      font-weight: 300;
+      font-size: max(18px, calc(34px * var(--s)));
+      line-height: 1.06;
+      color: #F8F5EF;
+      white-space: nowrap;
+    }
+
+    #build .build-sub {
+      font-weight: 300;
+      font-size: max(11px, calc(12.5px * var(--s)));
+      line-height: 1.38;
+      color: #EAE1D5;
+      max-width: calc(380px * var(--s));
+      margin-top: calc(2px * var(--s));
+    }
+
+    body.phone #build .thumb {
+      width: calc(76px * var(--s));
+      height: calc(60px * var(--s));
+    }
+
+    body.phone #build .build-txt {
+      font-size: max(18px, calc(23px * var(--s)));
+    }
+
+    body.phone #build .build-sub,
+    #build.no-sub .build-sub {
+      display: none;
+    }
+
+    /* Paragraph */
+    #para {
+      font-weight: 300;
+      font-size: max(11px, calc(13.4px * var(--s)));
+      line-height: 1.45;
+      color: #F8F5EF;
+      opacity: 0;
+    }
+
+    #para span {
+      display: block;
+      white-space: nowrap;
+    }
+
+    #para.wrap span {
+      display: inline;
+      white-space: normal;
+    }
+
+    body.phone #para {
+      font-size: max(12px, calc(12.5px * var(--s)));
+      color: #F8F5EF;
+    }
+
+    body.phone #para span {
+      display: inline;
+      white-space: normal;
+    }
+
+    /* Hero Floating Property cards */
+    .card {
+      --cs: var(--s);
+      --ph: 1;
+      width: calc(266px * var(--cs));
+      border-radius: calc(24px * var(--cs));
+      padding: calc(12px * var(--cs)) calc(12px * var(--cs)) calc(18px * var(--cs));
+      background: #FFFFFF;
+      border: 1px solid #E5DACE;
+      box-shadow: 0 calc(14px * var(--cs)) calc(40px * var(--cs)) rgba(56, 37, 31, 0.36);
+      visibility: hidden;
+    }
+
+    .card .photo {
+      width: 100%;
+      height: calc(150px * var(--cs) * var(--ph));
+      border-radius: calc(18px * var(--cs));
+      background-image: url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_114207_afc537ef-59b8-44f3-bea8-6e64ae6af08f.png&w=1400&q=85');
+      background-size: 205% 205%;
+    }
+
+    .card .meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: calc(8px * var(--cs));
+      padding: calc(9px * var(--cs)) calc(6px * var(--cs)) 0;
+    }
+
+    .card .titles {
+      min-width: 0;
+    }
+
+    .card .title {
+      font-weight: 500;
+      font-size: max(12px, calc(14px * var(--cs)));
+      color: #38251F;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .card .sub {
+      font-weight: 400;
+      font-size: max(11px, calc(12px * var(--cs)));
+      color: #75665D;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .card .enquire {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Poppins', system-ui, sans-serif;
+      font-weight: 600;
+      font-size: max(11px, calc(11.5px * var(--cs)));
+      color: #38251F;
+      background: linear-gradient(135deg, #F39800 0%, #E7B66A 100%);
+      padding: calc(6px * var(--cs)) calc(11px * var(--cs));
+      border: 0;
+      border-radius: 999px;
+      line-height: 1.1;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .card .enquire:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .card.compact .meta {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: calc(4px * var(--cs));
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    .card.compact .sub {
+      letter-spacing: -0.02em;
+    }
+
+    .card .specs {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: calc(8px * var(--cs));
+      padding: calc(10px * var(--cs)) calc(6px * var(--cs)) 0;
+      margin-top: calc(8px * var(--cs));
+      border-top: 1px solid #E5DACE;
+      font-weight: 400;
+      font-size: max(11px, calc(11.5px * var(--cs)));
+      color: #38251F;
+      line-height: 1.2;
+    }
+
+    .card.compact .specs {
+      gap: max(6px, calc(10px * var(--cs)));
+      padding-left: 0;
+      padding-right: 0;
+      margin-top: calc(6px * var(--cs));
+      padding-top: calc(7px * var(--cs));
+    }
+
+    .card .spec {
+      display: inline-flex;
+      align-items: center;
+      gap: calc(5px * var(--cs));
+      white-space: nowrap;
+    }
+
+    .card .spec svg {
+      width: max(13px, calc(15px * var(--cs)));
+      height: max(13px, calc(15px * var(--cs)));
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .card:not(.compact) .specs .enquire-desktop {
+      display: inline-flex;
+    }
+
+    .card:not(.compact) .meta .enquire-compact {
+      display: none;
+    }
+
+    .card.compact .specs .enquire-desktop {
+      display: none;
+    }
+
+    .card.compact .meta .enquire-compact {
+      display: inline-flex;
+    }
+
+    .card .spec-brand {
+      font-weight: 500;
+      font-size: max(11px, calc(11px * var(--cs)));
+      color: #75665D;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .card.compact .spec-brand {
+      display: none;
+    }
+
+    /* =====================================================================
+       SECTIONS 02–10: OFF-WHITE, WARM BEIGE & RICH BROWN SYSTEM
+       ===================================================================== */
+    .cd-sections {
+      position: relative;
+      z-index: 5;
+      background: #F8F5EF;
+      color: #38251F;
+    }
+
+    .cd-sec {
+      position: relative;
+      padding: clamp(68px, 8vw, 114px) clamp(18px, 5vw, 72px);
+      border-top: 1px solid #E5DACE;
+      background: #F8F5EF;
+      color: #38251F;
+      scroll-margin-top: 96px;
+    }
+
+    body.phone .cd-sec {
+      scroll-margin-top: 124px;
+    }
+
+    .cd-sec--offwhite {
+      background: #F8F5EF;
+      color: #38251F;
+    }
+
+    .cd-sec--beige {
+      background: #F0E9DF;
+      color: #38251F;
+    }
+
+    .cd-sec--brown {
+      background: linear-gradient(165deg, #493329 0%, #38251F 100%);
+      color: #F8F5EF;
+      border-top: 1px solid rgba(231, 182, 106, 0.25);
+    }
+
+    .cd-wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    .cd-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #705448;
+      margin-bottom: 14px;
+    }
+
+    .cd-kicker::before {
+      content: '';
+      width: 28px;
+      height: 2px;
+      background: #F39800;
+    }
+
+    .cd-sec--brown .cd-kicker {
+      color: #E7B66A;
+    }
+
+    .cd-heading {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-weight: 300;
+      font-size: clamp(30px, 4.1vw, 52px);
+      line-height: 1.09;
+      letter-spacing: -0.015em;
+      color: #38251F;
+      max-width: 820px;
+    }
+
+    .cd-sec--brown .cd-heading {
+      color: #F8F5EF;
+    }
+
+    .cd-heading strong,
+    .cd-heading span.accent {
+      font-weight: 500;
+      color: #493329;
+      border-bottom: 2px solid #F39800;
+      padding-bottom: 1px;
+    }
+
+    .cd-sec--brown .cd-heading strong,
+    .cd-sec--brown .cd-heading span.accent {
+      color: #E7B66A;
+      border-bottom-color: rgba(243, 152, 0, 0.65);
+    }
+
+    .cd-lead {
+      font-size: clamp(14.5px, 1.15vw, 17px);
+      line-height: 1.72;
+      color: #75665D;
+      max-width: 680px;
+      margin-top: 18px;
+      font-weight: 400;
+    }
+
+    .cd-sec--brown .cd-lead {
+      color: #EAE1D5;
+      font-weight: 300;
+    }
+
+    .cd-btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #F39800 0%, #E7B66A 100%);
+      color: #38251F;
+      font-family: 'Poppins', system-ui, sans-serif;
+      font-weight: 600;
+      font-size: 13.5px;
+      letter-spacing: 0.03em;
+      padding: 13px 24px;
+      border-radius: 999px;
+      border: 0;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 8px 22px rgba(243, 152, 0, 0.25);
+      transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cd-btn-gold:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+      box-shadow: 0 12px 28px rgba(243, 152, 0, 0.36);
+    }
+
+    .cd-btn-gold:disabled {
+      opacity: 0.72;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .cd-btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #FFFFFF;
+      color: #38251F;
+      font-family: 'Poppins', system-ui, sans-serif;
+      font-weight: 500;
+      font-size: 13.5px;
+      letter-spacing: 0.02em;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: 1.5px solid #493329;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .cd-btn-outline:hover {
+      background: #493329;
+      border-color: #493329;
+      color: #F8F5EF;
+      transform: translateY(-2px);
+    }
+
+    .cd-sec--brown .cd-btn-outline,
+    .enquiry-form .cd-btn-outline {
+      background: rgba(56, 37, 31, 0.45);
+      color: #F8F5EF;
+      border: 1.5px solid #E7B66A;
+    }
+
+    .cd-sec--brown .cd-btn-outline:hover,
+    .enquiry-form .cd-btn-outline:hover {
+      background: #E7B66A;
+      border-color: #E7B66A;
+      color: #38251F;
+    }
+
+    /* Smooth Warm Bridge after Hero */
+    .cd-bridge {
+      height: 112px;
+      margin-top: -1px;
+      background: linear-gradient(to bottom, #38251F 0%, #493329 36%, #F8F5EF 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 18px;
+    }
+
+    .cd-bridge-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #493329;
+      background: #FFFFFF;
+      border: 1px solid #E5DACE;
+      padding: 9px 22px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(56, 37, 31, 0.08);
+    }
+
+    .cd-bridge-line::before,
+    .cd-bridge-line::after {
+      content: '';
+      width: 24px;
+      height: 1.5px;
+      background: #F39800;
+    }
+
+    /* Section 02: Introduction */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(28px, 4.5vw, 68px);
+      align-items: center;
+    }
+
+    .intro-points {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .intro-point {
+      padding: 18px;
+      border-radius: 16px;
+      background: #FFFFFF;
+      border: 1px solid #E5DACE;
+      box-shadow: 0 6px 20px rgba(56, 37, 31, 0.05);
+    }
+
+    .intro-point h3 {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-weight: 600;
+      font-size: 16px;
+      color: #493329;
+      margin-bottom: 6px;
+    }
+
+    .intro-point p {
+      font-size: 13px;
+      line-height: 1.55;
+      color: #75665D;
+      font-weight: 400;
+    }
+
+    .intro-media {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .intro-frame {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid #E5DACE;
+      background: #F0E9DF;
+      min-height: 210px;
+      box-shadow: 0 12px 32px rgba(56, 37, 31, 0.08);
+    }
+
+    .intro-frame--tall {
+      grid-row: span 2;
+      min-height: 430px;
+    }
+
+    .intro-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .intro-caption {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(56, 37, 31, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(231, 182, 106, 0.36);
+      font-size: 12px;
+      color: #F8F5EF;
+    }
+
+    .intro-caption span {
+      display: block;
+      color: #E7B66A;
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    /* Section 03 & 05: Property Cards */
+    .sec-head-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 38px;
+    }
+
+    .prop-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .prop-card {
+      display: flex;
+      flex-direction: column;
+      background: #FFFFFF;
+      border: 1px solid #E5DACE;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(56, 37, 31, 0.06);
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .prop-card:hover {
+      transform: translateY(-5px);
+      border-color: #F39800;
+      box-shadow: 0 22px 44px rgba(56, 37, 31, 0.14);
+    }
+
+    .prop-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: #EAE1D5;
+      overflow: hidden;
+    }
+
+    .prop-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+
+    .prop-card:hover .prop-media img {
+      transform: scale(1.04);
+    }
+
+    .prop-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(56, 37, 31, 0.88);
+      border: 1px solid rgba(231, 182, 106, 0.45);
+      color: #F8F5EF;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .prop-price-pill {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #F39800 0%, #E7B66A 100%);
+      color: #38251F;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 6px 16px rgba(56, 37, 31, 0.24);
+    }
+
+    .prop-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 22px;
+      gap: 14px;
+    }
+
+    .prop-loc {
+      font-size: 12px;
+      color: #705448;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .prop-title {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: 21px;
+      font-weight: 600;
+      line-height: 1.22;
+      color: #38251F;
+      margin-top: 3px;
+    }
+
+    .prop-desc {
+      font-size: 13px;
+      line-height: 1.55;
+      color: #75665D;
+      font-weight: 400;
+    }
+
+    .prop-specs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 12px 0;
+      border-top: 1px solid #E5DACE;
+      border-bottom: 1px solid #E5DACE;
+    }
+
+    .prop-spec-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .prop-spec-item small {
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #75665D;
+    }
+
+    .prop-spec-item span {
+      font-size: 13px;
+      font-weight: 500;
+      color: #38251F;
+    }
+
+    .prop-actions {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    .prop-actions .cd-btn-gold,
+    .prop-actions .cd-btn-outline {
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 12.5px;
+    }
+
+    /* Section 04: Video Showcase (Warm Brown Accent Section) */
+    .vid-theater {
+      display: grid;
+      grid-template-columns: minmax(280px, 400px) 1fr;
+      gap: 28px;
+      align-items: stretch;
+      background: #38251F;
+      border: 1px solid rgba(231, 182, 106, 0.28);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 24px 56px rgba(56, 37, 31, 0.28);
+    }
+
+    .vid-player-shell {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #38251F;
+      border: 1px solid rgba(231, 182, 106, 0.35);
+      aspect-ratio: 9 / 16;
+      max-height: 600px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .vid-player-shell video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      background: #38251F;
+    }
+
+    .vid-play-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(56, 37, 31, 0.32);
+      cursor: pointer;
+      transition: opacity 0.25s ease;
+    }
+
+    .vid-play-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .vid-play-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #F39800 0%, #E7B66A 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 28px rgba(56, 37, 31, 0.45);
+      color: #38251F;
+    }
+
+    .vid-meta-pane {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .vid-active-tag {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(243, 152, 0, 0.16);
+      border: 1px solid rgba(231, 182, 106, 0.45);
+      color: #E7B66A;
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .vid-active-title {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: clamp(24px, 2.5vw, 34px);
+      font-weight: 400;
+      line-height: 1.18;
+      color: #F8F5EF;
+    }
+
+    .vid-active-sub {
+      color: #EAE1D5;
+      font-size: 14px;
+      line-height: 1.65;
+      margin-top: 10px;
+      font-weight: 300;
+    }
+
+    .vid-bullets {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 18px;
+      margin-top: 18px;
+      list-style: none;
+      padding: 0;
+    }
+
+    .vid-bullets li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 13px;
+      color: #F8F5EF;
+      line-height: 1.45;
+    }
+
+    .vid-bullets li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #F39800;
+    }
+
+    .vid-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 18px;
+    }
+
+    .vid-playlist-label {
+      font-size: 11.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #E7B66A;
+      margin-bottom: 10px;
+    }
+
+    .vid-playlist {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .vid-thumb-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px;
+      border-radius: 14px;
+      background: #493329;
+      border: 1px solid rgba(231, 182, 106, 0.22);
+      color: #F8F5EF;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .vid-thumb-btn:hover {
+      border-color: #E7B66A;
+      background: #705448;
+    }
+
+    .vid-thumb-btn.active {
+      background: #705448;
+      border-color: #F39800;
+    }
+
+    .vid-thumb-btn img {
+      width: 58px;
+      height: 58px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .vid-thumb-btn strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: #F8F5EF;
+      line-height: 1.25;
+    }
+
+    .vid-thumb-btn span {
+      display: block;
+      font-size: 11.5px;
+      color: #EAE1D5;
+      margin-top: 3px;
+    }
+
+    /* Section 05: Filter Explorer */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .filter-btn {
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid #E5DACE;
+      color: #493329;
+      font-family: 'Poppins', system-ui, sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: #F39800;
+      color: #38251F;
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, #F39800 0%, #E7B66A 100%);
+      border-color: transparent;
+      color: #38251F;
+      font-weight: 600;
+    }
+
+    /* Section 07: Location & Connectivity */
+    .conn-tabs {
+      display: inline-flex;
+      gap: 8px;
+      padding: 6px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid #E5DACE;
+      margin-bottom: 30px;
+    }
+
+    .conn-tab {
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: transparent;
+      border: 0;
+      color: #705448;
+      font-family: 'Poppins', system-ui, sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .conn-tab.active {
+      background: #F39800;
+      color: #38251F;
+      font-weight: 600;
+    }
+
+    .conn-panel {
+      display: none;
+    }
+
+    .conn-panel.active {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .conn-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .conn-card {
+      padding: 20px;
+      border-radius: 18px;
+      background: #FFFFFF;
+      border: 1px solid #E5DACE;
+      box-shadow: 0 6px 18px rgba(56, 37, 31, 0.04);
+    }
+
+    .conn-dist {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #705448;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      border-bottom: 1.5px solid #F39800;
+      padding-bottom: 1px;
+    }
+
+    .conn-card h3 {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+      color: #38251F;
+      margin-bottom: 6px;
+    }
+
+    .conn-card p {
+      font-size: 13px;
+      line-height: 1.5;
+      color: #75665D;
+      font-weight: 400;
+    }
+
+    .conn-visual {
+      background: #FFFFFF;
+      border: 1px solid #E5DACE;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 10px 26px rgba(56, 37, 31, 0.06);
+    }
+
+    .conn-visual img {
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      display: block;
+    }
+
+    .conn-visual-note {
+      font-size: 12px;
+      color: #75665D;
+      margin-top: 12px;
+      line-height: 1.5;
+    }
+
+    /* Section 08: Why Choose Us (Warm Brown Balanced Section) */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 38px;
+    }
+
+    .why-card {
+      padding: 26px 22px;
+      border-radius: 20px;
+      background: #38251F;
+      border: 1px solid rgba(231, 182, 106, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .why-num {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: 32px;
+      font-weight: 300;
+      color: #E7B66A;
+      line-height: 1;
+    }
+
+    .why-card h3 {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: 19px;
+      font-weight: 500;
+      color: #F8F5EF;
+    }
+
+    .why-card p {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #EAE1D5;
+      font-weight: 300;
+    }
+
+    /* Section 09: Contact & Enquiry Form */
+    .enquiry-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .enquiry-direct {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding: 28px;
+      border-radius: 22px;
+      background: #FFFFFF;
+      border: 1px solid #E5DACE;
+      box-shadow: 0 10px 28px rgba(56, 37, 31, 0.06);
+    }
+
+    .enquiry-phone-box {
+      padding: 22px;
+      border-radius: 16px;
+      background: #F8F5EF;
+      border: 1px solid #E5DACE;
+    }
+
+    .enquiry-phone-box small {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #705448;
+      margin-bottom: 6px;
+    }
+
+    .enquiry-phone-link {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: clamp(24px, 2.4vw, 32px);
+      font-weight: 600;
+      color: #38251F;
+      display: inline-block;
+    }
+
+    .enquiry-phone-note {
+      font-size: 12.5px;
+      color: #75665D;
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    .enquiry-cta-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .enquiry-form {
+      background: #493329;
+      border: 1px solid #705448;
+      border-radius: 22px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      box-shadow: 0 22px 48px rgba(56, 37, 31, 0.16);
+      color: #F8F5EF;
+    }
+
+    .enquiry-form-head {
+      grid-column: 1 / -1;
+      margin-bottom: 4px;
+    }
+
+    .enquiry-form-head h3 {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: 24px;
+      font-weight: 500;
+      color: #F8F5EF;
+    }
+
+    .enquiry-form-head p {
+      font-size: 13px;
+      color: #EAE1D5;
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-field--full {
+      grid-column: 1 / -1;
+    }
+
+    .form-field label {
+      font-size: 12px;
+      font-weight: 500;
+      color: #F8F5EF;
+      letter-spacing: 0.03em;
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      background: #FFFFFF;
+      border: 1px solid #E5DACE;
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #38251F;
+      font-family: 'Poppins', system-ui, sans-serif;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-field input::placeholder,
+    .form-field textarea::placeholder {
+      color: #75665D;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      border-color: #F39800;
+      box-shadow: 0 0 0 3px rgba(243, 152, 0, 0.22);
+    }
+
+    .form-field textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    .form-status {
+      grid-column: 1 / -1;
+      padding: 16px;
+      border-radius: 14px;
+      background: #F8F5EF;
+      border: 1.5px solid #F39800;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #38251F;
+      display: none;
+    }
+
+    .form-status.show {
+      display: block;
+    }
+
+    .form-status.is-error {
+      background: #FFF6ED;
+      border-color: #C95B2B;
+      color: #38251F;
+    }
+
+    .form-status.is-success {
+      background: #F8F5EF;
+      border-color: #F39800;
+      color: #38251F;
+    }
+
+    .form-status strong {
+      color: #38251F;
+    }
+
+    .form-status-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .form-status .cd-btn-outline {
+      background: #FFFFFF;
+      color: #38251F;
+      border-color: #493329;
+    }
+
+    .form-status .cd-btn-outline:hover {
+      background: #493329;
+      color: #F8F5EF;
+    }
+
+    /* Section 10: Footer (Deep Chocolate Brown #38251F) */
+    footer.cd-footer {
+      background: #38251F;
+      border-top: 1px solid rgba(231, 182, 106, 0.28);
+      padding: 58px clamp(18px, 5vw, 72px) 32px;
+      color: #F8F5EF;
+    }
+
+    .footer-grid {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.3fr 0.8fr 0.9fr 1fr;
+      gap: 32px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(231, 182, 106, 0.2);
+    }
+
+    .footer-logo-badge {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.98);
+      border-radius: 12px;
+      padding: 6px 14px;
+      margin-bottom: 16px;
+    }
+
+    .footer-logo-badge img {
+      height: 52px;
+      width: auto;
+      display: block;
+    }
+
+    .footer-col h4 {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      color: #E7B66A;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a,
+    .footer-links button {
+      background: none;
+      border: 0;
+      padding: 0;
+      font-family: 'Poppins', system-ui, sans-serif;
+      font-size: 13.5px;
+      color: #EAE1D5;
+      cursor: pointer;
+      text-align: left;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover,
+    .footer-links button:hover {
+      color: #F39800;
+    }
+
+    .footer-bottom {
+      max-width: 1320px;
+      margin: 22px auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      color: #EAE1D5;
+    }
+
+    /* Section 06: Dedicated Property Details Modal (Off-White & Warm Brown) */
+    .prop-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(56, 37, 31, 0.72);
+      backdrop-filter: blur(10px);
+      display: none;
+      overflow-y: auto;
+      padding: clamp(12px, 3vw, 34px);
+    }
+
+    .prop-modal.open {
+      display: block;
+    }
+
+    .prop-modal-card {
+      max-width: 1180px;
+      margin: 0 auto;
+      background: #F8F5EF;
+      color: #38251F;
+      border: 1px solid #E5DACE;
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(56, 37, 31, 0.42);
+    }
+
+    .prop-modal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 24px;
+      background: #493329;
+      color: #F8F5EF;
+      border-bottom: 1px solid rgba(231, 182, 106, 0.28);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    .prop-modal-close {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: #38251F;
+      border: 1px solid #E7B66A;
+      color: #F8F5EF;
+      font-family: 'Poppins', system-ui, sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .prop-modal-close:hover {
+      background: #F39800;
+      border-color: #F39800;
+      color: #38251F;
+    }
+
+    .prop-modal-body {
+      padding: clamp(20px, 3.2vw, 38px);
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .detail-hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .detail-gallery-main {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: #F0E9DF;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid #E5DACE;
+    }
+
+    .detail-gallery-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      background: #F0E9DF;
+    }
+
+    .detail-gal-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(56, 37, 31, 0.82);
+      border: 1px solid rgba(231, 182, 106, 0.65);
+      color: #F8F5EF;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .detail-gal-prev { left: 12px; }
+    .detail-gal-next { right: 12px; }
+
+    .detail-thumbs {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 10px 0 4px;
+    }
+
+    .detail-thumb {
+      width: 78px;
+      height: 56px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid #E5DACE;
+      background: #FFFFFF;
+      padding: 0;
+      cursor: pointer;
+      flex-shrink: 0;
+      opacity: 0.72;
+      transition: opacity 0.2s ease, border-color 0.2s ease;
+    }
+
+    .detail-thumb.active {
+      border-color: #F39800;
+      opacity: 1;
+    }
+
+    .detail-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .detail-summary-box {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .detail-specs-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding: 16px;
+      border-radius: 16px;
+      background: #FFFFFF;
+      border: 1px solid #E5DACE;
+    }
+
+    .detail-specs-list div small {
+      display: block;
+      font-size: 10.5px;
+      color: #75665D;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .detail-specs-list div span {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #38251F;
+      margin-top: 2px;
+    }
+
+    .detail-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .detail-panel {
+      background: #FFFFFF;
+      border: 1px solid #E5DACE;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 6px 20px rgba(56, 37, 31, 0.04);
+    }
+
+    .detail-panel h3 {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: #493329;
+      margin-bottom: 14px;
+    }
+
+    .detail-list {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .detail-list li {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #38251F;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .detail-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #F39800;
+    }
+
+    .detail-pricing-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    .detail-pricing-table td {
+      padding: 9px 0;
+      border-bottom: 1px solid #E5DACE;
+      color: #75665D;
+    }
+
+    .detail-pricing-table td:last-child {
+      text-align: right;
+      font-weight: 600;
+      color: #38251F;
+    }
+
+    .detail-video-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 280px));
+      gap: 18px;
+    }
+
+    .detail-video-box {
+      background: #38251F;
+      border: 1px solid #E5DACE;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .detail-video-box video {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      max-height: 400px;
+      object-fit: contain;
+      display: block;
+      background: #38251F;
+    }
+
+    .detail-video-cap {
+      padding: 10px 14px;
+      font-size: 12.5px;
+      color: #F8F5EF;
+      background: #493329;
+    }
+
+    .detail-modal-form {
+      background: #FFFFFF;
+      border: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      color: #38251F;
+    }
+
+    .detail-modal-form .form-field label {
+      color: #38251F;
+    }
+
+    /* =====================================================================
+       LEAD GENERATION POPUP MODAL
+       ===================================================================== */
+    .lead-popup-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(56, 37, 31, 0.68);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(12px, 3vw, 24px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+
+    .lead-popup-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .lead-popup-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 820px;
+      max-height: min(92vh, 92dvh);
+      background: #F8F5EF;
+      color: #38251F;
+      border: 1px solid #E5DACE;
+      border-radius: 26px;
+      box-shadow: 0 32px 72px rgba(56, 37, 31, 0.38);
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: 0.82fr 1.18fr;
+      transform: translateY(16px) scale(0.97);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .lead-popup-backdrop.open .lead-popup-dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .lead-popup-aside {
+      background: linear-gradient(170deg, #493329 0%, #38251F 100%);
+      color: #F8F5EF;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .lead-popup-photo {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(231, 182, 106, 0.38);
+      background: #38251F;
+    }
+
+    .lead-popup-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .lead-popup-aside-badge {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #E7B66A;
+    }
+
+    .lead-popup-aside h3 {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: 22px;
+      font-weight: 500;
+      line-height: 1.2;
+      color: #F8F5EF;
+      margin-top: 6px;
+    }
+
+    .lead-popup-aside-list {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .lead-popup-aside-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #EAE1D5;
+    }
+
+    .lead-popup-aside-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #F39800;
+    }
+
+    .lead-popup-desk {
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(248, 245, 239, 0.08);
+      border: 1px solid rgba(231, 182, 106, 0.25);
+      font-size: 12px;
+      color: #EAE1D5;
+    }
+
+    .lead-popup-desk a {
+      display: block;
+      margin-top: 4px;
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: #E7B66A;
+    }
+
+    .lead-popup-main {
+      position: relative;
+      padding: 28px 28px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      background: #F8F5EF;
+    }
+
+    .lead-popup-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 1px solid #E5DACE;
+      color: #38251F;
+      font-size: 20px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .lead-popup-close:hover {
+      background: #493329;
+      border-color: #493329;
+      color: #F8F5EF;
+    }
+
+    .lead-popup-header {
+      padding-right: 40px;
+    }
+
+    .lead-popup-header h2 {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: clamp(24px, 2.4vw, 30px);
+      font-weight: 600;
+      line-height: 1.15;
+      color: #38251F;
+    }
+
+    .lead-popup-header p {
+      font-size: 13px;
+      line-height: 1.55;
+      color: #75665D;
+      margin-top: 6px;
+    }
+
+    .lead-popup-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .lead-popup-form .form-field label {
+      color: #38251F;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .lead-popup-form .form-field input,
+    .lead-popup-form .form-field select,
+    .lead-popup-form .form-field textarea {
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+
+    .lead-popup-form .form-field textarea {
+      min-height: 68px;
+    }
+
+    .lead-popup-success {
+      display: none;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 22px;
+      border-radius: 18px;
+      background: #FFFFFF;
+      border: 1.5px solid #F39800;
+      margin-top: 4px;
+    }
+
+    .lead-popup-success.show {
+      display: flex;
+    }
+
+    .lead-popup-success-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #F39800 0%, #E7B66A 100%);
+      color: #38251F;
+    }
+
+    .lead-popup-success h3 {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: #38251F;
+    }
+
+    .lead-popup-success p {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #75665D;
+    }
+
+    /* Responsive adjustments for Sections 02–10 & Lead Popup */
+    @media (max-width: 1080px) {
+      .prop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .why-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .intro-grid,
+      .vid-theater,
+      .conn-panel.active,
+      .enquiry-grid,
+      .detail-hero-grid,
+      .detail-two-col {
+        grid-template-columns: 1fr;
+      }
+      .vid-player-shell { max-width: 340px; }
+    }
+
+    @media (max-width: 760px) {
+      .lead-popup-dialog {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+      }
+      .lead-popup-aside {
+        padding: 16px 18px;
+        gap: 10px;
+      }
+      .lead-popup-photo,
+      .lead-popup-aside-list {
+        display: none;
+      }
+      .lead-popup-desk {
+        display: none;
+      }
+      .lead-popup-main {
+        padding: 20px 18px 22px;
+      }
+      .lead-popup-form {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .prop-grid,
+      .why-grid,
+      .footer-grid,
+      .intro-points,
+      .intro-media,
+      .vid-playlist,
+      .vid-bullets,
+      .conn-cards,
+      .enquiry-form,
+      .detail-specs-list,
+      .detail-modal-form {
+        grid-template-columns: 1fr;
+      }
+      .intro-frame--tall { min-height: 260px; grid-row: auto; }
+      .prop-actions { grid-template-columns: 1fr; }
+      .conn-tabs { display: flex; flex-wrap: wrap; border-radius: 20px; }
+      .conn-tab { flex: 1 1 auto; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="logo" id="navLogo" href="#top" data-scroll="0" aria-label="Chaudhary Developers — We Make Homes">
+      <img src="/assets/aistudio/Chaudhary_Developers_Logo_26e8f692.png" alt="Chaudhary Developers — We Make Homes" />
+    </a>
+    <nav class="pill" id="navPill" aria-label="Primary">
+      <a href="#top" class="active" data-scroll="0">Home</a>
+      <a href="#about" data-scroll="0">About Us</a>
+      <a href="#projects" data-scroll="1">Our Projects</a>
+      <a href="#contact" data-scroll="1">Contact Us</a>
+    </nav>
+    <span class="lang" id="navLang">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.3" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.5" />
+        <ellipse cx="12" cy="12" rx="4.2" ry="9.5" />
+        <line x1="3.2" y1="8.5" x2="20.8" y2="8.5" />
+        <line x1="2.5" y1="12" x2="21.5" y2="12" />
+        <line x1="3.2" y1="15.5" x2="20.8" y2="15.5" />
+      </svg>
+      <span>Eng</span>
+    </span>
+    <a class="callnow" id="navCall" href="tel:+919953903512">CALL NOW</a>
+  </header>
+
+  <main id="story">
+    <div class="stage" id="stage">
+      <div id="view">
+        <div class="sky" id="sky"></div>
+        <img
+          id="heroImg"
+          crossorigin="anonymous"
+          alt=""
+          src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_114206_b326116b-1b08-4b0a-95c7-e0b20c6986ee.png&w=2048&q=85"
+        />
+        <video
+          id="heroVid"
+          muted
+          loop
+          playsinline
+          preload="auto"
+          crossorigin="anonymous"
+          aria-hidden="true"
+          src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261119_131845_acb065cd-9dea-4e18-8f20-1d2634228a92.mp4"
+        ></video>
+      </div>
+
+      <div id="head">
+        <span id="word">DREAM HOME</span>
+      </div>
+
+      <div id="tower">
+        <img
+          id="towerImg"
+          crossorigin="anonymous"
+          alt=""
+          src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_114206_b326116b-1b08-4b0a-95c7-e0b20c6986ee.png&w=2048&q=85"
+        />
+      </div>
+
+      <span id="script">Find Your</span>
+
+      <div class="shade" id="shade"></div>
+
+      <div id="room">
+        <span class="ext ext-l"></span>
+        <span class="ext ext-r"></span>
+        <canvas id="roomCv" width="2048" height="1360"></canvas>
+      </div>
+
+      <div id="build">
+        <div class="thumb">
+          <svg viewBox="0 0 34 38" fill="#fff" aria-hidden="true">
+            <path d="M5.5 3.6C5.5 1.8 7.5 0.7 9.1 1.7L30.8 15.1C32.3 16 32.3 18.2 30.8 19.1L9.1 32.5C7.5 33.5 5.5 32.4 5.5 30.6V3.6Z" transform="translate(0, 1.9)" />
+          </svg>
+        </div>
+        <div class="build-copy">
+          <div class="build-kicker">WE MAKE HOMES</div>
+          <div class="build-txt">Your Dream Home<br />Starts Here.</div>
+          <div class="build-sub">At Chaudhary Developers, we believe a home is more than just a place to live. It is where comfort, happiness and new beginnings come together.</div>
+        </div>
+      </div>
+
+      <div id="para">
+        <span>Discover thoughtfully designed homes and properties with</span> <span>Chaudhary Developers. Explore spaces that bring comfort, quality</span> <span>and a better lifestyle together. Let us help you find a place</span> <span>you will be proud to call home.</span>
+      </div>
+
+      <article class="card" id="card0">
+        <div class="photo" style="background-position: 1% 1%;"></div>
+        <div class="meta">
+          <div class="titles">
+            <div class="title">Modern Residences</div>
+            <div class="sub">Contemporary Living</div>
+          </div>
+          <button type="button" class="enquire enquire-compact" data-open-lead="sky-homes-2bhk">Enquire Now</button>
+        </div>
+        <div class="specs">
+          <a class="spec" href="tel:+919953903512">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#F39800" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+            <span>+91 99539 03512</span>
+          </a>
+          <button type="button" class="enquire enquire-desktop" data-open-lead="sky-homes-2bhk">Enquire Now</button>
+        </div>
+      </article>
+
+      <article class="card" id="card1">
+        <div class="photo" style="background-position: 99% 1%;"></div>
+        <div class="meta">
+          <div class="titles">
+            <div class="title">Family Homes</div>
+            <div class="sub">Spacious Two-Storey</div>
+          </div>
+          <button type="button" class="enquire enquire-compact" data-open-lead="noida-3bhk-110">Enquire Now</button>
+        </div>
+        <div class="specs">
+          <a class="spec" href="tel:+919953903512">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#F39800" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+            <span>+91 99539 03512</span>
+          </a>
+          <button type="button" class="enquire enquire-desktop" data-open-lead="noida-3bhk-110">Enquire Now</button>
+        </div>
+      </article>
+
+      <article class="card" id="card2">
+        <div class="photo" style="background-position: 1% 99%;"></div>
+        <div class="meta">
+          <div class="titles">
+            <div class="title">Garden Villas</div>
+            <div class="sub">Warm Natural Light</div>
+          </div>
+          <button type="button" class="enquire enquire-compact" data-open-lead="riverside-villas">Enquire Now</button>
+        </div>
+        <div class="specs">
+          <a class="spec" href="tel:+919953903512">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#F39800" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+            <span>+91 99539 03512</span>
+          </a>
+          <button type="button" class="enquire enquire-desktop" data-open-lead="riverside-villas">Enquire Now</button>
+        </div>
+      </article>
+
+      <article class="card" id="card3">
+        <div class="photo" style="background-position: 99% 99%;"></div>
+        <div class="meta">
+          <div class="titles">
+            <div class="title">Luxury Estates</div>
+            <div class="sub">Signature Design</div>
+          </div>
+          <button type="button" class="enquire enquire-compact" data-open-lead="riverside-4bhk">Enquire Now</button>
+        </div>
+        <div class="specs">
+          <a class="spec" href="tel:+919953903512">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#F39800" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+            <span>+91 99539 03512</span>
+          </a>
+          <button type="button" class="enquire enquire-desktop" data-open-lead="riverside-4bhk">Enquire Now</button>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <div class="cd-sections" id="belowHero">
+    <div class="cd-bridge">
+      <div class="cd-bridge-line">Explore Chaudhary Developers Portfolio</div>
+    </div>
+
+    <!-- SECTION 02: INTRODUCTION -->
+    <section class="cd-sec cd-sec--offwhite" id="about">
+      <div class="cd-wrap intro-grid">
+        <div>
+          <span class="cd-kicker">Section 02 — About Us</span>
+          <h2 class="cd-heading">More Than Just a Home. <span class="accent">A Better Way of Living.</span></h2>
+          <p class="cd-lead">
+            At Chaudhary Developers — <strong>We Make Homes</strong> — every step from first walkthrough to keys in hand is guided with clarity and care. Whether you are seeking a ready-to-move 2 BHK or 3 BHK apartment in Noida Sector 110 near everyday schools, hospitals, and metro connectivity, or exploring residential plots, gated villas, and spacious 4 BHK + Servant residences along Haridwar’s NH-334 Patanjali Yogpeeth corridor at Riverside City, we bring curated options together in one place.
+          </p>
+          <div class="intro-points">
+            <div class="intro-point">
+              <h3>Ready-to-Move Noida Homes</h3>
+              <p>Semi-furnished 2 BHK (1,010 sq. ft.) &amp; 3 BHK (1,400 sq. ft.) flats in Noida Sector 110 with registry open and modern interior finishes.</p>
+            </div>
+            <div class="intro-point">
+              <h3>Haridwar Township Options</h3>
+              <p>Curated access to Riverside City along NH-334 offering 4 BHK + S apartments, gated 3 &amp; 5 BHK villas, and 300 sq. yd.* residential plots.</p>
+            </div>
+            <div class="intro-point">
+              <h3>Verified Space Details</h3>
+              <p>Clear configurations, floor plans, pricing structures, nearby landmarks, and honest home-loan guidance before you visit.</p>
+            </div>
+            <div class="intro-point">
+              <h3>Direct Human Support</h3>
+              <p>Speak directly with our advisory desk on +91 99539 03512 to arrange site visits and compare options at your pace.</p>
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:26px;">
+            <button type="button" class="cd-btn-gold" data-open-lead="General Enquiry">Book a Guided Site Visit</button>
+            <a class="cd-btn-outline" href="#properties">Browse Verified Properties</a>
+          </div>
+        </div>
+
+        <div class="intro-media">
+          <div class="intro-frame intro-frame--tall">
+            <img src="/assets/extracted/noida_living.jpg" alt="Finished living space in Noida Sector 110 apartment" loading="lazy" />
+            <div class="intro-caption">
+              <span>Noida Sector 110</span>
+              Ready-to-Move 2 &amp; 3 BHK Residences
+            </div>
+          </div>
+          <div class="intro-frame">
+            <img src="/assets/extracted/rc_clubhouse.jpg" alt="Riverside City clubhouse and landscaped lawns in Haridwar" loading="lazy" />
+            <div class="intro-caption">
+              <span>Haridwar • NH-334</span>
+              Riverside City Clubhouse &amp; Lawns
+            </div>
+          </div>
+          <div class="intro-frame">
+            <img src="/assets/extracted/sky2bhk_kitchen.jpg" alt="Sky Homes 2 BHK modular kitchen interior" loading="lazy" />
+            <div class="intro-caption">
+              <span>Sky Homes</span>
+              Modular Kitchen &amp; Cove Lighting
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: FEATURED PROPERTIES -->
+    <section class="cd-sec cd-sec--beige" id="properties">
+      <div class="cd-wrap">
+        <div class="sec-head-row">
+          <div>
+            <span class="cd-kicker">Section 03 — Featured Properties</span>
+            <h2 class="cd-heading">Handpicked Homes &amp; <span class="accent">Township Offerings</span></h2>
+            <p class="cd-lead">Review verified configurations, dimensions, asking pricing, and furnishing details across Noida Sector 110 and Haridwar.</p>
+          </div>
+          <a class="cd-btn-outline" href="#explore">Filter All Categories</a>
+        </div>
+        <div class="prop-grid" id="featuredGrid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: PROPERTY VIDEO SHOWCASE -->
+    <section class="cd-sec cd-sec--brown" id="videos">
+      <div class="cd-wrap">
+        <div class="sec-head-row">
+          <div>
+            <span class="cd-kicker">Section 04 — Video Walkthroughs</span>
+            <h2 class="cd-heading">Step Inside With <span class="accent">Real Site Videos</span></h2>
+            <p class="cd-lead">Watch unedited walkthroughs of the 2 BHK Sky Homes residence and 3 BHK Noida Sector 110 apartments before booking an in-person site visit.</p>
+          </div>
+        </div>
+
+        <div class="vid-theater">
+          <div class="vid-player-shell">
+            <video id="showcaseVideo" controls playsinline preload="metadata" poster="/assets/extracted/sky2bhk_tv_unit.jpg">
+              <source id="showcaseVideoSrc" src="/assets/aistudio/WhatsApp_Video_2026-12-03_at_4.53.34_PM_710684c7.mp4" type="video/mp4" />
+            </video>
+            <div class="vid-play-overlay" id="vidOverlay" role="button" tabindex="0" aria-label="Play walkthrough video">
+              <div class="vid-play-circle">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20" /></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="vid-meta-pane">
+            <div>
+              <span class="vid-active-tag" id="vidTag">2 BHK • 1,010 Sq. Ft.</span>
+              <h3 class="vid-active-title" id="vidTitle">Sky Homes — 2 BHK Ready Apartment Walkthrough</h3>
+              <p class="vid-active-sub" id="vidDesc">Tour the completed 2 BHK residence in Noida Sector 110 featuring multi-tier LED cove ceilings, wood-slat &amp; marble TV console, L-shaped modular kitchen, and full-height bedroom wardrobes.</p>
+              <ul class="vid-bullets" id="vidBullets"></ul>
+              <div class="vid-controls-row">
+                <button type="button" class="cd-btn-gold" id="vidToggleBtn">Play / Pause Tour</button>
+                <button type="button" class="cd-btn-outline" id="vidDetailBtn">View Property Details</button>
+                <button type="button" class="cd-btn-outline" id="vidEnquireBtn">Enquire Now</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="vid-playlist-label">Select Walkthrough Video (4 Available)</div>
+              <div class="vid-playlist" id="vidPlaylist"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: EXPLORE OUR PROPERTIES -->
+    <section class="cd-sec cd-sec--offwhite" id="explore">
+      <div class="cd-wrap">
+        <div class="sec-head-row">
+          <div>
+            <span class="cd-kicker">Section 05 — Explore Inventory</span>
+            <h2 class="cd-heading">Browse by <span class="accent">Home Type &amp; Goal</span></h2>
+            <p class="cd-lead">Filter verified residential apartments, ready-to-move options, luxury villas, and plots tailored to your family or investment plan.</p>
+          </div>
+        </div>
+        <div class="filter-bar" id="filterBar" role="tablist" aria-label="Property Categories"></div>
+        <div class="prop-grid" id="exploreGrid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 07: LOCATION & CONNECTIVITY -->
+    <section class="cd-sec cd-sec--beige" id="connectivity">
+      <div class="cd-wrap">
+        <span class="cd-kicker">Section 07 — Location &amp; Connectivity</span>
+        <h2 class="cd-heading">Everyday Essentials &amp; <span class="accent">Corridor Access</span></h2>
+        <p class="cd-lead">Verified nearby schools, hospitals, metro links, malls, and highway landmarks across both active residential corridors.</p>
+
+        <div class="conn-tabs" role="tablist" aria-label="Location Connectivity Tabs" style="margin-top:26px;">
+          <button type="button" class="conn-tab active" data-conn="noida">Noida Sector 110 Corridor</button>
+          <button type="button" class="conn-tab" data-conn="haridwar">Haridwar NH-334 Corridor (Riverside City)</button>
+        </div>
+
+        <div class="conn-panel active" id="conn-noida">
+          <div class="conn-cards">
+            <div class="conn-card">
+              <span class="conn-dist">~1.5 – 3 km</span>
+              <h3>Metro Stations (NSEZ &amp; Sector 101)</h3>
+              <p>Convenient access to both NSEZ and Sector 101 Aqua Line metro stations within 2–3 km, with Sector 110 transit ~1.5–2 km from Sky Homes.</p>
+            </div>
+            <div class="conn-card">
+              <span class="conn-dist">~1 – 2 km</span>
+              <h3>Yatharth Multi-Speciality Hospital</h3>
+              <p>Located near Yatharth Multi-Speciality Hospital (~1–2 km away) for rapid 24×7 healthcare and specialist support.</p>
+            </div>
+            <div class="conn-card">
+              <span class="conn-dist">~500 – 600 m</span>
+              <h3>4–5 Schools &amp; Neighbourhood Park</h3>
+              <p>Four to five established schools situated roughly 500–600 metres away, plus green neighbourhood parks around ~500 m (and within 3 km).</p>
+            </div>
+            <div class="conn-card">
+              <span class="conn-dist">~2 – 3 km</span>
+              <h3>2–3 Shopping Malls &amp; Road Frontage</h3>
+              <p>Two to three retail malls within ~2–3 km along with front / road-facing residential street connectivity in Sector 110, Noida.</p>
+            </div>
+          </div>
+          <div class="conn-visual">
+            <img src="/assets/extracted/noida_plan_30x45.jpg" alt="30 by 45 Typical Floor Plan facing Front Road in Noida Sector 110" loading="lazy" />
+            <p class="conn-visual-note">Supplied 30' × 45' Typical Residential Floor Plan reference showing dual units, lift, staircase, dual toilets, and front-road facing 4' balcony.</p>
+          </div>
+        </div>
+
+        <div class="conn-panel" id="conn-haridwar">
+          <div class="conn-cards">
+            <div class="conn-card">
+              <span class="conn-dist">1 – 2 Mins</span>
+              <h3>COER University, Montfort School &amp; Quadra</h3>
+              <p>COER University (1 min), Montfort School Roorkee (2 min), Quadra Institute (2 min), and RC Waterpark (2 min) right off NH-334.</p>
+            </div>
+            <div class="conn-card">
+              <span class="conn-dist">5 – 7 Mins</span>
+              <h3>Patanjali Yogpeeth, IIT Roorkee &amp; SIDCUL</h3>
+              <p>Patanjali Yogpeeth, Crystal World Water Park, Ambrosia Sarovar Portico, and IIT Roorkee (5 min); SIDCUL Haridwar &amp; Pentagon Mall (7 min); Hyatt Place (3–7 min).</p>
+            </div>
+            <div class="conn-card">
+              <span class="conn-dist">15 – 20 Mins</span>
+              <h3>Har Ki Pauri &amp; Ganga Ghats</h3>
+              <p>Direct corridor drive of roughly 15–20 minutes to Har Ki Pauri and Haridwar’s riverfront ghats and spiritual cultural centres.</p>
+            </div>
+            <div class="conn-card">
+              <span class="conn-dist">2.5 – 3.0 Hrs Drive</span>
+              <h3>NCR / Noida Connectivity</h3>
+              <p>Approx. 180 km (2.5 hrs) from Noida Sector 63 corporate office listed in brochure and 190 km (3.0 hrs) from Akshardham Mandir.</p>
+            </div>
+          </div>
+          <div class="conn-visual">
+            <img src="/assets/extracted/rc_location_map.jpg" alt="Riverside City Haridwar NH-334 Location Map" loading="lazy" />
+            <p class="conn-visual-note">Representative location map from the Riverside City brochure (NH-334 Patanjali Yogpeeth Corridor, Haridwar 247665; maps &amp; travel times are indicative as printed).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 08: WHY CHOOSE CHAUDHARY DEVELOPERS -->
+    <section class="cd-sec cd-sec--brown" id="why-us">
+      <div class="cd-wrap">
+        <span class="cd-kicker">Section 08 — Why Choose Us</span>
+        <h2 class="cd-heading">A Thoughtful Approach to <span class="accent">Finding Your Home</span></h2>
+        <p class="cd-lead">Built around honest property guidance, transparent comparisons, and personalized coordination from your first phone call through site visits.</p>
+
+        <div class="why-grid">
+          <div class="why-card">
+            <span class="why-num">01</span>
+            <h3>Curated Property Discovery</h3>
+            <p>Access ready-to-move Noida Sector 110 apartments alongside Haridwar gated township residences, villas, and plots in one organized showcase.</p>
+          </div>
+          <div class="why-card">
+            <span class="why-num">02</span>
+            <h3>Transparent Property Specs</h3>
+            <p>Every listing separates verified dimensions, pricing structures, down-payment requirements, and furnishing inclusions so there are no surprises on site.</p>
+          </div>
+          <div class="why-card">
+            <span class="why-num">03</span>
+            <h3>Guided Location Insights</h3>
+            <p>Practical clarity on nearby metro corridors, hospitals, schools, malls, and highway travel times before scheduling your family visit.</p>
+          </div>
+          <div class="why-card">
+            <span class="why-num">04</span>
+            <h3>Direct Home-Buying Assistance</h3>
+            <p>Reach our advisory team directly at +91 99539 03512 for site visits, floor plan walkthroughs, registry questions, and bank loan coordination.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 09: CONTACT US & ENQUIRY FORM -->
+    <section class="cd-sec cd-sec--beige" id="contact">
+      <div class="cd-wrap enquiry-grid">
+        <div class="enquiry-direct">
+          <div>
+            <span class="cd-kicker">Section 09 — Contact Us</span>
+            <h2 class="cd-heading" style="font-size:clamp(28px, 3.2vw, 42px);">Schedule a Visit or <span class="accent">Request Details</span></h2>
+            <p class="cd-lead" style="margin-top:12px;">Speak directly with Chaudhary Developers for availability updates, floor plan walkthroughs, payment schedules, or site visits.</p>
+          </div>
+
+          <div class="enquiry-phone-box">
+            <small>Direct Sales &amp; Visit Desk</small>
+            <a class="enquiry-phone-link" href="tel:+919953903512">+91 99539 03512</a>
+            <p class="enquiry-phone-note">Available for Noida Sector 110 walkthroughs &amp; Riverside City Haridwar enquiries.</p>
+          </div>
+
+          <div class="enquiry-cta-stack">
+            <a class="cd-btn-gold" href="tel:+919953903512">CALL NOW</a>
+            <a class="cd-btn-outline" target="_blank" rel="noopener noreferrer" href="https://wa.me/919953903512?text=Hello%20Chaudhary%20Developers%2C%20I%20would%20like%20to%20enquire%20about%20your%20properties.">WhatsApp</a>
+            <button type="button" class="cd-btn-outline" data-open-lead="General Enquiry">Quick Callback</button>
+          </div>
+        </div>
+
+        <form class="enquiry-form" id="mainEnquiryForm" novalidate>
+          <div class="enquiry-form-head">
+            <h3>Send Us Your Enquiry</h3>
+            <p>Share your requirements below — our property advisor will connect with verified options and visit timings.</p>
+          </div>
+          <div class="form-field">
+            <label for="eqName">Full Name *</label>
+            <input type="text" id="eqName" name="name" placeholder="Enter your full name" required />
+          </div>
+          <div class="form-field">
+            <label for="eqPhone">Mobile Number *</label>
+            <input type="tel" id="eqPhone" name="phone" placeholder="+91 98XXX XXXXX" required />
+          </div>
+          <div class="form-field">
+            <label for="eqEmail">Email Address (Optional)</label>
+            <input type="email" id="eqEmail" name="email" placeholder="you@example.com" />
+          </div>
+          <div class="form-field">
+            <label for="eqInterest">Interested In</label>
+            <select id="eqInterest" name="interested_in">
+              <option value="Residential Property">Residential Property</option>
+              <option value="2 BHK Apartment">2 BHK Apartment</option>
+              <option value="3 BHK Apartment">3 BHK Apartment</option>
+              <option value="Ready-to-Move Property">Ready-to-Move Property</option>
+              <option value="Investment Property">Investment Property</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-field form-field--full">
+            <label for="eqBudget">Preferred Budget</label>
+            <select id="eqBudget" name="preferred_budget">
+              <option value="Below ₹40 Lakh">Below ₹40 Lakh</option>
+              <option value="₹40–50 Lakh">₹40–50 Lakh</option>
+              <option value="₹50–60 Lakh">₹50–60 Lakh</option>
+              <option value="₹60–75 Lakh">₹60–75 Lakh</option>
+              <option value="₹75 Lakh+">₹75 Lakh+</option>
+              <option value="Not Decided Yet">Not Decided Yet</option>
+            </select>
+          </div>
+          <div class="form-field form-field--full">
+            <label for="eqMsg">Message *</label>
+            <textarea id="eqMsg" name="message" placeholder="Preferred location (Noida Sector 110 or Haridwar), visit timing, or questions..." required></textarea>
+          </div>
+          <div class="form-field form-field--full">
+            <button type="submit" class="cd-btn-gold" id="mainFormSubmitBtn" style="width:100%;">SEND ENQUIRY</button>
+          </div>
+          <div class="form-status" id="mainFormStatus" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- SECTION 10: FOOTER -->
+    <footer class="cd-footer">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo-badge">
+            <img src="/assets/aistudio/Chaudhary_Developers_Logo_26e8f692.png" alt="Chaudhary Developers — We Make Homes" />
+          </div>
+          <div style="font-family:'Outfit',sans-serif; font-size:18px; font-weight:600; color:#F8F5EF; letter-spacing:0.06em;">CHAUDHARY DEVELOPERS</div>
+          <div style="font-size:12px; letter-spacing:0.2em; color:#E7B66A; margin-top:4px;">WE MAKE HOMES</div>
+          <p style="font-size:13px; line-height:1.65; color:#EAE1D5; margin-top:12px; max-width:320px;">
+            Thoughtfully curated homes and residential opportunities across Noida Sector 110 and the NH-334 Haridwar corridor.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="#top" data-nav="top">Home</a></li>
+            <li><a href="#about" data-nav="about">About Us</a></li>
+            <li><a href="#properties" data-nav="properties">Featured Properties</a></li>
+            <li><a href="#videos" data-nav="videos">Video Walkthroughs</a></li>
+            <li><a href="#connectivity" data-nav="connectivity">Connectivity</a></li>
+            <li><a href="#contact" data-nav="contact">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Property Categories</h4>
+          <ul class="footer-links">
+            <li><button type="button" data-footer-cat="2-bhk">2 BHK Apartments</button></li>
+            <li><button type="button" data-footer-cat="3-bhk">3 BHK Apartments</button></li>
+            <li><button type="button" data-footer-cat="ready-to-move">Ready-to-Move Homes</button></li>
+            <li><button type="button" data-footer-cat="premium">Luxury 4 BHK &amp; Villas</button></li>
+            <li><button type="button" data-footer-cat="investment">Residential Plots</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Direct Advisory</h4>
+          <ul class="footer-links">
+            <li><a href="tel:+919953903512" style="color:#F8F5EF; font-weight:600;">+91 99539 03512</a></li>
+            <li><a target="_blank" rel="noopener noreferrer" href="https://wa.me/919953903512?text=Hello%20Chaudhary%20Developers%2C%20I%20would%20like%20more%20details.">Chat on WhatsApp</a></li>
+            <li><button type="button" data-open-lead="General Enquiry">Request a Callback</button></li>
+            <li style="font-size:12.5px; color:#EAE1D5; line-height:1.55;">Active Locations: Noida Sector 110 &amp; Haridwar (NH-334 Riverside City)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>CHAUDHARY DEVELOPERS — WE MAKE HOMES</span>
+        <span>Call +91 99539 03512 • Pricing &amp; loan figures subject to availability and lender verification.</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- SECTION 06: PROPERTY DETAILS MODAL / FULL VIEW -->
+  <div class="prop-modal" id="propertyModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+    <div class="prop-modal-card">
+      <div class="prop-modal-bar">
+        <div>
+          <span style="font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#E7B66A;" id="pmCategory">Property Details</span>
+          <div style="font-family:'Outfit',sans-serif; font-size:18px; font-weight:500; color:#F8F5EF;" id="pmBarTitle">Loading...</div>
+        </div>
+        <button type="button" class="prop-modal-close" id="pmCloseBtn">Close &amp; Return</button>
+      </div>
+      <div class="prop-modal-body" id="pmBody"></div>
+    </div>
+  </div>
+
+  <!-- LEAD GENERATION POPUP -->
+  <div class="lead-popup-backdrop" id="leadPopup" role="dialog" aria-modal="true" aria-labelledby="lpHeading">
+    <div class="lead-popup-dialog">
+      <aside class="lead-popup-aside">
+        <div>
+          <span class="lead-popup-aside-badge">Chaudhary Developers • We Make Homes</span>
+          <h3>Trusted Property Guidance Across Noida &amp; Haridwar</h3>
+          <div class="lead-popup-photo" style="margin-top:14px;">
+            <img src="/assets/extracted/noida_living.jpg" alt="Chaudhary Developers Featured Interior" loading="lazy" />
+          </div>
+          <ul class="lead-popup-aside-list">
+            <li>Ready-to-Move 2 &amp; 3 BHK in Noida Sector 110</li>
+            <li>Riverside City Villas, Plots &amp; 4 BHK + S (Haridwar)</li>
+            <li>Transparent Floor Plans, Pricing &amp; Loan Support</li>
+          </ul>
+        </div>
+        <div class="lead-popup-desk">
+          Direct Sales &amp; Advisory Desk
+          <a href="tel:+919953903512">+91 99539 03512</a>
+        </div>
+      </aside>
+
+      <div class="lead-popup-main">
+        <button type="button" class="lead-popup-close" id="lpCloseBtn" aria-label="Close callback form">&times;</button>
+        <div class="lead-popup-header">
+          <span class="cd-kicker" style="margin-bottom:8px;">Property Consultation</span>
+          <h2 id="lpHeading">Find Your Dream Home</h2>
+          <p>Share your details and our property consultant will contact you shortly to help you find the right property.</p>
+        </div>
+
+        <form class="lead-popup-form" id="leadPopupForm" novalidate>
+          <div class="form-field">
+            <label for="lpName">Full Name *</label>
+            <input type="text" id="lpName" name="name" placeholder="Enter your full name" required />
+          </div>
+          <div class="form-field">
+            <label for="lpPhone">Mobile Number *</label>
+            <input type="tel" id="lpPhone" name="phone" placeholder="+91 98XXX XXXXX" required />
+          </div>
+          <div class="form-field">
+            <label for="lpProperty">Interested Property</label>
+            <select id="lpProperty" name="interested_property"></select>
+          </div>
+          <div class="form-field">
+            <label for="lpBudget">Preferred Budget</label>
+            <select id="lpBudget" name="preferred_budget">
+              <option value="Below ₹40 Lakh">Below ₹40 Lakh</option>
+              <option value="₹40–50 Lakh">₹40–50 Lakh</option>
+              <option value="₹50–60 Lakh">₹50–60 Lakh</option>
+              <option value="₹60–75 Lakh">₹60–75 Lakh</option>
+              <option value="₹75 Lakh+">₹75 Lakh+</option>
+              <option value="Not Decided Yet">Not Decided Yet</option>
+            </select>
+          </div>
+          <div class="form-field form-field--full">
+            <label for="lpMessage">Message (Optional)</label>
+            <textarea id="lpMessage" name="message" placeholder="Preferred location, configuration, or callback timing..."></textarea>
+          </div>
+          <div class="form-field form-field--full">
+            <button type="submit" class="cd-btn-gold" id="lpSubmitBtn" style="width:100%;">REQUEST A CALLBACK</button>
+          </div>
+          <div class="form-status" id="lpStatus" aria-live="polite"></div>
+        </form>
+
+        <div class="lead-popup-success" id="lpSuccess" aria-live="polite">
+          <div class="lead-popup-success-badge">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+          </div>
+          <h3>Thank You!</h3>
+          <p>Your enquiry has been received successfully. Our team will contact you shortly.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:6px;">
+            <button type="button" class="cd-btn-gold" id="lpDoneBtn">Continue Browsing</button>
+            <a class="cd-btn-outline" href="tel:+919953903512">Call +91 99539 03512</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    (() => {
+      const ROOM_URL =
+        'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_114205_7235737c-137f-49d3-b967-ff0d65b5c4d3.png&w=2048&q=85';
+
+      const docEl = document.documentElement;
+      const body = document.body;
+      const story = document.getElementById('story');
+      const stage = document.getElementById('stage');
+
+      const nav = document.getElementById('nav');
+      const navLogo = document.getElementById('navLogo');
+      const navPill = document.getElementById('navPill');
+      const navLang = document.getElementById('navLang');
+      const navCall = document.getElementById('navCall');
+
+      const view = document.getElementById('view');
+      const sky = document.getElementById('sky');
+      const heroImg = document.getElementById('heroImg');
+      const heroVid = document.getElementById('heroVid');
+      const head = document.getElementById('head');
+      const word = document.getElementById('word');
+      const tower = document.getElementById('tower');
+      const towerImg = document.getElementById('towerImg');
+      const scriptEl = document.getElementById('script');
+      const shade = document.getElementById('shade');
+      const room = document.getElementById('room');
+      const roomCv = document.getElementById('roomCv');
+      const build = document.getElementById('build');
+      const para = document.getElementById('para');
+      const cards = [
+        document.getElementById('card0'),
+        document.getElementById('card1'),
+        document.getElementById('card2'),
+        document.getElementById('card3')
+      ];
+
+      const measureCv = document.createElement('canvas');
+      const measureCtx = measureCv.getContext('2d');
+
+      const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
+      const lerp = (a, b, t) => a + (b - a) * t;
+
+      // Cubic-bezier evaluator with Newton iteration + bisection fallback
+      function cubicBezier(x1, y1, x2, y2, u) {
+        if (u <= 0) return 0;
+        if (u >= 1) return 1;
+        const cx = 3 * x1;
+        const bx = 3 * (x2 - x1) - cx;
+        const ax = 1 - cx - bx;
+        const cy = 3 * y1;
+        const by = 3 * (y2 - y1) - cy;
+        const ay = 1 - cy - by;
+
+        let t = u;
+        let lo = 0;
+        let hi = 1;
+        for (let i = 0; i < 8; i++) {
+          const x = ((ax * t + bx) * t + cx) * t;
+          const err = x - u;
+          if (Math.abs(err) < 1e-6) break;
+          if (err < 0) lo = t;
+          else hi = t;
+          const dx = (3 * ax * t + 2 * bx) * t + cx;
+          if (Math.abs(dx) < 1e-6) {
+            t = 0.5 * (lo + hi);
+          } else {
+            const nt = t - err / dx;
+            t = nt > lo && nt < hi ? nt : 0.5 * (lo + hi);
+          }
+        }
+        return ((ay * t + by) * t + cy) * t;
+      }
+
+      // Fritsch-Carlson monotone cubic spline for ln S keyframes
+      const splineT = [9.0, 9.2, 9.5, 9.8, 10.1, 10.4, 10.63, 10.8, 10.97, 11.1, 11.3];
+      const splineY = [1.93, 1.749, 1.526, 1.253, 0.956, 0.642, 0.358, 0.166, 0.058, 0, 0];
+      const splineM = (() => {
+        const n = splineT.length;
+        const d = new Array(n - 1);
+        const m = new Array(n).fill(0);
+        for (let i = 0; i < n - 1; i++) {
+          d[i] = (splineY[i + 1] - splineY[i]) / (splineT[i + 1] - splineT[i]);
+        }
+        m[0] = d[0];
+        m[n - 1] = d[n - 2];
+        for (let i = 1; i < n - 1; i++) {
+          m[i] = d[i - 1] * d[i] <= 0 ? 0 : 0.5 * (d[i - 1] + d[i]);
+        }
+        for (let i = 0; i < n - 1; i++) {
+          if (Math.abs(d[i]) < 1e-12) {
+            m[i] = 0;
+            m[i + 1] = 0;
+          } else {
+            const a = m[i] / d[i];
+            const b = m[i + 1] / d[i];
+            const r = Math.hypot(a, b);
+            if (r > 3) {
+              const scale = 3 / r;
+              m[i] = scale * a * d[i];
+              m[i + 1] = scale * b * d[i];
+            }
+          }
+        }
+        return m;
+      })();
+
+      function evalLnS(t) {
+        const n = splineT.length;
+        if (t <= splineT[0]) return splineY[0];
+        if (t >= splineT[n - 1]) return splineY[n - 1];
+        let lo = 0;
+        let hi = n - 2;
+        while (lo <= hi) {
+          const mid = (lo + hi) >> 1;
+          if (t < splineT[mid]) hi = mid - 1;
+          else if (t > splineT[mid + 1]) lo = mid + 1;
+          else {
+            lo = mid;
+            break;
+          }
+        }
+        const i = lo;
+        const h = splineT[i + 1] - splineT[i];
+        const u = (t - splineT[i]) / h;
+        const u2 = u * u;
+        const u3 = u2 * u;
+        return (
+          (2 * u3 - 3 * u2 + 1) * splineY[i] +
+          (u3 - 2 * u2 + u) * h * splineM[i] +
+          (-2 * u3 + 3 * u2) * splineY[i + 1] +
+          (u3 - u2) * h * splineM[i + 1]
+        );
+      }
+
+      // State
+      const L = {
+        W: 1440,
+        H: 900,
+        s: 1,
+        phone: false,
+        sc: 1,
+        pw: 2048,
+        ph: 1360,
+        ox: 0,
+        oy: 0,
+        g: { x: 1025, y: 561.5, w: 1004, h: 773 },
+        sEnd: 1,
+        gyEnd: 561.5,
+        cards: [
+          { x: 0, y: 0, offX: 0, t0: 11.25, t1: 13.1 },
+          { x: 0, y: 0, offX: 0, t0: 11.25, t1: 13.1 },
+          { x: 0, y: 0, offX: 0, t0: 11.55, t1: 13.3 },
+          { x: 0, y: 0, offX: 0, t0: 11.55, t1: 13.3 }
+        ]
+      };
+
+      let roomKeyed = false;
+      let introReady = false;
+      let introStart = 0;
+      let pCur = 0;
+      let lastNow = performance.now();
+
+      const motionMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let reducedMotion = motionMQ.matches;
+
+      function tryPlayVideo() {
+        if (reducedMotion) {
+          heroVid.pause();
+          heroVid.classList.remove('on');
+          return;
+        }
+        if (heroVid.paused) {
+          const p = heroVid.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        }
+        if (!heroVid.paused && heroVid.readyState >= 2) {
+          heroVid.classList.add('on');
+        }
+      }
+
+      heroVid.addEventListener('playing', () => {
+        if (!reducedMotion) heroVid.classList.add('on');
+      });
+      heroVid.addEventListener('canplay', tryPlayVideo);
+
+      function onMotionChange() {
+        reducedMotion = motionMQ.matches;
+        if (reducedMotion) {
+          heroVid.pause();
+          heroVid.classList.remove('on');
+          introReady = true;
+          const maxScroll = Math.max(1, story.offsetHeight - L.H);
+          const pT = clamp(-story.getBoundingClientRect().top / maxScroll, 0, 1);
+          pCur = pT < 0.5 ? 0 : 1;
+        } else {
+          tryPlayVideo();
+        }
+      }
+      if (motionMQ.addEventListener) motionMQ.addEventListener('change', onMotionChange);
+      else if (motionMQ.addListener) motionMQ.addListener(onMotionChange);
+
+      // Key out green window glass on room canvas and grade room to black / dark brown / golden-orange
+      const roomImg = new Image();
+      roomImg.crossOrigin = 'anonymous';
+      roomImg.onload = () => {
+        const ctx = roomCv.getContext('2d');
+        ctx.clearRect(0, 0, 2048, 1360);
+        ctx.drawImage(roomImg, 0, 0, 2048, 1360);
+        const imgData = ctx.getImageData(0, 0, 2048, 1360);
+        const d = imgData.data;
+        for (let y = 0; y < 1360; y++) {
+          const rowFade = y >= 1170 ? Math.max(0, 1 - (y - 1170) / (1360 - 1170)) : 1;
+          const rowOff = y * 2048 * 4;
+          for (let x = 0; x < 2048; x++) {
+            const i = rowOff + x * 4;
+            const r = d[i] / 255;
+            const g = d[i + 1] / 255;
+            const b = d[i + 2] / 255;
+            const m = r > b ? r : b;
+            const k = g - m;
+            let a = d[i + 3] * rowFade;
+            let gr = g;
+            if (k > 0.05) {
+              let t = (k - 0.10) / 0.28;
+              if (t < 0) t = 0;
+              else if (t > 1) t = 1;
+              const ss = t * t * (3 - 2 * t);
+              a *= (1 - ss);
+              if (gr > m * 0.96) gr = m * 0.96;
+            }
+            d[i + 3] = Math.round(a);
+
+            // Re-grade indigo/rose room palette into deep chocolate brown #38251F / #493329 & #F39800 golden light (zero pure black)
+            if (a > 0) {
+              const lum = 0.299 * r + 0.587 * gr + 0.114 * b;
+              const warm = clamp((r - b) * 3.4, 0, 1);
+              const depth = Math.pow(lum, 1.08);
+              const nr = clamp(0.18 + depth * 0.94 + warm * 0.34, 0.18, 1);
+              const ng = clamp(0.12 + depth * 0.68 + warm * 0.18, 0.12, 1);
+              const nb = clamp(0.10 + depth * 0.52 - warm * 0.08, 0.10, 1);
+              d[i] = Math.round(nr * 255);
+              d[i + 1] = Math.round(ng * 255);
+              d[i + 2] = Math.round(nb * 255);
+            }
+          }
+        }
+        ctx.putImageData(imgData, 0, 0);
+        roomKeyed = true;
+      };
+      roomImg.src = ROOM_URL;
+
+      function applyCardMetrics(cs, phRatio) {
+        for (let i = 0; i < 4; i++) {
+          const c = cards[i];
+          c.style.setProperty('--cs', cs);
+          c.style.setProperty('--ph', phRatio);
+          c.classList.toggle('compact', cs < 0.8);
+        }
+      }
+
+      function maxCardHeight() {
+        let mh = 0;
+        for (let i = 0; i < 4; i++) {
+          const h = cards[i].offsetHeight;
+          if (h > mh) mh = h;
+        }
+        return mh;
+      }
+
+      function layout() {
+        const W = stage.clientWidth || window.innerWidth;
+        const H = stage.clientHeight || window.innerHeight;
+        const phone = H > 1.15 * W;
+        const s = phone
+          ? Math.min(W / 390, H / 700, 1.9)
+          : clamp(Math.min(W / 1440, H / 900), 0.62, 1.35);
+
+        L.W = W;
+        L.H = H;
+        L.s = s;
+        L.phone = phone;
+
+        body.classList.toggle('phone', phone);
+        docEl.style.setProperty('--s', s);
+        docEl.style.setProperty('--travel', (3.4 * H) + 'px');
+
+        // Plate cover
+        const sc = Math.max(W / 2048, H / 1360);
+        const pw = 2048 * sc;
+        const ph = 1360 * sc;
+        const ox = (W - pw) / 2;
+        const oy = (H - ph) / 2;
+
+        L.sc = sc;
+        L.pw = pw;
+        L.ph = ph;
+        L.ox = ox;
+        L.oy = oy;
+
+        sky.style.left = ox + 'px';
+        sky.style.top = (oy - 0.6 * ph) + 'px';
+        sky.style.width = pw + 'px';
+        sky.style.height = (1.6 * ph) + 'px';
+
+        heroImg.style.left = ox + 'px';
+        heroImg.style.top = oy + 'px';
+        heroImg.style.width = pw + 'px';
+        heroImg.style.height = ph + 'px';
+
+        towerImg.style.left = ox + 'px';
+        towerImg.style.top = oy + 'px';
+        towerImg.style.width = pw + 'px';
+        towerImg.style.height = ph + 'px';
+
+        heroVid.style.left = ox + 'px';
+        heroVid.style.top = (oy + 208 * sc) + 'px';
+        heroVid.style.width = pw + 'px';
+        heroVid.style.height = (1152 * sc) + 'px';
+
+        room.style.width = pw + 'px';
+        room.style.height = ph + 'px';
+
+        const g = {
+          x: ox + 1025 * sc,
+          y: oy + 561.5 * sc,
+          w: 1004 * sc,
+          h: 773 * sc
+        };
+        L.g = g;
+        const sEnd = phone ? Math.min(1, (0.92 * W) / g.w) : 1;
+        L.sEnd = sEnd;
+
+        // 1. Navigation layout
+        let navBottom = 0;
+        if (!phone) {
+          const cy = (H * 67) / 1012;
+          const logoTop = clamp(cy - navLogo.offsetHeight / 2, 8 * s, cy);
+          navLogo.style.left = (W * 93 / 1418) + 'px';
+          navLogo.style.right = 'auto';
+          navLogo.style.top = logoTop + 'px';
+
+          const callRight = (W * 92) / 1418;
+          navCall.style.left = 'auto';
+          navCall.style.right = callRight + 'px';
+          navCall.style.top = (cy - navCall.offsetHeight / 2) + 'px';
+
+          const engRight = Math.max(
+            (W * 216) / 1418,
+            callRight + navCall.offsetWidth + 16 * s
+          );
+          navLang.style.left = 'auto';
+          navLang.style.right = engRight + 'px';
+          navLang.style.top = (cy - navLang.offsetHeight / 2) + 'px';
+
+          const pillW = navPill.offsetWidth;
+          const logoRight = (W * 93) / 1418 + navLogo.offsetWidth;
+          const engLeft = W - engRight - navLang.offsetWidth;
+          let pillLeft = (W - pillW) / 2;
+          if (pillLeft < logoRight + 10 * s || pillLeft + pillW > engLeft - 10 * s) {
+            const availMid = 0.5 * (logoRight + engLeft);
+            pillLeft = clamp(availMid - pillW / 2, logoRight + 6 * s, engLeft - pillW - 6 * s);
+          }
+          navPill.style.left = pillLeft + 'px';
+          navPill.style.right = 'auto';
+          navPill.style.top = (cy - navPill.offsetHeight / 2) + 'px';
+
+          navBottom = Math.max(
+            navLogo.offsetTop + navLogo.offsetHeight,
+            navPill.offsetTop + navPill.offsetHeight,
+            navLang.offsetTop + navLang.offsetHeight,
+            navCall.offsetTop + navCall.offsetHeight
+          );
+        } else {
+          const topY = 18 * s;
+          navCall.style.left = 'auto';
+          navCall.style.right = (20 * s) + 'px';
+          navCall.style.top = topY + 'px';
+
+          const callH = navCall.offsetHeight;
+          const callW = navCall.offsetWidth;
+
+          navLogo.style.left = (20 * s) + 'px';
+          navLogo.style.right = 'auto';
+          navLogo.style.top = (topY + (callH - navLogo.offsetHeight) / 2) + 'px';
+
+          navLang.style.left = 'auto';
+          navLang.style.right = (20 * s + callW + 12 * s) + 'px';
+          navLang.style.top = (topY + (callH - navLang.offsetHeight) / 2) + 'px';
+
+          const pillY = Math.max(topY + callH, navLogo.offsetTop + navLogo.offsetHeight) + 12 * s;
+          navPill.style.left = ((W - navPill.offsetWidth) / 2) + 'px';
+          navPill.style.right = 'auto';
+          navPill.style.top = pillY + 'px';
+
+          navBottom = Math.max(
+            topY + callH,
+            navLogo.offsetTop + navLogo.offsetHeight,
+            pillY + navPill.offsetHeight
+          );
+        }
+
+        // 2. Build block & paragraph layout
+        if (!phone) {
+          build.classList.toggle('no-sub', H < 680);
+          build.style.left = (W * 93 / 1418) + 'px';
+          build.style.top = Math.max(navBottom + 14 * s, (H * 169) / 1012) + 'px';
+
+          para.style.left = 'auto';
+          para.style.right = (W * 68 / 1418) + 'px';
+          para.style.top = Math.max(navBottom + 14 * s, (H * 182) / 1012) + 'px';
+          para.style.bottom = 'auto';
+          if (H < 620) {
+            para.classList.add('wrap');
+            para.style.width = (0.4 * W) + 'px';
+          } else {
+            para.classList.remove('wrap');
+            para.style.width = 'auto';
+          }
+        } else {
+          build.classList.add('no-sub');
+          build.style.left = (20 * s) + 'px';
+          build.style.top = (navBottom + 20 * s) + 'px';
+
+          para.classList.remove('wrap');
+          para.style.left = (20 * s) + 'px';
+          para.style.right = (20 * s) + 'px';
+          para.style.top = 'auto';
+          para.style.bottom = (0.045 * H) + 'px';
+          para.style.width = 'auto';
+        }
+
+        const buildBottom = build.offsetTop + build.offsetHeight;
+
+        // 3. Measure and place "DREAM HOME" and "Find Your"
+        measureCtx.font = '400 100px "Pinyon Script", cursive';
+        const ms100 = measureCtx.measureText('Find Your');
+        const sInkW100 = ms100.actualBoundingBoxLeft + ms100.actualBoundingBoxRight;
+        const sFAsc100 = ms100.fontBoundingBoxAscent ?? 85;
+        const sFDesc100 = ms100.fontBoundingBoxDescent ?? 30;
+
+        measureCtx.font = '330 100px "Outfit", sans-serif';
+        const mw100 = measureCtx.measureText('DREAM HOME');
+        const capAsc100 = mw100.actualBoundingBoxAscent || 72;
+        const wFAsc100 = mw100.fontBoundingBoxAscent ?? 90;
+        const wFDesc100 = mw100.fontBoundingBoxDescent ?? 25;
+
+        let wordW, cap, inkLeft, capTop;
+        let scriptInkW, scriptInkLeft, scriptInkTop;
+
+        if (!phone) {
+          wordW = (W * 1303) / 1440;
+          cap = Math.min(((150 * H) / 900) * 1.22, (wordW * 150) / 1303);
+          wordW = Math.min(wordW, ((cap * 1303) / 150) * 1.25);
+          inkLeft = (W * 70) / 1440;
+          capTop = (H * 446) / 900;
+
+          scriptInkW = Math.min((W * 380) / 1440, (wordW * 380) / 1303);
+          scriptInkLeft = (W * 73) / 1440;
+        } else {
+          wordW = W - 40 * s;
+          cap = (wordW * 150) / 1303;
+          inkLeft = 20 * s;
+
+          scriptInkW = Math.min(W * 0.5, 250 * s);
+          scriptInkLeft = 20 * s;
+          scriptInkTop = buildBottom + 20 * s;
+        }
+
+        // Size & place script "Find Your"
+        const scriptFs = (100 * scriptInkW) / (sInkW100 || 250);
+        measureCtx.font = `400 ${scriptFs}px "Pinyon Script", cursive`;
+        const ms = measureCtx.measureText('Find Your');
+        const sInkH = ms.actualBoundingBoxAscent + ms.actualBoundingBoxDescent;
+        const sFAsc = ms.fontBoundingBoxAscent ?? (sFAsc100 * scriptFs) / 100;
+        const sFDesc = ms.fontBoundingBoxDescent ?? (sFDesc100 * scriptFs) / 100;
+        const sHalfL = (scriptFs - (sFAsc + sFDesc)) / 2;
+
+        if (!phone) {
+          scriptInkTop = capTop - sInkH * 0.836;
+          // Ensure no overlap with #build on short desktop/landscape heights
+          const minScriptTop = buildBottom + 8 * s;
+          if (scriptInkTop < minScriptTop) {
+            scriptInkTop = minScriptTop;
+            capTop = scriptInkTop + sInkH * 0.836;
+          }
+        } else {
+          capTop = scriptInkTop + sInkH * 1.04;
+        }
+
+        const scriptLeft = scriptInkLeft + ms.actualBoundingBoxLeft;
+        const scriptTop = scriptInkTop - (sHalfL + (sFAsc - ms.actualBoundingBoxAscent));
+        scriptEl.style.fontSize = scriptFs + 'px';
+        scriptEl.style.left = scriptLeft + 'px';
+        scriptEl.style.top = scriptTop + 'px';
+
+        // Size & place headline "DREAM HOME"
+        const wordFs = (100 * cap) / capAsc100;
+        measureCtx.font = `330 ${wordFs}px "Outfit", sans-serif`;
+        const mw = measureCtx.measureText('DREAM HOME');
+        const wInkW = mw.actualBoundingBoxLeft + mw.actualBoundingBoxRight;
+        const wScaleX = wordW / (wInkW || wordW);
+        const wFAsc = mw.fontBoundingBoxAscent ?? (wFAsc100 * wordFs) / 100;
+        const wFDesc = mw.fontBoundingBoxDescent ?? (wFDesc100 * wordFs) / 100;
+        const wHalfL = (wordFs - (wFAsc + wFDesc)) / 2;
+        const wCapAsc = mw.actualBoundingBoxAscent || cap;
+
+        const wordLeft = inkLeft + mw.actualBoundingBoxLeft * wScaleX;
+        const wordTop = capTop - (wHalfL + (wFAsc - wCapAsc));
+        word.style.fontSize = wordFs + 'px';
+        word.style.left = wordLeft + 'px';
+        word.style.top = wordTop + 'px';
+        word.style.transform = `scaleX(${wScaleX})`;
+
+        // 4. Property cards layout
+        if (!phone) {
+          L.gyEnd = g.y;
+          const topLimit = navBottom + 14 * s;
+          const bottomLimit = H - 12 * s;
+          const rowGap = 12 * s;
+
+          let cs = s;
+          let phRatio = 1;
+          applyCardMetrics(cs, phRatio);
+          let ch = maxCardHeight();
+
+          while (2 * ch + rowGap > bottomLimit - topLimit && cs > 0.5) {
+            cs = Math.max(0.5, cs - 0.02);
+            applyCardMetrics(cs, phRatio);
+            ch = maxCardHeight();
+          }
+
+          while (2 * ch + rowGap > bottomLimit - topLimit && phRatio > 0.45) {
+            phRatio = Math.max(0.45, phRatio - 0.02);
+            applyCardMetrics(cs, phRatio);
+            ch = maxCardHeight();
+          }
+
+          if (2 * ch + rowGap > bottomLimit - topLimit) {
+            // Single-row fallback for landscape phones
+            const rowGapX = 8 * s;
+            const cw = Math.min(266 * s, (W - 24 * s - 3 * rowGapX) / 4);
+            cs = cw / 266;
+            phRatio = 0.5;
+            applyCardMetrics(cs, phRatio);
+            ch = maxCardHeight();
+
+            const totalW = 4 * cw + 3 * rowGapX;
+            const startX = (W - totalW) / 2;
+            const rowY = bottomLimit - ch;
+            const order = [0, 2, 1, 3];
+            for (let idx = 0; idx < 4; idx++) {
+              const ci = order[idx];
+              const x = startX + idx * (cw + rowGapX);
+              const fromLeft = idx < 2;
+              const isInner = idx === 1 || idx === 2;
+              L.cards[ci] = {
+                x,
+                y: rowY,
+                offX: fromLeft ? -(x + cw + 40) : W - x + 40,
+                t0: isInner ? 11.55 : 11.25,
+                t1: isInner ? 13.3 : 13.1
+              };
+            }
+          } else {
+            const cw = 266 * cs;
+            const yMockTop = (H * 195) / 998;
+            const yMockBot = (H * 581) / 998;
+            const yTop = Math.min(Math.max(topLimit, yMockTop), bottomLimit - 2 * ch - rowGap);
+            const yBot = Math.max(Math.min(bottomLimit - ch, yMockBot), topLimit + ch + rowGap);
+
+            const x0 = Math.max(12 * s, (W * 79) / 1418);
+            const x1 = Math.min(W - 12 * s - cw, (W * 1339) / 1418 - cw);
+            let x2 = Math.max(12 * s, (W * 212) / 1418);
+            let x3 = Math.min(W - 12 * s - cw, (W * 1209) / 1418 - cw);
+            if (x2 + cw + 12 * s > x3) {
+              const mid = W / 2;
+              x2 = Math.max(12 * s, mid - 6 * s - cw);
+              x3 = Math.min(W - 12 * s - cw, mid + 6 * s);
+            }
+
+            L.cards[0] = { x: x0, y: yTop, offX: -(x0 + cw + 40), t0: 11.25, t1: 13.1 };
+            L.cards[1] = { x: x1, y: yTop, offX: W - x1 + 40, t0: 11.25, t1: 13.1 };
+            L.cards[2] = { x: x2, y: yBot, offX: -(x2 + cw + 40), t0: 11.55, t1: 13.3 };
+            L.cards[3] = { x: x3, y: yBot, offX: W - x3 + 40, t0: 11.55, t1: 13.3 };
+          }
+        } else {
+          // Portrait 2x2 grid
+          const gap = 10 * s;
+          const cw = Math.min(266 * s * 0.9, (W - 32 * s - gap) / 2);
+          const cs = cw / 266;
+          let phRatio = 1;
+          applyCardMetrics(cs, phRatio);
+
+          const minTop = navBottom + 10 * s;
+          const stepSpan = (1240 - 175) * sc;
+          let ch = maxCardHeight();
+          let gridTop = H - 16 * s - (2 * ch + gap);
+
+          while (gridTop - 6 * s - minTop < stepSpan * sEnd && phRatio > 0.52) {
+            phRatio = Math.max(0.52, phRatio - 0.02);
+            applyCardMetrics(cs, phRatio);
+            ch = maxCardHeight();
+            gridTop = H - 16 * s - (2 * ch + gap);
+          }
+
+          const availH = Math.max(80, gridTop - 6 * s - minTop);
+          const effSEnd = Math.min(sEnd, availH / stepSpan);
+          L.sEnd = effSEnd;
+
+          const gridW = 2 * cw + gap;
+          const xLeft = (W - gridW) / 2;
+          const xRight = xLeft + cw + gap;
+          const yTop = gridTop;
+          const yBot = gridTop + ch + gap;
+
+          const minGy = minTop + (g.h * effSEnd) / 2;
+          const stepOffset = (1240 - 561.5) * sc * effSEnd;
+          L.gyEnd = Math.max(
+            minGy,
+            Math.min(g.y, gridTop - 6 * s - stepOffset)
+          );
+
+          L.cards[0] = { x: xLeft, y: yTop, offX: -(xLeft + cw + 40), t0: 11.25, t1: 13.1 };
+          L.cards[1] = { x: xRight, y: yTop, offX: W - xRight + 40, t0: 11.25, t1: 13.1 };
+          L.cards[2] = { x: xLeft, y: yBot, offX: -(xLeft + cw + 40), t0: 11.55, t1: 13.3 };
+          L.cards[3] = { x: xRight, y: yBot, offX: W - xRight + 40, t0: 11.55, t1: 13.3 };
+        }
+      }
+
+      // Render loop
+      function render(now) {
+        const dt = Math.min(Math.max(0, (now - lastNow) / 1000), 0.1);
+        lastNow = now;
+
+        const { W, H, s, ox, oy, g, sEnd, gyEnd } = L;
+
+        // Intro clock I
+        let I = 0;
+        if (reducedMotion) {
+          I = 999;
+        } else if (introReady) {
+          I = (now - introStart) / 1000;
+        }
+
+        // Scroll clock T
+        const maxScroll = Math.max(1, story.offsetHeight - H);
+        const pT = clamp(-story.getBoundingClientRect().top / maxScroll, 0, 1);
+        if (reducedMotion) {
+          pCur = pT < 0.5 ? 0 : 1;
+        } else {
+          pCur += (pT - pCur) * (1 - Math.exp(-dt / 0.187));
+          if (Math.abs(pT - pCur) < 1e-4) pCur = pT;
+        }
+        const T = 6.8 + pCur * 6.6;
+
+        // Intro curves
+        const pPan = cubicBezier(0.45, 0.6, 0.65, 1, clamp(I / 2.6, 0, 1));
+        const panY = 0.355 * H * (1 - pPan);
+        const panScale = 1 + 0.13 * (1 - pPan);
+
+        let skyOffset = 0;
+        if (I < 1.15) {
+          skyOffset = 0.45;
+        } else if (I < 2.2) {
+          const pSky1 = cubicBezier(0.08, 0.9, 0.45, 0.95, (I - 1.15) / (2.2 - 1.15));
+          skyOffset = lerp(0.45, -0.063, pSky1);
+        } else if (I < 3.5) {
+          const pSky2 = cubicBezier(0.45, 0, 0.55, 1, (I - 2.2) / (3.5 - 2.2));
+          skyOffset = lerp(-0.063, 0, pSky2);
+        } else {
+          skyOffset = 0;
+        }
+
+        const pNav = cubicBezier(0.33, 0, 0.2, 1, clamp((I - 1.45) / (2.0 - 1.45), 0, 1));
+        const pHead = cubicBezier(0.3, 0.15, 0.2, 1, clamp((I - 2.6) / (4.5 - 2.6), 0, 1));
+        const pScript = cubicBezier(0.3, 0.15, 0.2, 1, clamp((I - 2.75) / (4.65 - 2.75), 0, 1));
+        const pCopy = cubicBezier(0.25, 0.75, 0.2, 1, clamp((I - 5.2) / (6.0 - 5.2), 0, 1));
+
+        // Scroll exit curves
+        const eScript = cubicBezier(0.5, 0, 0.75, 0.4, clamp((T - 6.82) / (7.25 - 6.82), 0, 1));
+        const eHead = cubicBezier(0.5, 0, 0.75, 0.4, clamp((T - 7.0) / (7.42 - 7.0), 0, 1));
+        const eCopy = cubicBezier(0.5, 0, 0.75, 0.4, clamp((T - 6.85) / (7.35 - 6.85), 0, 1));
+
+        // Pull-back & push-in
+        const lnS = evalLnS(T);
+        const q = clamp(1 - lnS / 1.93, 0, 1);
+        const pPush = cubicBezier(0.45, 0, 0.55, 1, clamp((T - 7.5) / (8.35 - 7.5), 0, 1));
+        const push = 1 + 0.3 * pPush * (1 - q);
+
+        const S = Math.exp(lnS) * Math.pow(sEnd, q);
+        const gy = lerp(g.y, gyEnd, q);
+
+        // Room transform
+        if (T >= 8.98 && roomKeyed) {
+          stage.style.background = '#38251F';
+          room.style.visibility = 'visible';
+          room.style.transform = `translate(${g.x}px, ${gy}px) scale(${S}) translate(${-g.x + ox}px, ${-g.y + oy}px)`;
+        } else {
+          stage.style.background = 'var(--sky)';
+          room.style.visibility = 'hidden';
+        }
+
+        // Visible glass rect R clipped to screen
+        const gw = g.w * S;
+        const gh = g.h * S;
+        const rLeft = Math.max(0, g.x - gw / 2);
+        const rRight = Math.min(W, g.x + gw / 2);
+        const rTop = Math.max(0, gy - gh / 2);
+        const rBottom = Math.min(H, gy + gh / 2);
+        const rW = Math.max(1, rRight - rLeft);
+        const rH = Math.max(1, rBottom - rTop);
+        const kc = Math.max(rW / W, rH / H);
+        const rcx = 0.5 * (rLeft + rRight);
+        const rcy = 0.5 * (rTop + rBottom);
+
+        const viewTx =
+          `translate(${rcx}px, ${rBottom}px) scale(${push}) translate(${-rcx}px, ${-rBottom}px) ` +
+          `translate(${rcx}px, ${rcy + panY}px) scale(${kc * panScale}) translate(${-W / 2}px, ${-H / 2}px)`;
+
+        view.style.transform = viewTx;
+        tower.style.transform = viewTx;
+
+        const viewScale = kc * panScale * push;
+        const skyRise = (skyOffset * H - panY) / viewScale;
+        const skyTx = `translateY(${skyRise}px)`;
+        heroImg.style.transform = skyTx;
+        heroVid.style.transform = skyTx;
+
+        // Nav — keep solid once scrolled into below-hero content
+        nav.style.opacity = window.scrollY > 40 ? 1 : pNav;
+
+        // Headline DREAM HOME
+        const headInOp = reducedMotion ? 1 : clamp((I - 2.6) / 0.12, 0, 1);
+        const headOp = headInOp * (1 - eHead);
+        const headY = 0.62 * H * (1 - pHead) + panY + 25 * s * eHead;
+        head.style.opacity = headOp;
+        head.style.transform = `translateY(${headY}px)`;
+
+        // Script "Find Your"
+        const scriptInOp = reducedMotion ? 1 : clamp((I - 2.75) / 0.12, 0, 1);
+        const scriptOp = scriptInOp * (1 - eScript);
+        const scriptY = 0.62 * H * (1 - pScript) + panY + 25 * s * eScript;
+        scriptEl.style.opacity = scriptOp;
+        scriptEl.style.transform = `translateY(${scriptY}px)`;
+
+        // Build, Paragraph & Shade
+        const copyOp = pCopy * (1 - eCopy);
+        const copyY = 18 * s * (1 - pCopy) + 25 * s * eCopy;
+        build.style.opacity = copyOp;
+        build.style.transform = `translateY(${copyY}px)`;
+        para.style.opacity = copyOp;
+        para.style.transform = `translateY(${copyY}px)`;
+        shade.style.opacity = copyOp;
+
+        // Cards
+        for (let i = 0; i < 4; i++) {
+          const c = L.cards[i];
+          const pCard = cubicBezier(0.25, 0.75, 0.2, 1, clamp((T - c.t0) / (c.t1 - c.t0), 0, 1));
+          if (pCard <= 0) {
+            cards[i].style.visibility = 'hidden';
+          } else {
+            cards[i].style.visibility = 'visible';
+            const cx = c.x + c.offX * (1 - pCard);
+            cards[i].style.transform = `translate(${cx}px, ${c.y}px)`;
+          }
+        }
+
+        requestAnimationFrame(render);
+      }
+
+      // Smooth nav & section scroll handlers
+      function scrollToTarget(fraction) {
+        const travel = Math.max(0, story.offsetHeight - L.H);
+        window.scrollTo({
+          top: fraction * travel,
+          behavior: reducedMotion ? 'auto' : 'smooth'
+        });
+      }
+
+      function scrollToSection(id) {
+        if (!id || id === 'top') {
+          window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+          return;
+        }
+        const el = document.getElementById(id);
+        if (!el) return;
+        const offset = L.phone ? 112 : 84;
+        const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - offset);
+        window.scrollTo({ top, behavior: reducedMotion ? 'auto' : 'smooth' });
+      }
+
+      nav.addEventListener('click', (e) => {
+        const link = e.target.closest('a[data-scroll]');
+        if (!link) return;
+        e.preventDefault();
+        const href = link.getAttribute('href') || '#top';
+        const targetId = href.replace('#', '');
+        const pills = navPill.querySelectorAll('a');
+        if (navPill.contains(link)) {
+          pills.forEach((a) => a.classList.remove('active'));
+          link.classList.add('active');
+        }
+        if (targetId === 'projects') {
+          scrollToSection('properties');
+        } else if (targetId === 'about' || targetId === 'contact' || targetId === 'top') {
+          scrollToSection(targetId);
+        } else {
+          scrollToTarget(parseFloat(link.getAttribute('data-scroll') || '0'));
+        }
+      });
+
+      build.addEventListener('click', () => {
+        scrollToTarget(1);
+      });
+
+      function syncNavActive() {
+        const threshold = L.phone ? 170 : 145;
+        const contactEl = document.getElementById('contact');
+        const propsEl = document.getElementById('properties');
+        const aboutEl = document.getElementById('about');
+        const pills = navPill.querySelectorAll('a');
+        let activeHref = '#top';
+        if (contactEl && contactEl.getBoundingClientRect().top <= threshold) activeHref = '#contact';
+        else if (propsEl && propsEl.getBoundingClientRect().top <= threshold) activeHref = '#projects';
+        else if (aboutEl && aboutEl.getBoundingClientRect().top <= threshold) activeHref = '#about';
+        pills.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === activeHref));
+        nav.classList.toggle('scrolled', window.scrollY > Math.max(0, story.offsetHeight - L.H + 30));
+      }
+      window.addEventListener('scroll', syncNavActive, { passive: true });
+
+      // Boot sequence
+      function startIntro() {
+        if (!introReady) {
+          introReady = true;
+          introStart = performance.now();
+        }
+        layout();
+      }
+
+      const heroDecoded = heroImg.complete
+        ? (heroImg.decode ? heroImg.decode().catch(() => {}) : Promise.resolve())
+        : new Promise((resolve) => {
+            heroImg.addEventListener('load', () => {
+              if (heroImg.decode) heroImg.decode().catch(() => {}).then(resolve);
+              else resolve();
+            }, { once: true });
+            heroImg.addEventListener('error', resolve, { once: true });
+          });
+
+      const fontsReady = document.fonts && document.fonts.ready
+        ? document.fonts.ready.catch(() => {})
+        : Promise.resolve();
+
+      fontsReady.then(layout);
+      Promise.all([heroDecoded, fontsReady]).then(startIntro);
+      setTimeout(startIntro, 3500);
+
+      window.addEventListener('resize', layout, { passive: true });
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', layout, { passive: true });
+      }
+
+      layout();
+      tryPlayVideo();
+      requestAnimationFrame(render);
+
+      // ===================================================================
+      // SECTIONS 02–10 VERIFIED PROPERTY DATA & INTERACTIVE CONTROLLERS
+      // ===================================================================
+      const PHONE_DISPLAY = '+91 99539 03512';
+      const PHONE_TEL = 'tel:+919953903512';
+      const WA_BASE = 'https://wa.me/919953903512?text=';
+
+      const PROPERTIES = [
+        {
+          id: 'noida-3bhk-110',
+          title: '3 BHK Ready-to-Move Apartment',
+          badge: 'Ready to Move',
+          type: '3 BHK Residential Flat',
+          location: 'Noida Sector 110 • Near Yatharth Hospital',
+          address: 'Sector 110, Noida, Uttar Pradesh (Front / Road-Side Facing)',
+          bhk: '3 BHK',
+          area: '1,400 Sq. Ft.',
+          price: '₹62 Lakh',
+          downPayment: '₹10 Lakh Down Payment',
+          furnishing: 'Semi-Furnished',
+          categories: ['all', '3-bhk', 'residential', 'ready-to-move', 'premium'],
+          cardImage: '/assets/extracted/noida_living.jpg',
+          gallery: [
+            { src: '/assets/extracted/noida_living.jpg', alt: 'Finished Living & Drawing Room with Cove Lighting' },
+            { src: '/assets/extracted/noida_kitchen.jpg', alt: 'Teal & White Modular Kitchen with Soft-Close Drawers' },
+            { src: '/assets/extracted/noida_tvpanel.jpg', alt: 'Backlit Marble-Look TV Panel & Wood Slats' },
+            { src: '/assets/extracted/noida3bhk_wardrobe.jpg', alt: 'Bedroom Wardrobe & Wood Trim Finishing' },
+            { src: '/assets/extracted/noida3bhk_kitchen.jpg', alt: 'Modular Kitchen Storage Cabinets' },
+            { src: '/assets/extracted/noida3bhk_balcony.jpg', alt: 'Front Road-Facing Balcony View' },
+            { src: '/assets/extracted/noida_smartlock.jpg', alt: 'Sample Unit Smart Main Door Lock' },
+            { src: '/assets/extracted/noida_plan_30x45.jpg', alt: '30 × 45 Typical Floor Plan Reference' }
+          ],
+          videos: [
+            { src: '/assets/aistudio/WhatsApp_Video_2026-12-03_at_4.39.21_PM__2__354316a8.mp4', label: '3 BHK Walkthrough (Noida Sec 110)' },
+            { src: '/assets/aistudio/WhatsApp_Video_2026-12-03_at_4.39.21_PM__1__68fe66d2.mp4', label: 'Sample Finished Tour & Amenities' },
+            { src: '/assets/aistudio/WhatsApp_Video_2026-12-03_at_4.39.21_PM_f98a8c06.mp4', label: 'Sample Interior Finishes Tour' }
+          ],
+          shortDesc: 'Front road-facing 3 BHK flat near Yatharth Hospital and NSEZ/Sector 101 metro corridor with registry open.',
+          description: 'This ready-to-move 3 BHK apartment in Noida Sector 110 offers front / road-side facing ventilation, registry open status, and semi-furnished interiors completed with ceiling fans, false ceilings, recessed lights, an LED TV panel, wardrobes, and a modular kitchen (RO & chimney showcased in the finished sample tour). Designed for immediate family living with convenient access to daily transit, schools, and healthcare.',
+          pricingRows: [
+            ['Asking Price', '₹62 Lakh'],
+            ['Estimated Down Payment', '₹10 Lakh'],
+            ['Balance / Financing', '80% – 90% Home Loan*'],
+            ['Registry Status', 'Open'],
+            ['Facing', 'Front / Road-Side Facing']
+          ],
+          features: [
+            'Semi-furnished layout with false ceiling, LED cove lighting & fans',
+            'Backlit LED / TV panel & marble-look living room finishes',
+            'Modular kitchen with upper/lower cabinetry (RO & chimney in sample showcase)',
+            'Full-height wardrobes with storage in bedrooms',
+            'Front balcony overlooking road & digital smart door lock (sample unit)'
+          ],
+          nearby: [
+            'NSEZ & Sector 101 Metro Stations: within ~2 – 3 km',
+            'Yatharth Multi-Speciality Hospital: within ~1 – 2 km',
+            'Schools, neighbourhood parks & shopping malls: within ~3 km'
+          ],
+          loanNote: '80% to 90% bank loan available with ₹10 Lakh down payment (subject to lender eligibility and document verification).'
+        },
+        {
+          id: 'sky-homes-2bhk',
+          title: 'Sky Homes — 2 BHK Residence',
+          badge: 'Ready to Move',
+          type: '2 BHK Residential Flat',
+          location: 'Noida Sector 110',
+          address: 'Sky Homes, Sector 110, Noida, Uttar Pradesh',
+          bhk: '2 BHK',
+          area: '1,010 Sq. Ft.',
+          price: '₹46 Lakh',
+          downPayment: '₹6 Lakh Down Payment',
+          furnishing: 'Semi-Furnished',
+          categories: ['all', '2-bhk', 'residential', 'ready-to-move'],
+          cardImage: '/assets/extracted/sky2bhk_tv_unit.jpg',
+          gallery: [
+            { src: '/assets/extracted/sky2bhk_tv_unit.jpg', alt: 'Living Room TV Console with Wood & Marble Panel' },
+            { src: '/assets/extracted/sky2bhk_kitchen.jpg', alt: 'L-Shaped Modular Kitchen with Overhead Storage' },
+            { src: '/assets/extracted/sky2bhk_ceiling.jpg', alt: 'Bedroom Geometric LED False Ceiling' },
+            { src: '/assets/extracted/sky2bhk_wardrobe.jpg', alt: 'Sliding Marble-Finish Bedroom Almirah' },
+            { src: '/assets/extracted/sky2bhk_living.jpg', alt: 'Spacious Drawing Room Wall Moulding & Marble Flooring' },
+            { src: '/assets/extracted/noida_plan_30x45.jpg', alt: '30 × 45 Typical Residential Floor Plan Reference' }
+          ],
+          videos: [
+            { src: '/assets/aistudio/WhatsApp_Video_2026-12-03_at_4.53.34_PM_710684c7.mp4', label: 'Sky Homes 2 BHK Walkthrough (1,010 Sq. Ft.)' }
+          ],
+          shortDesc: 'Well-planned 1,010 sq. ft. 2 BHK flat with false ceilings, wooden almirah, modular kitchen, and 24-hour CCTV surveillance.',
+          description: 'Sky Homes in Noida Sector 110 delivers a thoughtfully finished 1,010 sq. ft. 2 BHK apartment tailored for nuclear families and working professionals. Every living space features plastic paint, multi-tier LED false ceilings, ceiling fans, a marble-finish sliding wooden almirah, TV panel, and L-shaped modular kitchen—backed by 24-hour CCTV surveillance and walkable access to schools and parks.',
+          pricingRows: [
+            ['Asking Price', '₹46 Lakh'],
+            ['Super Built-Up / Stated Area', '1,010 Sq. Ft.'],
+            ['Estimated Down Payment', '₹6 Lakh'],
+            ['Balance / Financing', '~80% Home Loan*'],
+            ['Registry Status', 'Open']
+          ],
+          features: [
+            'L-shaped Modular Kitchen with gloss overhead & lower drawers',
+            'False ceiling with LED lights in all bedrooms & drawing room',
+            'Sliding wooden almirah with vanity shelf, plastic paint & ceiling fans',
+            'Custom TV panel & marble-look flooring throughout',
+            '24-Hour CCTV surveillance around building premises'
+          ],
+          nearby: [
+            'Metro Station (NSEZ / Sec-101 corridor): ~1.5 – 2 km',
+            '4 – 5 Schools: ~500 – 600 m | Green Park: ~500 m',
+            'Multi-Speciality Hospital: ~1 – 2 km | 2 – 3 Malls: within ~2 km'
+          ],
+          loanNote: 'Approx. 80% loan facility available with ₹6 Lakh down payment (subject to lender eligibility and property verification).'
+        },
+        {
+          id: 'riverside-4bhk',
+          title: 'Riverside City — 4 BHK + S Apartments',
+          badge: 'Township Residence',
+          type: '4 BHK + Servant Apartment',
+          location: 'NH-334, Patanjali Corridor, Haridwar',
+          address: 'NH-334, Patanjali Yogpeeth Corridor, Haridwar, Uttarakhand 247665',
+          bhk: '4 BHK + Servant',
+          area: '2,700 Sq. Ft.',
+          price: 'BSP ₹5,500 / Sq. Ft.',
+          downPayment: '30:70 & 50:50 Plans',
+          furnishing: '2-Ton Godrej Inverter AC in Living Room (Brochure Spec)',
+          categories: ['all', 'residential', 'premium', 'investment'],
+          cardImage: '/assets/extracted/rc_clubhouse.jpg',
+          gallery: [
+            { src: '/assets/extracted/rc_clubhouse.jpg', alt: 'Glass-Fronted Clubhouse & Landscaped Lawns' },
+            { src: '/assets/extracted/rc_gateway.jpg', alt: 'Twin-Arch Entrance Gateway' },
+            { src: '/assets/extracted/rc_parks.jpg', alt: 'Parks & Palm-Lined Avenues' },
+            { src: '/assets/extracted/rc_aerial.jpg', alt: 'Aerial Township Perspective' },
+            { src: '/assets/extracted/rc_plan_4bhk.jpg', alt: '2,700 Sq. Ft. 4 BHK + S Architectural Floor Plan' },
+            { src: '/assets/aistudio/WhatsApp_Image_2026-12-03_at_4.30.56_PM_b476efd2.jpeg', alt: '4 BHK + S Pricing & Payment Plan Sheet' }
+          ],
+          videos: [],
+          shortDesc: 'Expansive 2,700 sq. ft. 100% Vastu-compliant 4 BHK + Servant residences with clubhouse, pool & NH-334 connectivity.',
+          description: 'Riverside City (project by Golden Avenue Developers, HRDA Approved & Project RERA Reg. No. UKREP06260000743) offers expansive 2,700 sq. ft. 4 BHK + S apartments along Haridwar’s NH-334 Patanjali Yogpeeth corridor. Homes feature 100% Vastu-compliant planning, a dedicated temple space in the living room, servant room, 1 covered + 1 open parking allocation, and a Godrej 2-ton inverter AC in the living room.',
+          pricingRows: [
+            ['Basic Sale Price (BSP)', '₹5,500 / sq. ft.'],
+            ['GST', '5%'],
+            ['Car Parking', '₹3,00,000'],
+            ['Power Backup (4 KVA)', '₹1,40,000'],
+            ['Electricity Infra & Club', '₹1,00,000 + ₹5,00,000'],
+            ['Optional 4th Floor Terrace Right', '+ ₹15,00,000'],
+            ['Payment Plans', '30:70 Plan & 50:50 Plan']
+          ],
+          features: [
+            '2,700 sq. ft. layout with Drawing (18\'-4"×14\'-2"), Dining, Servant Room & 2 Balconies',
+            '100% Vastu-compliant planning with dedicated temple space & lift access',
+            'Glass-fronted Clubhouse with Swimming Pool & Gymnasium + 3 Landscaped Parks',
+            'Trusted spec brands: Godrej AC, Somany, CenturyPly, Asian Paints, Johnson Lifts, Jaquar, Legrand',
+            'Gated township with 24×7 CCTV, STP & rainwater harvesting (Project RERA: UKREP06260000743)'
+          ],
+          nearby: [
+            'COER University (1 min) • Montfort School Roorkee & Quadra (2 min)',
+            'Patanjali Yogpeeth, Crystal World & IIT Roorkee (5 min) • SIDCUL / Pentagon Mall (7 min)',
+            'Har Ki Pauri Ganga Ghats (15 – 20 min) • 180 km from Noida Office'
+          ],
+          loanNote: '30:70 & 50:50 payment schedules offered per pricing sheet (bank loan financing subject to lender eligibility and project approvals).'
+        },
+        {
+          id: 'riverside-villas',
+          title: 'Riverside City — 3 & 5 BHK Gated Villas',
+          badge: 'Township Villas',
+          type: '3 BHK & 5 BHK G+1 Villas',
+          location: 'NH-334, Patanjali Corridor, Haridwar',
+          address: 'NH-334, Patanjali Yogpeeth Corridor, Haridwar, Uttarakhand 247665',
+          bhk: '3 & 5 BHK Villas',
+          area: '32\'-8" Frontage • Plunge Pool & Porch',
+          price: 'Price on Enquiry',
+          downPayment: 'Schedule Advisory Call',
+          furnishing: 'Gated G+1 Architectural Plan',
+          categories: ['all', 'residential', 'premium', 'investment'],
+          cardImage: '/assets/extracted/rc_family.jpg',
+          gallery: [
+            { src: '/assets/extracted/rc_family.jpg', alt: 'Riverside City Family Lawns & Villa Avenues' },
+            { src: '/assets/extracted/rc_security.jpg', alt: '24x7 Gated & Secure Residential Streets' },
+            { src: '/assets/extracted/rc_plan_3bhk_villa.jpg', alt: '3 BHK Villa Ground & First Floor Plan' },
+            { src: '/assets/extracted/rc_plan_5bhk_villa.jpg', alt: '5 BHK Villa Ground & First Floor Plan' },
+            { src: '/assets/extracted/rc_clubhouse.jpg', alt: 'Clubhouse, Swimming Pool & Gymnasium' }
+          ],
+          videos: [],
+          shortDesc: 'Two-level 3 BHK & 5 BHK independent villas with front plunge pool, 2-car porch, open terrace, and clubhouse privileges.',
+          description: 'Crafted within the gated Riverside City township in Haridwar (Project RERA Reg. No. UKREP06260000743), the 3 BHK and 5 BHK Ground + First Floor villas combine privacy with full township resort amenities. Plans feature a 32\'-8" frontage, 2-car porch, front open garden with an 8\'-0" × 10\'-0" pool, expansive 28\'-0" × 15\'-0" dining lobby, rear open courtyard, and upper terrace.',
+          pricingRows: [
+            ['Villa Configurations', '3 BHK & 5 BHK (G + 1 Floor)'],
+            ['Plot Frontage (per Plan)', '32\'-8" with 2-Car Porch'],
+            ['Private Pool Space', '8\'-0" × 10\'-0" Front Court Pool'],
+            ['Pricing & Availability', 'Available on Enquiry']
+          ],
+          features: [
+            'Available in both 3 BHK and 5 BHK Ground + 1st Floor layouts',
+            'Private 2-car porch, front green with plunge pool & rear open space',
+            'Expansive 28\'-0" × 15\'-0" dining lobby, dress rooms & open upper terraces',
+            'Full access to Clubhouse, Pool, Gym, Parks, Play Lawns & Temple / Havan Space',
+            '24×7 CCTV monitored gated entrance along NH-334'
+          ],
+          nearby: [
+            'NH-334 Patanjali Yogpeeth Corridor (~5 min to Patanjali & IIT Roorkee)',
+            'Montfort School (2 min) • Hyatt Place (3–7 min) • Pentagon Mall (7 min)',
+            'Har Ki Pauri Ganga Ghats (~15 – 20 min)'
+          ],
+          loanNote: 'Pricing sheet for villa inventory is shared directly on request — call +91 99539 03512 for current villa quotes and bank loan guidance.'
+        },
+        {
+          id: 'riverside-plots',
+          title: 'Riverside City — 300 Sq. Yd.* Plots',
+          badge: 'Township Plots',
+          type: 'Residential Plots',
+          location: 'NH-334, Patanjali Corridor, Haridwar',
+          address: 'NH-334, Patanjali Yogpeeth Corridor, Haridwar, Uttarakhand 247665',
+          bhk: 'Residential Land',
+          area: '300 Sq. Yd.*',
+          price: 'BSP ₹58,500 / Sq. Yd.',
+          downPayment: '10% Booking (DP / Flexi)',
+          furnishing: 'Ready Infrastructure Township',
+          categories: ['all', 'residential', 'investment'],
+          cardImage: '/assets/extracted/rc_parks.jpg',
+          gallery: [
+            { src: '/assets/extracted/rc_parks.jpg', alt: 'Palm-Lined Avenues & Landscaped Township Plots' },
+            { src: '/assets/extracted/rc_gateway.jpg', alt: 'Twin-Arch Signature Gateway' },
+            { src: '/assets/extracted/rc_aerial.jpg', alt: 'Master Township Aerial Perspective' },
+            { src: '/assets/extracted/rc_location_map.jpg', alt: 'Haridwar Connectivity & Distance Map' },
+            { src: '/assets/aistudio/WhatsApp_Image_2026-12-03_at_4.30.57_PM_496c16b7.jpeg', alt: 'Official Plot Launch Pricing & Payment Plan Sheet' }
+          ],
+          videos: [],
+          shortDesc: '300 sq. yd.* gated township plots with 15m road access, DP & Flexi payment plans, and clubhouse infrastructure.',
+          description: 'Build your bespoke residence inside HRDA & Project RERA approved Riverside City (UKREP06260000743). The 300 sq. yd.* residential plots sit along landscaped avenues and palm-lined roads with twin-arch gated security, electricity infrastructure, STP, rainwater harvesting, and flexible 30-day DP or 90-day payment plans.',
+          pricingRows: [
+            ['Plot Size', '300 Sq. Yd.*'],
+            ['Launch BSP', '₹58,500 / sq. yd.'],
+            ['Club Charges', '₹5,00,000'],
+            ['Electricity Infra Charges', '₹1,00,000'],
+            ['PLC (15m Road / Park / Corner)', '5%*'],
+            ['DP Plan (10% -> 90% in 30 days)', '₹1,800/sq.yd. Extra Discount'],
+            ['Flexi Plan', '10% Booking -> 90% in 90 Days']
+          ],
+          features: [
+            '300 sq. yd.* residential plot parcels inside a gated campus',
+            'DP Plan includes ₹1,800 / sq. yd. additional discount within 30 days',
+            '15-metre-wide road-facing, park-facing & corner PLC options available',
+            'Access to 3 landscaped parks, temple/havan space & glass-fronted clubhouse',
+            'Underground services, STP & 24×7 CCTV township security'
+          ],
+          nearby: [
+            'NH-334 Highway frontage • COER University (1 min) • Montfort School (2 min)',
+            'Patanjali Yogpeeth & Crystal World (5 min) • SIDCUL / Pentagon Mall (7 min)',
+            'Har Ki Pauri (15 – 20 min) • 180 km from Noida Corporate Office'
+          ],
+          loanNote: 'Plot loans and installment schedules under DP / Flexi plans are subject to project developer terms and lender eligibility.'
+        }
+      ];
+
+      const VIDEOS = [
+        {
+          id: 'vid-sky2bhk',
+          propId: 'sky-homes-2bhk',
+          src: '/assets/aistudio/WhatsApp_Video_2026-12-03_at_4.53.34_PM_710684c7.mp4',
+          poster: '/assets/extracted/sky2bhk_tv_unit.jpg',
+          thumbTitle: 'Sky Homes 2 BHK',
+          thumbSub: '₹46L • 1,010 Sq. Ft.',
+          tag: '2 BHK • 1,010 Sq. Ft. • ₹46 Lakh',
+          title: 'Sky Homes — 2 BHK Ready Apartment Walkthrough',
+          desc: 'Complete tour of the 1,010 sq. ft. 2 BHK apartment in Noida Sector 110 showing the living room TV console, L-shaped modular kitchen, geometric false ceilings, and sliding bedroom wardrobe.',
+          bullets: [
+            'Asking Price: ₹46 Lakh (₹6L Down Payment)',
+            'Semi-Furnished: Modular Kitchen & Almirah',
+            'LED False Ceiling in Bedrooms & Drawing',
+            '24-Hour CCTV & Near Schools/Park (~500m)'
+          ]
+        },
+        {
+          id: 'vid-noida3bhk',
+          propId: 'noida-3bhk-110',
+          src: '/assets/aistudio/WhatsApp_Video_2026-12-03_at_4.39.21_PM__2__354316a8.mp4',
+          poster: '/assets/extracted/noida3bhk_wardrobe.jpg',
+          thumbTitle: 'Noida Sec-110 3 BHK',
+          thumbSub: '₹62L • 1,400 Sq. Ft.',
+          tag: '3 BHK • 1,400 Sq. Ft. • ₹62 Lakh',
+          title: '3 BHK Apartment Walkthrough — Near Yatharth Hospital',
+          desc: 'Spoken walkthrough inside the front/road-facing 3 BHK residence in Noida Sector 110 showcasing wood trim rooms, kitchen setup, wardrobes, balcony, and nearby NSEZ/Sector 101 metro connectivity.',
+          bullets: [
+            'Asking Price: ₹62 Lakh (₹10L Down Payment)',
+            'Registry Open • 80% Loan Available*',
+            'Near Yatharth Hospital & NSEZ/Sec-101 Metro',
+            'Front / Road-Side Facing Balcony'
+          ]
+        },
+        {
+          id: 'vid-tour110',
+          propId: 'noida-3bhk-110',
+          src: '/assets/aistudio/WhatsApp_Video_2026-12-03_at_4.39.21_PM__1__68fe66d2.mp4',
+          poster: '/assets/extracted/noida_living.jpg',
+          thumbTitle: 'Ready Units Tour',
+          thumbSub: '2 BHK ₹46L | 3 BHK ₹62L',
+          tag: 'Noida Sector 110 • Ready to Move',
+          title: 'Finished Sample Apartment & Noida Sec-110 Overview',
+          desc: 'Walk through the completed sample flat highlighting chandelier lighting, teal/white modular kitchen drawers, backlit TV panel, bedrooms, washroom, and proximity to NSEZ Metro.',
+          bullets: [
+            'Covers 2 BHK (₹46L) & 3 BHK (₹62L) Options',
+            'NSEZ & Sec-101 Metro within 2–3 km',
+            'Yatharth Hospital (~2 km) & Malls within 3 km',
+            'Registry Open • 80%–90% Loan Approved*'
+          ]
+        },
+        {
+          id: 'vid-edit110',
+          propId: 'noida-3bhk-110',
+          src: '/assets/aistudio/WhatsApp_Video_2026-12-03_at_4.39.21_PM_f98a8c06.mp4',
+          poster: '/assets/extracted/noida_kitchen.jpg',
+          thumbTitle: 'Interior Finishes Showcase',
+          thumbSub: 'Sample Unit Details',
+          tag: 'Sample Residence Finishes',
+          title: 'Detailed Interior Finishes & Kitchen Craftsmanship',
+          desc: 'Close-up walkthrough showcasing soft-close modular kitchen drawers, glass showcase cabinets, smart main door lock, bedroom wardrobe, and marble-look drawing room flooring.',
+          bullets: [
+            'Soft-Close Teal & White Modular Kitchen',
+            'Smart Digital Main Door Lock Feature',
+            'Dual Fans, Chandelier & False Ceiling Cove',
+            'Ready for Family Visits: +91 99539 03512'
+          ]
+        }
+      ];
+
+      const CATEGORIES = [
+        { id: 'all', label: 'All Properties' },
+        { id: '2-bhk', label: '2 BHK Apartments' },
+        { id: '3-bhk', label: '3 BHK Apartments' },
+        { id: 'ready-to-move', label: 'Ready-to-Move Properties' },
+        { id: 'premium', label: 'Premium Homes & Villas' },
+        { id: 'investment', label: 'Township & Plots' }
+      ];
+
+      function renderPropertyCard(p) {
+        return `
+          <article class="prop-card">
+            <div class="prop-media">
+              <img src="${p.cardImage}" alt="${p.title}" loading="lazy" />
+              <span class="prop-tag">${p.badge}</span>
+              <span class="prop-price-pill">${p.price}</span>
+            </div>
+            <div class="prop-body">
+              <div>
+                <div class="prop-loc">${p.location}</div>
+                <h3 class="prop-title">${p.title}</h3>
+              </div>
+              <p class="prop-desc">${p.shortDesc}</p>
+              <div class="prop-specs-grid">
+                <div class="prop-spec-item"><small>Configuration</small><span>${p.bhk}</span></div>
+                <div class="prop-spec-item"><small>Area / Size</small><span>${p.area}</span></div>
+                <div class="prop-spec-item"><small>Furnishing</small><span>${p.furnishing.split('(')[0].trim()}</span></div>
+                <div class="prop-spec-item"><small>Plan / Down Payment</small><span>${p.downPayment}</span></div>
+              </div>
+              <div class="prop-actions">
+                <button type="button" class="cd-btn-gold" data-open-prop="${p.id}">View Details</button>
+                <button type="button" class="cd-btn-outline" data-open-lead="${p.id}">Enquire Now</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      // Render Section 03 Featured Grid
+      const featuredGrid = document.getElementById('featuredGrid');
+      if (featuredGrid) {
+        featuredGrid.innerHTML = PROPERTIES.map(renderPropertyCard).join('');
+      }
+
+      // Render Section 05 Filters & Explorer Grid
+      const filterBar = document.getElementById('filterBar');
+      const exploreGrid = document.getElementById('exploreGrid');
+      let currentCategory = 'all';
+
+      function setCategory(catId) {
+        currentCategory = catId;
+        if (filterBar) {
+          filterBar.querySelectorAll('.filter-btn').forEach((b) => {
+            b.classList.toggle('active', b.getAttribute('data-cat') === catId);
+          });
+        }
+        if (exploreGrid) {
+          const list = PROPERTIES.filter((p) => catId === 'all' || p.categories.includes(catId));
+          exploreGrid.innerHTML = list.map(renderPropertyCard).join('');
+        }
+      }
+
+      if (filterBar) {
+        filterBar.innerHTML = CATEGORIES.map(
+          (c) => `<button type="button" class="filter-btn ${c.id === 'all' ? 'active' : ''}" data-cat="${c.id}">${c.label}</button>`
+        ).join('');
+        filterBar.addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-cat]');
+          if (btn) setCategory(btn.getAttribute('data-cat'));
+        });
+      }
+      setCategory('all');
+
+      // Footer links & categories
+      document.querySelectorAll('a[data-nav]').forEach((a) => {
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          scrollToSection(a.getAttribute('data-nav'));
+        });
+      });
+
+      document.querySelectorAll('button[data-footer-cat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setCategory(btn.getAttribute('data-footer-cat'));
+          scrollToSection('explore');
+        });
+      });
+
+      // Section 04 Video Showcase Controller
+      const showcaseVideo = document.getElementById('showcaseVideo');
+      const showcaseVideoSrc = document.getElementById('showcaseVideoSrc');
+      const vidOverlay = document.getElementById('vidOverlay');
+      const vidTag = document.getElementById('vidTag');
+      const vidTitle = document.getElementById('vidTitle');
+      const vidDesc = document.getElementById('vidDesc');
+      const vidBullets = document.getElementById('vidBullets');
+      const vidPlaylist = document.getElementById('vidPlaylist');
+      const vidToggleBtn = document.getElementById('vidToggleBtn');
+      const vidDetailBtn = document.getElementById('vidDetailBtn');
+      let activeVidIndex = 0;
+
+      function syncOverlay() {
+        if (!showcaseVideo || !vidOverlay) return;
+        vidOverlay.classList.toggle('hidden', !showcaseVideo.paused);
+      }
+
+      function selectVideo(idx, autoPlay) {
+        const v = VIDEOS[idx];
+        if (!v || !showcaseVideo) return;
+        activeVidIndex = idx;
+        showcaseVideo.pause();
+        showcaseVideo.poster = v.poster;
+        showcaseVideoSrc.src = v.src;
+        showcaseVideo.load();
+        vidTag.textContent = v.tag;
+        vidTitle.textContent = v.title;
+        vidDesc.textContent = v.desc;
+        vidBullets.innerHTML = v.bullets.map((b) => `<li>${b}</li>`).join('');
+        vidPlaylist.querySelectorAll('.vid-thumb-btn').forEach((btn, i) => {
+          btn.classList.toggle('active', i === idx);
+        });
+        syncOverlay();
+        if (autoPlay) {
+          const p = showcaseVideo.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        }
+      }
+
+      if (vidPlaylist) {
+        vidPlaylist.innerHTML = VIDEOS.map(
+          (v, idx) => `
+            <button type="button" class="vid-thumb-btn ${idx === 0 ? 'active' : ''}" data-vid-idx="${idx}">
+              <img src="${v.poster}" alt="${v.thumbTitle}" loading="lazy" />
+              <div>
+                <strong>${v.thumbTitle}</strong>
+                <span>${v.thumbSub}</span>
+              </div>
+            </button>
+          `
+        ).join('');
+        vidPlaylist.addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-vid-idx]');
+          if (btn) selectVideo(parseInt(btn.getAttribute('data-vid-idx'), 10), true);
+        });
+      }
+
+      if (showcaseVideo) {
+        showcaseVideo.addEventListener('play', syncOverlay);
+        showcaseVideo.addEventListener('pause', syncOverlay);
+        showcaseVideo.addEventListener('ended', syncOverlay);
+      }
+
+      function toggleShowcasePlayback() {
+        if (!showcaseVideo) return;
+        if (showcaseVideo.paused) {
+          const p = showcaseVideo.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        } else {
+          showcaseVideo.pause();
+        }
+      }
+
+      if (vidOverlay) {
+        vidOverlay.addEventListener('click', toggleShowcasePlayback);
+        vidOverlay.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleShowcasePlayback();
+          }
+        });
+      }
+      if (vidToggleBtn) vidToggleBtn.addEventListener('click', toggleShowcasePlayback);
+      if (vidDetailBtn) {
+        vidDetailBtn.addEventListener('click', () => {
+          openPropertyDetail(VIDEOS[activeVidIndex].propId);
+        });
+      }
+      selectVideo(0, false);
+
+      // Section 07 Connectivity Tabs
+      document.querySelectorAll('.conn-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const key = tab.getAttribute('data-conn');
+          document.querySelectorAll('.conn-tab').forEach((t) => t.classList.toggle('active', t === tab));
+          document.querySelectorAll('.conn-panel').forEach((p) => {
+            p.classList.toggle('active', p.id === `conn-${key}`);
+          });
+        });
+      });
+
+      // Web3Forms Endpoint & Shared Reusable Submission Helper
+      const ENV_WEB3FORMS_KEY = (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_WEB3FORMS_ACCESS_KEY) || '';
+      const WEB3FORMS_ACCESS_KEY = (ENV_WEB3FORMS_KEY || 'YOUR_ACTUAL_ACCESS_KEY').trim();
+      const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+      const SESSION_SUPPRESS_KEY = 'cd_lead_popup_suppressed';
+
+      function normalizeIndianMobile(raw) {
+        let digits = String(raw || '').replace(/[^\d]/g, '');
+        if (digits.length === 12 && digits.startsWith('91')) digits = digits.slice(2);
+        else if (digits.length === 11 && digits.startsWith('0')) digits = digits.slice(1);
+        return digits;
+      }
+
+      function isValidIndianMobile(raw) {
+        return /^[6-9]\d{9}$/.test(normalizeIndianMobile(raw));
+      }
+
+      function isValidEmail(raw) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(raw || '').trim());
+      }
+
+      function showFormStatus(el, html, kind) {
+        if (!el) return;
+        el.innerHTML = html;
+        el.classList.remove('is-error', 'is-success');
+        if (kind) el.classList.add(kind);
+        el.classList.add('show');
+      }
+
+      function clearFormStatus(el) {
+        if (!el) return;
+        el.innerHTML = '';
+        el.classList.remove('show', 'is-error', 'is-success');
+      }
+
+      async function submitWeb3Form({
+        formEl,
+        submitBtn,
+        defaultBtnText,
+        statusEl,
+        formSource,
+        subject,
+        fields,
+        onSuccess
+      }) {
+        clearFormStatus(statusEl);
+
+        if (!fields.name || fields.name.length < 2) {
+          showFormStatus(statusEl, '<strong>Required:</strong> Please enter your full name.', 'is-error');
+          const nameInput = formEl.querySelector('[name="name"]');
+          if (nameInput) nameInput.focus();
+          return;
+        }
+
+        if (!isValidIndianMobile(fields.phone)) {
+          showFormStatus(
+            statusEl,
+            '<strong>Valid Indian Mobile Required:</strong> Please enter a valid 10-digit Indian mobile number (starting with 6–9, optional +91 prefix).',
+            'is-error'
+          );
+          const phoneInput = formEl.querySelector('[name="phone"]');
+          if (phoneInput) phoneInput.focus();
+          return;
+        }
+
+        if (fields.email && !isValidEmail(fields.email)) {
+          showFormStatus(statusEl, '<strong>Invalid Email:</strong> Please enter a valid email address or leave it blank.', 'is-error');
+          const emailInput = formEl.querySelector('[name="email"]');
+          if (emailInput) emailInput.focus();
+          return;
+        }
+
+        if (fields.requireMessage && (!fields.message || fields.message.length < 3)) {
+          showFormStatus(statusEl, '<strong>Message Required:</strong> Please share a brief note or preferred visit time.', 'is-error');
+          const msgInput = formEl.querySelector('[name="message"]');
+          if (msgInput) msgInput.focus();
+          return;
+        }
+
+        if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY === 'YOUR_ACTUAL_ACCESS_KEY' || WEB3FORMS_ACCESS_KEY.includes('YOUR_')) {
+          showFormStatus(
+            statusEl,
+            `<strong>Web3Forms Access Key Not Configured:</strong> Replace <code>YOUR_ACTUAL_ACCESS_KEY</code> in <code>VITE_WEB3FORMS_ACCESS_KEY</code> to enable live email delivery. Meanwhile, connect immediately:<div class="form-status-actions"><a class="cd-btn-gold" href="${PHONE_TEL}">Call ${PHONE_DISPLAY}</a><a class="cd-btn-outline" target="_blank" rel="noopener noreferrer" href="${WA_BASE + encodeURIComponent(`Enquiry from ${fields.name} (${fields.phone}): ${fields.interested_property || fields.interested_in || 'General Enquiry'}`)}">WhatsApp Enquiry</a></div>`,
+            'is-error'
+          );
+          return;
+        }
+
+        const payload = {
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject,
+          from_name: 'Chaudhary Developers Website',
+          form_source: formSource,
+          name: fields.name,
+          phone: `+91 ${normalizeIndianMobile(fields.phone)}`,
+          page_url: window.location.href,
+          submission_datetime: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })
+        };
+
+        if (fields.email) payload.email = fields.email;
+        if (fields.interested_property) payload.interested_property = fields.interested_property;
+        if (fields.interested_in) payload.interested_in = fields.interested_in;
+        if (fields.preferred_budget) payload.preferred_budget = fields.preferred_budget;
+        payload.message = fields.message || 'Callback requested via website form.';
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.setAttribute('aria-busy', 'true');
+          submitBtn.textContent = 'SENDING ENQUIRY...';
+        }
+
+        try {
+          const response = await fetch(WEB3FORMS_ENDPOINT, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json'
+            },
+            body: JSON.stringify(payload)
+          });
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok || !data.success) {
+            throw new Error(data.message || 'Unable to submit enquiry right now. Please try again.');
+          }
+
+          formEl.reset();
+          if (typeof onSuccess === 'function') {
+            onSuccess(data);
+          } else {
+            showFormStatus(
+              statusEl,
+              '<strong>Thank You!</strong> Your enquiry has been received successfully. Our team will contact you shortly.',
+              'is-success'
+            );
+          }
+        } catch (err) {
+          showFormStatus(
+            statusEl,
+            `<strong>Submission Error:</strong> ${err && err.message ? err.message : 'Network error occurred. Please check your connection and try again.'}`,
+            'is-error'
+          );
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.removeAttribute('aria-busy');
+            submitBtn.textContent = defaultBtnText;
+          }
+        }
+      }
+
+      // Section 04 "Enquire Now" opens pre-selected Lead Popup
+      const vidEnquireBtn = document.getElementById('vidEnquireBtn');
+      if (vidEnquireBtn) {
+        vidEnquireBtn.addEventListener('click', () => {
+          openLeadPopup(VIDEOS[activeVidIndex].propId);
+        });
+      }
+
+      // Body Scroll Lock Sync across Property Modal & Lead Popup
+      const propModal = document.getElementById('propertyModal');
+      const pmCategory = document.getElementById('pmCategory');
+      const pmBarTitle = document.getElementById('pmBarTitle');
+      const pmBody = document.getElementById('pmBody');
+      const pmCloseBtn = document.getElementById('pmCloseBtn');
+
+      const leadPopup = document.getElementById('leadPopup');
+      const lpCloseBtn = document.getElementById('lpCloseBtn');
+      const lpDoneBtn = document.getElementById('lpDoneBtn');
+      const leadPopupForm = document.getElementById('leadPopupForm');
+      const lpProperty = document.getElementById('lpProperty');
+      const lpSubmitBtn = document.getElementById('lpSubmitBtn');
+      const lpStatus = document.getElementById('lpStatus');
+      const lpSuccess = document.getElementById('lpSuccess');
+
+      function syncBodyLock() {
+        const anyOpen =
+          (propModal && propModal.classList.contains('open')) ||
+          (leadPopup && leadPopup.classList.contains('open'));
+        document.body.style.overflow = anyOpen ? 'hidden' : '';
+      }
+
+      // Dynamically populate Interested Property options in Lead Popup
+      function getPropertySelectValue(p) {
+        return `${p.title} (${p.location.split('•')[0].trim()} — ${p.price})`;
+      }
+
+      if (lpProperty) {
+        lpProperty.innerHTML = [
+          ...PROPERTIES.map((p) => {
+            const label = getPropertySelectValue(p);
+            return `<option value="${label}" data-prop-id="${p.id}">${label}</option>`;
+          }),
+          '<option value="General Enquiry">General Enquiry</option>'
+        ].join('');
+      }
+
+      function markPopupSuppressed() {
+        try {
+          sessionStorage.setItem(SESSION_SUPPRESS_KEY, '1');
+        } catch {}
+      }
+
+      function isPopupSuppressed() {
+        try {
+          return sessionStorage.getItem(SESSION_SUPPRESS_KEY) === '1';
+        } catch {
+          return false;
+        }
+      }
+
+      let autoPopupTimer = null;
+
+      function openLeadPopup(propIdOrLabel, isAuto) {
+        if (!leadPopup) return;
+        if (autoPopupTimer) {
+          clearTimeout(autoPopupTimer);
+          autoPopupTimer = null;
+        }
+
+        // Reset form / success view cleanly when opened
+        if (leadPopupForm) leadPopupForm.style.display = 'grid';
+        if (lpSuccess) lpSuccess.classList.remove('show');
+        clearFormStatus(lpStatus);
+
+        if (lpProperty && propIdOrLabel) {
+          const matchedProp = PROPERTIES.find((x) => x.id === propIdOrLabel);
+          if (matchedProp) {
+            lpProperty.value = getPropertySelectValue(matchedProp);
+          } else {
+            const matchOpt = Array.from(lpProperty.options).find((o) => o.value === propIdOrLabel);
+            lpProperty.value = matchOpt ? matchOpt.value : 'General Enquiry';
+          }
+        } else if (lpProperty && isAuto) {
+          lpProperty.value = 'General Enquiry';
+        }
+
+        leadPopup.classList.add('open');
+        const dialog = leadPopup.querySelector('.lead-popup-dialog');
+        if (dialog) dialog.scrollTop = 0;
+        syncBodyLock();
+
+        setTimeout(() => {
+          const nameInput = document.getElementById('lpName');
+          if (nameInput && leadPopup.classList.contains('open')) nameInput.focus();
+        }, 60);
+      }
+
+      function closeLeadPopup() {
+        if (!leadPopup || !leadPopup.classList.contains('open')) return;
+        leadPopup.classList.remove('open');
+        markPopupSuppressed();
+        syncBodyLock();
+      }
+
+      if (!isPopupSuppressed()) {
+        autoPopupTimer = setTimeout(() => {
+          if (isPopupSuppressed()) return;
+          if (propModal && propModal.classList.contains('open')) return;
+          if (leadPopup && !leadPopup.classList.contains('open')) {
+            openLeadPopup('General Enquiry', true);
+          }
+        }, 10000);
+      }
+
+      if (lpCloseBtn) lpCloseBtn.addEventListener('click', closeLeadPopup);
+      if (lpDoneBtn) lpDoneBtn.addEventListener('click', closeLeadPopup);
+      if (leadPopup) {
+        leadPopup.addEventListener('click', (e) => {
+          if (e.target === leadPopup) closeLeadPopup();
+        });
+      }
+
+      if (leadPopupForm) {
+        leadPopupForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('lpName').value.trim();
+          const phone = document.getElementById('lpPhone').value.trim();
+          const interestedProperty = lpProperty ? lpProperty.value : 'General Enquiry';
+          const preferredBudget = document.getElementById('lpBudget').value;
+          const message = document.getElementById('lpMessage').value.trim();
+
+          submitWeb3Form({
+            formEl: leadPopupForm,
+            submitBtn: lpSubmitBtn,
+            defaultBtnText: 'REQUEST A CALLBACK',
+            statusEl: lpStatus,
+            formSource: 'Website Lead Popup',
+            subject: 'New Property Enquiry — Chaudhary Developers',
+            fields: {
+              name,
+              phone,
+              interested_property: interestedProperty,
+              preferred_budget: preferredBudget,
+              message,
+              requireMessage: false
+            },
+            onSuccess: () => {
+              markPopupSuppressed();
+              leadPopupForm.style.display = 'none';
+              if (lpSuccess) lpSuccess.classList.add('show');
+            }
+          });
+        });
+      }
+
+      // Section 06 Full Property Detail Modal
+      let modalSlideIdx = 0;
+
+      function openPropertyDetail(propId) {
+        const p = PROPERTIES.find((x) => x.id === propId);
+        if (!p || !propModal) return;
+        modalSlideIdx = 0;
+        pmCategory.textContent = `${p.badge} • ${p.location}`;
+        pmBarTitle.textContent = p.title;
+        const waText = encodeURIComponent(`Hello Chaudhary Developers, I would like full details & site visit booking for: ${p.title} (${p.location} — ${p.price}).`);
+
+        const videoBlock = p.videos.length
+          ? `
+            <div class="detail-panel">
+              <h3>Walkthrough Videos</h3>
+              <div class="detail-video-row">
+                ${p.videos
+                  .map(
+                    (vid) => `
+                    <div class="detail-video-box">
+                      <video controls playsinline preload="metadata" src="${vid.src}"></video>
+                      <div class="detail-video-cap">${vid.label}</div>
+                    </div>
+                  `
+                  )
+                  .join('')}
+              </div>
+            </div>
+          `
+          : '';
+
+        pmBody.innerHTML = `
+          <div class="detail-hero-grid">
+            <div>
+              <div class="detail-gallery-main">
+                <img id="pmMainImg" src="${p.gallery[0].src}" alt="${p.gallery[0].alt}" />
+                <button type="button" class="detail-gal-nav detail-gal-prev" id="pmPrev" aria-label="Previous photo">&lsaquo;</button>
+                <button type="button" class="detail-gal-nav detail-gal-next" id="pmNext" aria-label="Next photo">&rsaquo;</button>
+              </div>
+              <div class="detail-thumbs" id="pmThumbs">
+                ${p.gallery
+                  .map(
+                    (g, i) => `
+                    <button type="button" class="detail-thumb ${i === 0 ? 'active' : ''}" data-slide="${i}" aria-label="${g.alt}">
+                      <img src="${g.src}" alt="${g.alt}" />
+                    </button>
+                  `
+                  )
+                  .join('')}
+              </div>
+              <div id="pmImgCaption" style="font-size:12.5px; color:#75665D; margin-top:6px;">${p.gallery[0].alt}</div>
+            </div>
+
+            <div class="detail-summary-box">
+              <div>
+                <span class="cd-kicker" style="margin-bottom:8px;">${p.type}</span>
+                <h2 style="font-family:'Outfit',sans-serif; font-size:clamp(24px,2.8vw,34px); font-weight:600; line-height:1.15; color:#38251F;" id="pmTitle">${p.title}</h2>
+                <p style="font-size:13.5px; color:#705448; font-weight:600; margin-top:6px;">${p.address}</p>
+              </div>
+              <p style="font-size:14px; line-height:1.68; color:#75665D; font-weight:400;">${p.description}</p>
+              <div class="detail-specs-list">
+                <div><small>BHK Configuration</small><span>${p.bhk}</span></div>
+                <div><small>Area / Size</small><span>${p.area}</span></div>
+                <div><small>Price / Pricing</small><span style="color:#F39800;">${p.price}</span></div>
+                <div><small>Furnishing</small><span>${p.furnishing}</span></div>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                <button type="button" class="cd-btn-gold" data-open-lead="${p.id}">Enquire / Book Visit</button>
+                <a class="cd-btn-outline" href="${PHONE_TEL}">Call Now: ${PHONE_DISPLAY}</a>
+                <a class="cd-btn-outline" target="_blank" rel="noopener noreferrer" href="${WA_BASE + waText}">WhatsApp</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-two-col">
+            <div class="detail-panel">
+              <h3>Pricing &amp; Payment Breakdown</h3>
+              <table class="detail-pricing-table">
+                <tbody>
+                  ${p.pricingRows.map((row) => `<tr><td>${row[0]}</td><td>${row[1]}</td></tr>`).join('')}
+                </tbody>
+              </table>
+              <p style="font-size:12.5px; color:#75665D; margin-top:14px; line-height:1.55;">
+                <strong style="color:#493329;">Loan &amp; Registry Info:</strong> ${p.loanNote}
+              </p>
+            </div>
+
+            <div class="detail-panel">
+              <h3>Features &amp; Amenities</h3>
+              <ul class="detail-list">
+                ${p.features.map((f) => `<li>${f}</li>`).join('')}
+              </ul>
+              <h3 style="margin-top:20px;">Nearby Connectivity</h3>
+              <ul class="detail-list">
+                ${p.nearby.map((n) => `<li>${n}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+
+          ${videoBlock}
+
+          <div class="detail-panel">
+            <h3>Request Visit or Callback for ${p.title}</h3>
+            <form class="detail-modal-form" id="modalEnquiryForm" novalidate>
+              <div class="form-field">
+                <label for="meqName">Full Name *</label>
+                <input type="text" id="meqName" name="name" required placeholder="Your name" />
+              </div>
+              <div class="form-field">
+                <label for="meqPhone">Mobile Number *</label>
+                <input type="tel" id="meqPhone" name="phone" required placeholder="+91 98XXX XXXXX" />
+              </div>
+              <div class="form-field form-field--full">
+                <label for="meqMsg">Message</label>
+                <input type="text" id="meqMsg" name="message" value="Interested in ${p.title} (${p.price}). Please arrange a visit or share details." />
+              </div>
+              <div class="form-field form-field--full">
+                <button type="submit" class="cd-btn-gold" id="modalSubmitBtn">REQUEST A CALLBACK</button>
+              </div>
+              <div class="form-status" id="modalFormStatus" aria-live="polite"></div>
+            </form>
+          </div>
+        `;
+
+        function setSlide(i) {
+          modalSlideIdx = (i + p.gallery.length) % p.gallery.length;
+          const img = document.getElementById('pmMainImg');
+          const cap = document.getElementById('pmImgCaption');
+          if (img) {
+            img.src = p.gallery[modalSlideIdx].src;
+            img.alt = p.gallery[modalSlideIdx].alt;
+          }
+          if (cap) cap.textContent = p.gallery[modalSlideIdx].alt;
+          pmBody.querySelectorAll('#pmThumbs .detail-thumb').forEach((th, idx) => {
+            th.classList.toggle('active', idx === modalSlideIdx);
+          });
+        }
+
+        const prevBtn = document.getElementById('pmPrev');
+        const nextBtn = document.getElementById('pmNext');
+        const thumbs = document.getElementById('pmThumbs');
+        if (prevBtn) prevBtn.addEventListener('click', () => setSlide(modalSlideIdx - 1));
+        if (nextBtn) nextBtn.addEventListener('click', () => setSlide(modalSlideIdx + 1));
+        if (thumbs) {
+          thumbs.addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-slide]');
+            if (btn) setSlide(parseInt(btn.getAttribute('data-slide'), 10));
+          });
+        }
+
+        const mForm = document.getElementById('modalEnquiryForm');
+        const mStatus = document.getElementById('modalFormStatus');
+        const mSubmitBtn = document.getElementById('modalSubmitBtn');
+        if (mForm && mStatus) {
+          mForm.addEventListener('submit', (ev) => {
+            ev.preventDefault();
+            const name = document.getElementById('meqName').value.trim();
+            const phone = document.getElementById('meqPhone').value.trim();
+            const msg = document.getElementById('meqMsg').value.trim();
+
+            submitWeb3Form({
+              formEl: mForm,
+              submitBtn: mSubmitBtn,
+              defaultBtnText: 'REQUEST A CALLBACK',
+              statusEl: mStatus,
+              formSource: 'Property Details Modal',
+              subject: 'New Property Enquiry — Chaudhary Developers',
+              fields: {
+                name,
+                phone,
+                interested_property: getPropertySelectValue(p),
+                message: msg,
+                requireMessage: false
+              }
+            });
+          });
+        }
+
+        propModal.classList.add('open');
+        propModal.scrollTop = 0;
+        syncBodyLock();
+      }
+
+      function closePropertyDetail() {
+        if (!propModal) return;
+        propModal.querySelectorAll('video').forEach((v) => v.pause());
+        propModal.classList.remove('open');
+        syncBodyLock();
+      }
+
+      document.addEventListener('click', (e) => {
+        const propBtn = e.target.closest('button[data-open-prop]');
+        if (propBtn) {
+          openPropertyDetail(propBtn.getAttribute('data-open-prop'));
+          return;
+        }
+        const leadBtn = e.target.closest('[data-open-lead]');
+        if (leadBtn) {
+          e.preventDefault();
+          openLeadPopup(leadBtn.getAttribute('data-open-lead'), false);
+        }
+      });
+
+      if (pmCloseBtn) pmCloseBtn.addEventListener('click', closePropertyDetail);
+      if (propModal) {
+        propModal.addEventListener('click', (e) => {
+          if (e.target === propModal) closePropertyDetail();
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        if (leadPopup && leadPopup.classList.contains('open')) {
+          closeLeadPopup();
+        } else if (propModal && propModal.classList.contains('open')) {
+          closePropertyDetail();
+        }
+      });
+
+      // Section 09 Contact Us Form Handler (Web3Forms Integration)
+      const mainEnquiryForm = document.getElementById('mainEnquiryForm');
+      const mainFormStatus = document.getElementById('mainFormStatus');
+      const mainFormSubmitBtn = document.getElementById('mainFormSubmitBtn');
+      if (mainEnquiryForm && mainFormStatus) {
+        mainEnquiryForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('eqName').value.trim();
+          const phone = document.getElementById('eqPhone').value.trim();
+          const email = document.getElementById('eqEmail').value.trim();
+          const interestedIn = document.getElementById('eqInterest').value;
+          const preferredBudget = document.getElementById('eqBudget').value;
+          const message = document.getElementById('eqMsg').value.trim();
+
+          submitWeb3Form({
+            formEl: mainEnquiryForm,
+            submitBtn: mainFormSubmitBtn,
+            defaultBtnText: 'SEND ENQUIRY',
+            statusEl: mainFormStatus,
+            formSource: 'Contact Us Page',
+            subject: 'New Contact Enquiry — Chaudhary Developers',
+            fields: {
+              name,
+              phone,
+              email,
+              interested_in: interestedIn,
+              preferred_budget: preferredBudget,
+              message,
+              requireMessage: true
+            }
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
