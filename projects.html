@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Our Projects — Chaudhary Developers | Noida & Haridwar Homes</title>
+  <meta name="description" content="Explore all verified projects by Chaudhary Developers — 2 BHK & 3 BHK apartments in Noida Sector 110, Riverside City 4 BHK+S flats, 2,700 sq. ft. plots & 3/5 BHK villas in Haridwar." />
+  <meta property="og:title" content="Our Projects — Chaudhary Developers" />
+  <meta property="og:description" content="Browse ready-to-move apartments in Noida Sector 110, Haridwar Riverside City villas, plots & residences, plus upcoming new launches." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="/src/shared/site.css" />
+</head>
+<body>
+  <div id="siteHeaderMount"></div>
+
+  <section class="cd-page-hero">
+    <div class="cd-wrap">
+      <div class="cd-breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <span>Our Projects</span>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px;">
+        <div>
+          <span class="cd-kicker">Verified Portfolio • Noida &amp; Haridwar</span>
+          <h1>Our Projects &amp; <span class="accent">Active Developments</span></h1>
+        </div>
+        <span class="coming-sticker"><span class="coming-sticker-dot"></span> Coming Up More Soon</span>
+      </div>
+      <p class="cd-lead">
+        Select any project below to open its dedicated landing page with floor plans, complete pricing sheets, site walkthrough videos, and enquiry forms—with more residential launches coming up soon.
+      </p>
+    </div>
+  </section>
+
+  <section class="cd-sec cd-sec--offwhite">
+    <div class="cd-wrap">
+      <div class="sec-head-row">
+        <div>
+          <span class="cd-kicker">Filter Active Listings</span>
+          <h2 class="cd-heading">Choose Your <span class="accent">Ideal Residence</span></h2>
+        </div>
+        <button type="button" class="cd-btn-gold" data-open-lead="Upcoming Projects — Priority Updates">Notify Me on Upcoming Launches</button>
+      </div>
+
+      <div class="loc-filter-bar" id="projectsLocationBar" role="tablist" aria-label="Filter Projects by Location"></div>
+      <div class="filter-bar" id="projectsFilterBar" role="tablist" aria-label="Filter Our Projects"></div>
+      <div class="loc-groups-stack" id="projectsCatalogGrid"></div>
+    </div>
+  </section>
+
+  <div id="siteFooterMount"></div>
+  <div id="leadPopupMount"></div>
+
+  <script type="module">
+    import { initSubPage } from '/src/shared/site-ui.ts';
+    initSubPage({ activeNav: 'projects', pageType: 'projects' });
+  </script>
+</body>
+</html>

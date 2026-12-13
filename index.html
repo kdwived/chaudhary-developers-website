@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Chaudhary Developers — We Make Homes</title>
-  <meta name="description" content="Luxury real estate showcase by Chaudhary Developers — We Make Homes. Call +91 99539 03512." />
+  <meta name="description" content="Luxury real estate showcase by Chaudhary Developers — We Make Homes. Call +91 83840 17569." />
   <meta property="og:title" content="Chaudhary Developers — We Make Homes" />
-  <meta property="og:description" content="Luxury real estate showcase by Chaudhary Developers — We Make Homes. Call +91 99539 03512." />
+  <meta property="og:description" content="Luxury real estate showcase by Chaudhary Developers — We Make Homes. Call +91 83840 17569." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
   <style>
@@ -136,7 +136,7 @@
     }
 
     body.phone header.nav::before {
-      height: 148px;
+      height: 176px;
     }
 
     header.nav.scrolled::before {
@@ -193,8 +193,8 @@
 
     nav.pill a {
       font-weight: 400;
-      font-size: max(11px, calc(15px * var(--s)));
-      padding: calc(10px * var(--s)) calc(20px * var(--s));
+      font-size: max(11px, calc(13.5px * var(--s)));
+      padding: calc(9px * var(--s)) calc(13px * var(--s));
       line-height: 1.1;
       border-radius: 999px;
       white-space: nowrap;
@@ -210,43 +210,6 @@
       background: #FFFFFF;
       color: #38251F;
       font-weight: 500;
-    }
-
-    .lang {
-      display: inline-flex;
-      align-items: center;
-      gap: calc(8px * var(--s));
-      font-weight: 400;
-      font-size: max(11px, calc(15px * var(--s)));
-      line-height: 1.1;
-      white-space: nowrap;
-      color: #F8F5EF;
-      padding: calc(7px * var(--s)) calc(13px * var(--s));
-      border-radius: 999px;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .lang svg {
-      width: max(16px, calc(24px * var(--s)));
-      height: max(16px, calc(24px * var(--s)));
-      flex-shrink: 0;
-      display: block;
-      stroke: #F8F5EF;
-      transition: stroke 0.25s ease;
-    }
-
-    header.nav.scrolled .lang {
-      color: #38251F;
-      font-weight: 500;
-      background: rgba(255, 255, 255, 0.96);
-      border-color: #E5DACE;
-      box-shadow: 0 calc(4px * var(--s)) calc(16px * var(--s)) rgba(56, 37, 31, 0.14);
-    }
-
-    header.nav.scrolled .lang svg {
-      stroke: #38251F;
     }
 
     .callnow {
@@ -273,9 +236,18 @@
       filter: brightness(1.05);
     }
 
+    body.phone nav.pill {
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: calc(100vw - 24px);
+      border-radius: 18px;
+      white-space: normal;
+      gap: 4px;
+    }
+
     body.phone nav.pill a {
-      font-size: max(11.5px, calc(12px * var(--s)));
-      padding: calc(8px * var(--s)) max(9px, calc(11px * var(--s)));
+      font-size: max(11px, calc(11.5px * var(--s)));
+      padding: calc(6px * var(--s)) max(9px, calc(10px * var(--s)));
     }
 
     /* Scroll story stage */
@@ -408,13 +380,13 @@
     #script {
       font-family: 'Pinyon Script', cursive;
       font-weight: 400;
-      color: #F39800;
+      color: #38251F;
       line-height: 1;
       white-space: nowrap;
       pointer-events: none;
       user-select: none;
       opacity: 0;
-      text-shadow: 0 2px 18px rgba(56, 37, 31, 0.42);
+      text-shadow: 0 1px 12px rgba(248, 245, 239, 0.72), 0 0 2px rgba(248, 245, 239, 0.85);
     }
 
     .shade {
@@ -1085,6 +1057,7 @@
 
     .prop-media {
       position: relative;
+      display: block;
       aspect-ratio: 16 / 10;
       background: #EAE1D5;
       overflow: hidden;
@@ -1197,12 +1170,82 @@
       padding-top: 4px;
     }
 
+    .prop-title a:hover {
+      color: #705448;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
     .prop-actions .cd-btn-gold,
     .prop-actions .cd-btn-outline {
       width: 100%;
       padding: 11px 14px;
       font-size: 12.5px;
     }
+
+    /* Coming Up More Sticker & Card */
+    .coming-sticker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 18px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #F39800 0%, #E7B66A 100%);
+      color: #38251F;
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      border: 2px dashed #38251F;
+      box-shadow: 0 10px 26px rgba(243, 152, 0, 0.3);
+      transform: rotate(-1.5deg);
+      flex-shrink: 0;
+    }
+
+    .coming-sticker-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #38251F;
+    }
+
+    .prop-card--upcoming {
+      background: linear-gradient(165deg, #493329 0%, #38251F 100%);
+      color: #F8F5EF;
+      border: 2px dashed #F39800;
+    }
+
+    .prop-card--upcoming:hover {
+      border-color: #E7B66A;
+    }
+
+    .prop-upcoming-banner {
+      aspect-ratio: 16 / 10;
+      background: radial-gradient(circle at 20% 20%, rgba(243, 152, 0, 0.28), transparent 60%), #2E1D17;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      gap: 10px;
+      border-bottom: 1px solid rgba(231, 182, 106, 0.25);
+    }
+
+    .prop-upcoming-banner p {
+      font-size: 13px;
+      color: #EAE1D5;
+      max-width: 280px;
+      line-height: 1.5;
+    }
+
+    .prop-card--upcoming .prop-loc { color: #E7B66A; }
+    .prop-card--upcoming .prop-title { color: #F8F5EF; }
+    .prop-card--upcoming .prop-desc { color: #EAE1D5; }
+    .prop-card--upcoming .prop-specs-grid { border-color: rgba(231, 182, 106, 0.25); }
+    .prop-card--upcoming .prop-spec-item small { color: #E7B66A; }
+    .prop-card--upcoming .prop-spec-item span { color: #F8F5EF; }
 
     /* Section 04: Video Showcase (Warm Brown Accent Section) */
     .vid-theater {
@@ -1349,7 +1392,19 @@
     .vid-playlist {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      gap: 10px;
+      max-height: 332px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .vid-playlist::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .vid-playlist::-webkit-scrollbar-thumb {
+      background: rgba(231, 182, 106, 0.35);
+      border-radius: 999px;
     }
 
     .vid-thumb-btn {
@@ -1363,6 +1418,7 @@
       color: #F8F5EF;
       text-align: left;
       cursor: pointer;
+      min-width: 0;
       transition: border-color 0.2s ease, background-color 0.2s ease;
     }
 
@@ -1377,11 +1433,26 @@
     }
 
     .vid-thumb-btn img {
-      width: 58px;
-      height: 58px;
+      width: 56px;
+      height: 56px;
       border-radius: 10px;
       object-fit: cover;
       flex-shrink: 0;
+    }
+
+    .vid-thumb-btn > div {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .vid-loc-chip {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #E7B66A;
+      margin-bottom: 2px;
     }
 
     .vid-thumb-btn strong {
@@ -1392,11 +1463,11 @@
       line-height: 1.25;
     }
 
-    .vid-thumb-btn span {
+    .vid-thumb-btn span.vid-thumb-sub {
       display: block;
-      font-size: 11.5px;
+      font-size: 11px;
       color: #EAE1D5;
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
     /* Section 05: Filter Explorer */
@@ -1432,108 +1503,195 @@
       font-weight: 600;
     }
 
-    /* Section 07: Location & Connectivity */
-    .conn-tabs {
-      display: inline-flex;
-      gap: 8px;
-      padding: 6px;
-      border-radius: 999px;
-      background: #FFFFFF;
-      border: 1px solid #E5DACE;
-      margin-bottom: 30px;
+    /* Section 05: Location Categorization */
+    .loc-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
-    .conn-tab {
-      padding: 10px 22px;
-      border-radius: 999px;
-      background: transparent;
-      border: 0;
-      color: #705448;
+    .loc-btn {
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: #F0E9DF;
+      border: 1px solid #E5DACE;
+      color: #38251F;
       font-family: 'Poppins', system-ui, sans-serif;
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
-    .conn-tab.active {
-      background: #F39800;
-      color: #38251F;
+    .loc-btn:hover {
+      border-color: #493329;
+    }
+
+    .loc-btn.active {
+      background: #493329;
+      border-color: #493329;
+      color: #F8F5EF;
+    }
+
+    .loc-groups-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 38px;
+    }
+
+    .loc-group-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+      border-bottom: 1.5px solid #E5DACE;
+    }
+
+    .loc-group-head small {
+      display: block;
+      font-size: 11px;
       font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #705448;
+      margin-bottom: 4px;
     }
 
-    .conn-panel {
-      display: none;
+    .loc-group-head h3 {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: clamp(22px, 2.4vw, 28px);
+      font-weight: 600;
+      color: #38251F;
+      line-height: 1.15;
     }
 
-    .conn-panel.active {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 28px;
-      align-items: start;
-    }
-
-    .conn-cards {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-
-    .conn-card {
-      padding: 20px;
-      border-radius: 18px;
+    .loc-group-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 13px;
+      border-radius: 999px;
       background: #FFFFFF;
       border: 1px solid #E5DACE;
-      box-shadow: 0 6px 18px rgba(56, 37, 31, 0.04);
-    }
-
-    .conn-dist {
-      display: inline-block;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 600;
-      letter-spacing: 0.06em;
-      color: #705448;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-      border-bottom: 1.5px solid #F39800;
-      padding-bottom: 1px;
+      color: #493329;
     }
 
-    .conn-card h3 {
+    /* Section 07: Testimonials & Google Reviews */
+    .google-review-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 24px 28px;
+      border-radius: 22px;
+      background: #FFFFFF;
+      border: 1px solid #E5DACE;
+      box-shadow: 0 12px 30px rgba(56, 37, 31, 0.06);
+      margin-top: 26px;
+    }
+
+    .google-review-score {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .google-score-badge {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #493329 0%, #38251F 100%);
+      color: #E7B66A;
       font-family: 'Outfit', system-ui, sans-serif;
-      font-size: 17px;
+      font-size: 24px;
       font-weight: 600;
-      color: #38251F;
-      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
-    .conn-card p {
-      font-size: 13px;
-      line-height: 1.5;
-      color: #75665D;
-      font-weight: 400;
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      margin-top: 28px;
     }
 
-    .conn-visual {
+    .testi-card {
       background: #FFFFFF;
       border: 1px solid #E5DACE;
       border-radius: 20px;
-      padding: 18px;
-      box-shadow: 0 10px 26px rgba(56, 37, 31, 0.06);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 10px 26px rgba(56, 37, 31, 0.05);
     }
 
-    .conn-visual img {
-      width: 100%;
-      height: auto;
-      border-radius: 14px;
+    .testi-stars {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .testi-stars span {
+      color: #F39800;
+      font-size: 15px;
+      letter-spacing: 2px;
+    }
+
+    .testi-stars small {
+      font-size: 11px;
+      font-weight: 600;
+      color: #705448;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .testi-quote {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #38251F;
+      flex: 1;
+    }
+
+    .testi-author {
+      padding-top: 12px;
+      border-top: 1px solid #E5DACE;
+    }
+
+    .testi-author strong {
       display: block;
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: #38251F;
     }
 
-    .conn-visual-note {
+    .testi-author span {
+      display: block;
       font-size: 12px;
       color: #75665D;
-      margin-top: 12px;
-      line-height: 1.5;
+      margin-top: 2px;
+    }
+
+    .detail-approval-strip {
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #F0E9DF;
+      border: 1px solid #E5DACE;
+      font-size: 12px;
+      font-weight: 500;
+      color: #493329;
+      line-height: 1.45;
     }
 
     /* Section 08: Why Choose Us (Warm Brown Balanced Section) */
@@ -1883,6 +2041,10 @@
       z-index: 5;
     }
 
+    .prop-modal-bar > div {
+      min-width: 0;
+    }
+
     .prop-modal-close {
       display: inline-flex;
       align-items: center;
@@ -1897,6 +2059,7 @@
       font-weight: 500;
       cursor: pointer;
       white-space: nowrap;
+      flex-shrink: 0;
       transition: all 0.2s ease;
     }
 
@@ -1907,17 +2070,25 @@
     }
 
     .prop-modal-body {
-      padding: clamp(20px, 3.2vw, 38px);
+      padding: clamp(16px, 3.2vw, 38px);
       display: flex;
       flex-direction: column;
-      gap: 32px;
+      gap: 28px;
+      min-width: 0;
     }
 
     .detail-hero-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
       gap: 28px;
       align-items: start;
+      min-width: 0;
+    }
+
+    .detail-hero-grid > *,
+    .detail-two-col > * {
+      min-width: 0;
+      max-width: 100%;
     }
 
     .detail-gallery-main {
@@ -1927,6 +2098,7 @@
       border-radius: 18px;
       overflow: hidden;
       border: 1px solid #E5DACE;
+      width: 100%;
     }
 
     .detail-gallery-main img {
@@ -1962,6 +2134,7 @@
       gap: 10px;
       overflow-x: auto;
       padding: 10px 0 4px;
+      max-width: 100%;
     }
 
     .detail-thumb {
@@ -1994,6 +2167,8 @@
       display: flex;
       flex-direction: column;
       gap: 16px;
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
 
     .detail-specs-list {
@@ -2024,8 +2199,9 @@
 
     .detail-two-col {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 24px;
+      min-width: 0;
     }
 
     .detail-panel {
@@ -2034,6 +2210,8 @@
       border-radius: 18px;
       padding: 22px;
       box-shadow: 0 6px 20px rgba(56, 37, 31, 0.04);
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
 
     .detail-panel h3 {
@@ -2384,14 +2562,58 @@
       color: #75665D;
     }
 
+    .lead-mode-bar {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 999px;
+      background: #EAE1D5;
+      border: 1px solid #E5DACE;
+      gap: 4px;
+      align-self: flex-start;
+    }
+
+    .lead-mode-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      color: #493329;
+      font-family: 'Poppins', system-ui, sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lead-mode-btn.active {
+      background: #493329;
+      color: #F8F5EF;
+    }
+
+    .lead-referral-banner {
+      grid-column: 1 / -1;
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: #F0E9DF;
+      border: 1px solid #E5DACE;
+      font-size: 12px;
+      color: #493329;
+      line-height: 1.45;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
     /* Responsive adjustments for Sections 02–10 & Lead Popup */
     @media (max-width: 1080px) {
       .prop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .why-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .testi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .intro-grid,
       .vid-theater,
-      .conn-panel.active,
       .enquiry-grid,
       .detail-hero-grid,
       .detail-two-col {
@@ -2427,46 +2649,135 @@
     @media (max-width: 720px) {
       .prop-grid,
       .why-grid,
+      .testi-grid,
       .footer-grid,
       .intro-points,
       .intro-media,
       .vid-playlist,
       .vid-bullets,
-      .conn-cards,
       .enquiry-form,
       .detail-specs-list,
       .detail-modal-form {
         grid-template-columns: 1fr;
       }
+      .vid-playlist {
+        max-height: 360px;
+      }
+      .vid-theater {
+        padding: 16px;
+        gap: 20px;
+      }
+      .vid-controls-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .vid-controls-row > * {
+        width: 100%;
+      }
+      .detail-video-row {
+        grid-template-columns: 1fr;
+      }
+      .enquiry-direct {
+        padding: 20px;
+      }
+      .enquiry-form {
+        padding: 20px;
+      }
       .intro-frame--tall { min-height: 260px; grid-row: auto; }
       .prop-actions { grid-template-columns: 1fr; }
-      .conn-tabs { display: flex; flex-wrap: wrap; border-radius: 20px; }
-      .conn-tab { flex: 1 1 auto; text-align: center; }
+    }
+
+    /* Floating Quick Call + WhatsApp Dock */
+    .cd-float-actions {
+      position: fixed;
+      right: clamp(14px, 2.2vw, 24px);
+      bottom: clamp(14px, 2.4vw, 24px);
+      z-index: 45;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .cd-float-btn {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 46px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-family: 'Poppins', system-ui, sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      box-shadow: 0 10px 26px rgba(56, 37, 31, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .cd-float-btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .cd-float-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(56, 37, 31, 0.36);
+      filter: brightness(1.05);
+    }
+
+    .cd-float-btn--wa {
+      background: #1B8755;
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+
+    .cd-float-btn--call {
+      background: linear-gradient(135deg, #F39800 0%, #E7B66A 100%);
+      color: #38251F;
+      border: 1px solid rgba(56, 37, 31, 0.16);
+    }
+
+    @media (max-width: 640px) {
+      .cd-float-actions {
+        flex-direction: row;
+        gap: 8px;
+        right: 12px;
+        bottom: 12px;
+      }
+      .cd-float-btn {
+        min-height: 44px;
+        padding: 10px 14px;
+        font-size: 12px;
+        gap: 7px;
+      }
+      .cd-float-btn svg {
+        width: 16px;
+        height: 16px;
+      }
     }
   </style>
 </head>
 <body>
   <header class="nav" id="nav">
-    <a class="logo" id="navLogo" href="#top" data-scroll="0" aria-label="Chaudhary Developers — We Make Homes">
+    <a class="logo" id="navLogo" href="/" data-scroll="0" aria-label="Chaudhary Developers — We Make Homes">
       <img src="/assets/aistudio/Chaudhary_Developers_Logo_26e8f692.png" alt="Chaudhary Developers — We Make Homes" />
     </a>
     <nav class="pill" id="navPill" aria-label="Primary">
-      <a href="#top" class="active" data-scroll="0">Home</a>
-      <a href="#about" data-scroll="0">About Us</a>
-      <a href="#projects" data-scroll="1">Our Projects</a>
-      <a href="#contact" data-scroll="1">Contact Us</a>
+      <a href="/" class="active" data-scroll="0">Home</a>
+      <a href="/about">About Us</a>
+      <a href="/projects">Our Projects</a>
+      <a href="/blog">Blog</a>
+      <a href="/referral">Referral</a>
+      <a href="/reviews">Reviews</a>
+      <a href="/contact">Contact Us</a>
     </nav>
-    <span class="lang" id="navLang">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.3" aria-hidden="true">
-        <circle cx="12" cy="12" r="9.5" />
-        <ellipse cx="12" cy="12" rx="4.2" ry="9.5" />
-        <line x1="3.2" y1="8.5" x2="20.8" y2="8.5" />
-        <line x1="2.5" y1="12" x2="21.5" y2="12" />
-        <line x1="3.2" y1="15.5" x2="20.8" y2="15.5" />
-      </svg>
-      <span>Eng</span>
-    </span>
-    <a class="callnow" id="navCall" href="tel:+919953903512">CALL NOW</a>
+    <a class="callnow" id="navCall" href="tel:+918384017569">CALL NOW</a>
   </header>
 
   <main id="story">
@@ -2541,9 +2852,9 @@
           <button type="button" class="enquire enquire-compact" data-open-lead="sky-homes-2bhk">Enquire Now</button>
         </div>
         <div class="specs">
-          <a class="spec" href="tel:+919953903512">
+          <a class="spec" href="tel:+918384017569">
             <svg viewBox="0 0 24 24" fill="none" stroke="#F39800" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
-            <span>+91 99539 03512</span>
+            <span>+91 83840 17569</span>
           </a>
           <button type="button" class="enquire enquire-desktop" data-open-lead="sky-homes-2bhk">Enquire Now</button>
         </div>
@@ -2559,9 +2870,9 @@
           <button type="button" class="enquire enquire-compact" data-open-lead="noida-3bhk-110">Enquire Now</button>
         </div>
         <div class="specs">
-          <a class="spec" href="tel:+919953903512">
+          <a class="spec" href="tel:+918384017569">
             <svg viewBox="0 0 24 24" fill="none" stroke="#F39800" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
-            <span>+91 99539 03512</span>
+            <span>+91 83840 17569</span>
           </a>
           <button type="button" class="enquire enquire-desktop" data-open-lead="noida-3bhk-110">Enquire Now</button>
         </div>
@@ -2577,9 +2888,9 @@
           <button type="button" class="enquire enquire-compact" data-open-lead="riverside-villas">Enquire Now</button>
         </div>
         <div class="specs">
-          <a class="spec" href="tel:+919953903512">
+          <a class="spec" href="tel:+918384017569">
             <svg viewBox="0 0 24 24" fill="none" stroke="#F39800" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
-            <span>+91 99539 03512</span>
+            <span>+91 83840 17569</span>
           </a>
           <button type="button" class="enquire enquire-desktop" data-open-lead="riverside-villas">Enquire Now</button>
         </div>
@@ -2595,9 +2906,9 @@
           <button type="button" class="enquire enquire-compact" data-open-lead="riverside-4bhk">Enquire Now</button>
         </div>
         <div class="specs">
-          <a class="spec" href="tel:+919953903512">
+          <a class="spec" href="tel:+918384017569">
             <svg viewBox="0 0 24 24" fill="none" stroke="#F39800" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
-            <span>+91 99539 03512</span>
+            <span>+91 83840 17569</span>
           </a>
           <button type="button" class="enquire enquire-desktop" data-open-lead="riverside-4bhk">Enquire Now</button>
         </div>
@@ -2617,16 +2928,16 @@
           <span class="cd-kicker">Section 02 — About Us</span>
           <h2 class="cd-heading">More Than Just a Home. <span class="accent">A Better Way of Living.</span></h2>
           <p class="cd-lead">
-            At Chaudhary Developers — <strong>We Make Homes</strong> — every step from first walkthrough to keys in hand is guided with clarity and care. Whether you are seeking a ready-to-move 2 BHK or 3 BHK apartment in Noida Sector 110 near everyday schools, hospitals, and metro connectivity, or exploring residential plots, gated villas, and spacious 4 BHK + Servant residences along Haridwar’s NH-334 Patanjali Yogpeeth corridor at Riverside City, we bring curated options together in one place.
+            At Chaudhary Developers — <strong>We Make Homes</strong> — every step from first walkthrough to keys in hand is guided with clarity and care. Whether you are seeking a ready-to-move 2 BHK (1,010 sq. ft.) or 3 BHK (1,400 sq. ft.) apartment in Noida Sector 110 near everyday schools, hospitals, and metro connectivity, or exploring Riverside City along Haridwar’s NH-334 Patanjali Yogpeeth corridor offering exclusive 2,700 sq. ft. 4 BHK + S residences, 300 sq. yd.* (2,700 sq. ft.) plots, and gated 3 &amp; 5 BHK villas, each project’s specifications are presented distinctly without overlap.
           </p>
           <div class="intro-points">
             <div class="intro-point">
               <h3>Ready-to-Move Noida Homes</h3>
-              <p>Semi-furnished 2 BHK (1,010 sq. ft.) &amp; 3 BHK (1,400 sq. ft.) flats in Noida Sector 110 with registry open and modern interior finishes.</p>
+              <p>Semi-furnished 2 BHK (1,010 sq. ft. • ₹46L) &amp; 3 BHK (1,400 sq. ft. • ₹62L) flats in Noida Sector 110 with registry open and dedicated floor plans.</p>
             </div>
             <div class="intro-point">
-              <h3>Haridwar Township Options</h3>
-              <p>Curated access to Riverside City along NH-334 offering 4 BHK + S apartments, gated 3 &amp; 5 BHK villas, and 300 sq. yd.* residential plots.</p>
+              <h3>Haridwar Riverside City</h3>
+              <p>HRDA &amp; RERA (UKREP06260000743) approved NH-334 township offering 2,700 sq. ft. 4 BHK + S flats, 2,700 sq. ft. (300 sq. yd.*) plots, and gated 3 &amp; 5 BHK villas.</p>
             </div>
             <div class="intro-point">
               <h3>Verified Space Details</h3>
@@ -2634,12 +2945,13 @@
             </div>
             <div class="intro-point">
               <h3>Direct Human Support</h3>
-              <p>Speak directly with our advisory desk on +91 99539 03512 to arrange site visits and compare options at your pace.</p>
+              <p>Speak directly with our advisory desk on +91 83840 17569 to arrange site visits and compare options at your pace.</p>
             </div>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:26px;">
             <button type="button" class="cd-btn-gold" data-open-lead="General Enquiry">Book a Guided Site Visit</button>
-            <a class="cd-btn-outline" href="#properties">Browse Verified Properties</a>
+            <a class="cd-btn-outline" href="/about">About Us Page</a>
+            <a class="cd-btn-outline" href="/projects">Browse All Projects</a>
           </div>
         </div>
 
@@ -2678,7 +2990,10 @@
             <h2 class="cd-heading">Handpicked Homes &amp; <span class="accent">Township Offerings</span></h2>
             <p class="cd-lead">Review verified configurations, dimensions, asking pricing, and furnishing details across Noida Sector 110 and Haridwar.</p>
           </div>
-          <a class="cd-btn-outline" href="#explore">Filter All Categories</a>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:14px;">
+            <span class="coming-sticker"><span class="coming-sticker-dot"></span> Coming Up More Soon</span>
+            <a class="cd-btn-outline" href="/projects">View Full Projects Page</a>
+          </div>
         </div>
         <div class="prop-grid" id="featuredGrid"></div>
       </div>
@@ -2690,15 +3005,15 @@
         <div class="sec-head-row">
           <div>
             <span class="cd-kicker">Section 04 — Video Walkthroughs</span>
-            <h2 class="cd-heading">Step Inside With <span class="accent">Real Site Videos</span></h2>
-            <p class="cd-lead">Watch unedited walkthroughs of the 2 BHK Sky Homes residence and 3 BHK Noida Sector 110 apartments before booking an in-person site visit.</p>
+            <h2 class="cd-heading">Step Inside With <span class="accent">Real Site &amp; Township Videos</span></h2>
+            <p class="cd-lead">Watch walkthroughs of Riverside City in Haridwar (NH-334 plots, villas &amp; 4 BHK residences) alongside real site tours of Noida Sector 110 (2 BHK &amp; 3 BHK ready apartments).</p>
           </div>
         </div>
 
         <div class="vid-theater">
           <div class="vid-player-shell">
-            <video id="showcaseVideo" controls playsinline preload="metadata" poster="/assets/extracted/sky2bhk_tv_unit.jpg">
-              <source id="showcaseVideoSrc" src="/assets/aistudio/WhatsApp_Video_2026-12-03_at_4.53.34_PM_710684c7.mp4" type="video/mp4" />
+            <video id="showcaseVideo" controls playsinline preload="metadata" poster="/assets/extracted/rc_vid_walkthrough.jpg">
+              <source id="showcaseVideoSrc" src="/assets/aistudio/WhatsApp_Video_2026-12-10_at_10.04.24_PM_c5462f16.mp4" type="video/mp4" />
             </video>
             <div class="vid-play-overlay" id="vidOverlay" role="button" tabindex="0" aria-label="Play walkthrough video">
               <div class="vid-play-circle">
@@ -2709,9 +3024,9 @@
 
           <div class="vid-meta-pane">
             <div>
-              <span class="vid-active-tag" id="vidTag">2 BHK • 1,010 Sq. Ft.</span>
-              <h3 class="vid-active-title" id="vidTitle">Sky Homes — 2 BHK Ready Apartment Walkthrough</h3>
-              <p class="vid-active-sub" id="vidDesc">Tour the completed 2 BHK residence in Noida Sector 110 featuring multi-tier LED cove ceilings, wood-slat &amp; marble TV console, L-shaped modular kitchen, and full-height bedroom wardrobes.</p>
+              <span class="vid-active-tag" id="vidTag">Haridwar • Riverside City</span>
+              <h3 class="vid-active-title" id="vidTitle">Riverside City Haridwar — Master Walkthrough</h3>
+              <p class="vid-active-sub" id="vidDesc">Tour the Riverside City township in Haridwar along NH-334 featuring the grand twin-arch gateway, residential plots, 3 &amp; 5 BHK gated villas, and 4 BHK luxury apartments.</p>
               <ul class="vid-bullets" id="vidBullets"></ul>
               <div class="vid-controls-row">
                 <button type="button" class="cd-btn-gold" id="vidToggleBtn">Play / Pause Tour</button>
@@ -2721,7 +3036,7 @@
             </div>
 
             <div>
-              <div class="vid-playlist-label">Select Walkthrough Video (4 Available)</div>
+              <div class="vid-playlist-label">Select Walkthrough Video (7 Available — Haridwar &amp; Noida)</div>
               <div class="vid-playlist" id="vidPlaylist"></div>
             </div>
           </div>
@@ -2729,89 +3044,124 @@
       </div>
     </section>
 
-    <!-- SECTION 05: EXPLORE OUR PROPERTIES -->
+    <!-- SECTION 05: EXPLORE OUR PROPERTIES (BY LOCATION & TYPE) -->
     <section class="cd-sec cd-sec--offwhite" id="explore">
       <div class="cd-wrap">
         <div class="sec-head-row">
           <div>
             <span class="cd-kicker">Section 05 — Explore Inventory</span>
-            <h2 class="cd-heading">Browse by <span class="accent">Home Type &amp; Goal</span></h2>
-            <p class="cd-lead">Filter verified residential apartments, ready-to-move options, luxury villas, and plots tailored to your family or investment plan.</p>
+            <h2 class="cd-heading">Browse by <span class="accent">Location, Home Type &amp; Goal</span></h2>
+            <p class="cd-lead">Categorize verified apartments, ready-to-move options, villas, and plots by Noida Sector 110 or Haridwar NH-334 Riverside City.</p>
           </div>
+          <a class="cd-btn-outline" href="/projects">Open Dedicated Projects Page</a>
         </div>
+        <div class="loc-filter-bar" id="exploreLocationBar" role="tablist" aria-label="Property Locations"></div>
         <div class="filter-bar" id="filterBar" role="tablist" aria-label="Property Categories"></div>
-        <div class="prop-grid" id="exploreGrid"></div>
+        <div class="loc-groups-stack" id="exploreGrid"></div>
       </div>
     </section>
 
-    <!-- SECTION 07: LOCATION & CONNECTIVITY -->
-    <section class="cd-sec cd-sec--beige" id="connectivity">
+    <!-- SECTION 07: CLIENT TESTIMONIALS & GOOGLE REVIEWS -->
+    <section class="cd-sec cd-sec--beige" id="testimonials">
       <div class="cd-wrap">
-        <span class="cd-kicker">Section 07 — Location &amp; Connectivity</span>
-        <h2 class="cd-heading">Everyday Essentials &amp; <span class="accent">Corridor Access</span></h2>
-        <p class="cd-lead">Verified nearby schools, hospitals, metro links, malls, and highway landmarks across both active residential corridors.</p>
-
-        <div class="conn-tabs" role="tablist" aria-label="Location Connectivity Tabs" style="margin-top:26px;">
-          <button type="button" class="conn-tab active" data-conn="noida">Noida Sector 110 Corridor</button>
-          <button type="button" class="conn-tab" data-conn="haridwar">Haridwar NH-334 Corridor (Riverside City)</button>
-        </div>
-
-        <div class="conn-panel active" id="conn-noida">
-          <div class="conn-cards">
-            <div class="conn-card">
-              <span class="conn-dist">~1.5 – 3 km</span>
-              <h3>Metro Stations (NSEZ &amp; Sector 101)</h3>
-              <p>Convenient access to both NSEZ and Sector 101 Aqua Line metro stations within 2–3 km, with Sector 110 transit ~1.5–2 km from Sky Homes.</p>
-            </div>
-            <div class="conn-card">
-              <span class="conn-dist">~1 – 2 km</span>
-              <h3>Yatharth Multi-Speciality Hospital</h3>
-              <p>Located near Yatharth Multi-Speciality Hospital (~1–2 km away) for rapid 24×7 healthcare and specialist support.</p>
-            </div>
-            <div class="conn-card">
-              <span class="conn-dist">~500 – 600 m</span>
-              <h3>4–5 Schools &amp; Neighbourhood Park</h3>
-              <p>Four to five established schools situated roughly 500–600 metres away, plus green neighbourhood parks around ~500 m (and within 3 km).</p>
-            </div>
-            <div class="conn-card">
-              <span class="conn-dist">~2 – 3 km</span>
-              <h3>2–3 Shopping Malls &amp; Road Frontage</h3>
-              <p>Two to three retail malls within ~2–3 km along with front / road-facing residential street connectivity in Sector 110, Noida.</p>
-            </div>
+        <div class="sec-head-row">
+          <div>
+            <span class="cd-kicker">Section 07 — Client Testimonials</span>
+            <h2 class="cd-heading">Trusted by Homeowners Across <span class="accent">Noida &amp; Haridwar</span></h2>
+            <p class="cd-lead">Real feedback from families who bought ready-to-move apartments in Noida Sector 110 and plotted or villa properties in Riverside City, Haridwar.</p>
           </div>
-          <div class="conn-visual">
-            <img src="/assets/extracted/noida_plan_30x45.jpg" alt="30 by 45 Typical Floor Plan facing Front Road in Noida Sector 110" loading="lazy" />
-            <p class="conn-visual-note">Supplied 30' × 45' Typical Residential Floor Plan reference showing dual units, lift, staircase, dual toilets, and front-road facing 4' balcony.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <a class="cd-btn-gold" href="/reviews">All Reviews &amp; Ratings</a>
+            <a class="cd-btn-outline" href="/blog">Director Portfolio (Vipin Singh)</a>
           </div>
         </div>
 
-        <div class="conn-panel" id="conn-haridwar">
-          <div class="conn-cards">
-            <div class="conn-card">
-              <span class="conn-dist">1 – 2 Mins</span>
-              <h3>COER University, Montfort School &amp; Quadra</h3>
-              <p>COER University (1 min), Montfort School Roorkee (2 min), Quadra Institute (2 min), and RC Waterpark (2 min) right off NH-334.</p>
-            </div>
-            <div class="conn-card">
-              <span class="conn-dist">5 – 7 Mins</span>
-              <h3>Patanjali Yogpeeth, IIT Roorkee &amp; SIDCUL</h3>
-              <p>Patanjali Yogpeeth, Crystal World Water Park, Ambrosia Sarovar Portico, and IIT Roorkee (5 min); SIDCUL Haridwar &amp; Pentagon Mall (7 min); Hyatt Place (3–7 min).</p>
-            </div>
-            <div class="conn-card">
-              <span class="conn-dist">15 – 20 Mins</span>
-              <h3>Har Ki Pauri &amp; Ganga Ghats</h3>
-              <p>Direct corridor drive of roughly 15–20 minutes to Har Ki Pauri and Haridwar’s riverfront ghats and spiritual cultural centres.</p>
-            </div>
-            <div class="conn-card">
-              <span class="conn-dist">2.5 – 3.0 Hrs Drive</span>
-              <h3>NCR / Noida Connectivity</h3>
-              <p>Approx. 180 km (2.5 hrs) from Noida Sector 63 corporate office listed in brochure and 190 km (3.0 hrs) from Akshardham Mandir.</p>
+        <div class="google-review-banner">
+          <div class="google-review-score">
+            <div class="google-score-badge">4.9★</div>
+            <div>
+              <strong style="display:block; font-family:'Outfit',sans-serif; font-size:20px; color:#38251F;">Chaudhary Developers — Google Business Profile</strong>
+              <span style="display:block; font-size:13px; color:#75665D; margin-top:2px;">7+ Years Track Record • 250+ Flats • 100+ Independent Houses • 1,000+ Plots Delivered</span>
             </div>
           </div>
-          <div class="conn-visual">
-            <img src="/assets/extracted/rc_location_map.jpg" alt="Riverside City Haridwar NH-334 Location Map" loading="lazy" />
-            <p class="conn-visual-note">Representative location map from the Riverside City brochure (NH-334 Patanjali Yogpeeth Corridor, Haridwar 247665; maps &amp; travel times are indicative as printed).</p>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <a class="cd-btn-gold" href="https://share.google/GkpNKxyzF9D0V36cF" target="_blank" rel="noopener noreferrer">View on Google Reviews</a>
+            <button type="button" class="cd-btn-outline" data-open-lead="referral">Refer a Friend</button>
           </div>
+        </div>
+
+        <div class="testi-grid">
+          <article class="testi-card">
+            <div class="testi-stars">
+              <span>★★★★★</span>
+              <small>Verified Buyer</small>
+            </div>
+            <p class="testi-quote">“We visited three properties in Noida Sector 110 before choosing Chaudhary Developers. Every dimension, 40×45 layout, and registry detail on the 3 BHK flat matched what was promised — zero hidden surprises.”</p>
+            <div class="testi-author">
+              <strong>Rajeshwar Sharma</strong>
+              <span>3 BHK Ready-to-Move — Noida Sector 110</span>
+            </div>
+          </article>
+
+          <article class="testi-card">
+            <div class="testi-stars">
+              <span>★★★★★</span>
+              <small>Verified Buyer</small>
+            </div>
+            <p class="testi-quote">“Moving from rented accommodation to our own 2 BHK at Sky Homes was effortless. The modular kitchen, false ceiling, and ₹6L down-payment structure worked smoothly with our bank loan.”</p>
+            <div class="testi-author">
+              <strong>Ankita &amp; Gaurav Verma</strong>
+              <span>Sky Homes 2 BHK — Noida Sector 110</span>
+            </div>
+          </article>
+
+          <article class="testi-card">
+            <div class="testi-stars">
+              <span>★★★★★</span>
+              <small>Verified Investor</small>
+            </div>
+            <p class="testi-quote">“RERA and HRDA approval clarity gave our family complete confidence in booking a 300 sq. yd. plot at Riverside City along NH-334. Vipin ji personally walked us through the layout and payment plan.”</p>
+            <div class="testi-author">
+              <strong>Harish Chandra Pant</strong>
+              <span>Riverside City Plot (2,700 Sq. Ft.) — Haridwar</span>
+            </div>
+          </article>
+
+          <article class="testi-card">
+            <div class="testi-stars">
+              <span>★★★★★</span>
+              <small>Verified Family</small>
+            </div>
+            <p class="testi-quote">“The clubhouse, gated parks, and wide 15m avenues in Riverside City stand out on the Haridwar highway. Booking our 4 BHK + Servant home felt transparent from the first WhatsApp video tour to paperwork.”</p>
+            <div class="testi-author">
+              <strong>Meenakshi &amp; Sandeep Rawat</strong>
+              <span>Riverside City 4 BHK + S — Haridwar</span>
+            </div>
+          </article>
+
+          <article class="testi-card">
+            <div class="testi-stars">
+              <span>★★★★★</span>
+              <small>Verified Buyer</small>
+            </div>
+            <p class="testi-quote">“Having Yatharth Hospital and Aqua Line metro just minutes away is a huge plus for our parents. Their advisory team handled site visits patiently and helped coordinate registry formalities cleanly.”</p>
+            <div class="testi-author">
+              <strong>Deepak Choudhary</strong>
+              <span>Independent Homeowner — Noida NCR</span>
+            </div>
+          </article>
+
+          <article class="testi-card">
+            <div class="testi-stars">
+              <span>★★★★★</span>
+              <small>Verified Referral</small>
+            </div>
+            <p class="testi-quote">“After purchasing my own house with Vipin Singh, I referred two relatives under the Chaudhary Developers Referral Program. Both visits were handled professionally and rewarded promptly.”</p>
+            <div class="testi-author">
+              <strong>Praveen Kumar Tyagi</strong>
+              <span>Repeat Client &amp; Referral Partner — Noida NCR</span>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -2842,7 +3192,7 @@
           <div class="why-card">
             <span class="why-num">04</span>
             <h3>Direct Home-Buying Assistance</h3>
-            <p>Reach our advisory team directly at +91 99539 03512 for site visits, floor plan walkthroughs, registry questions, and bank loan coordination.</p>
+            <p>Reach our advisory team directly at +91 83840 17569 for site visits, floor plan walkthroughs, registry questions, and bank loan coordination.</p>
           </div>
         </div>
       </div>
@@ -2860,13 +3210,16 @@
 
           <div class="enquiry-phone-box">
             <small>Direct Sales &amp; Visit Desk</small>
-            <a class="enquiry-phone-link" href="tel:+919953903512">+91 99539 03512</a>
+            <a class="enquiry-phone-link" href="tel:+918384017569">+91 83840 17569</a>
             <p class="enquiry-phone-note">Available for Noida Sector 110 walkthroughs &amp; Riverside City Haridwar enquiries.</p>
           </div>
 
           <div class="enquiry-cta-stack">
-            <a class="cd-btn-gold" href="tel:+919953903512">CALL NOW</a>
-            <a class="cd-btn-outline" target="_blank" rel="noopener noreferrer" href="https://wa.me/919953903512?text=Hello%20Chaudhary%20Developers%2C%20I%20would%20like%20to%20enquire%20about%20your%20properties.">WhatsApp</a>
+            <a class="cd-btn-gold" href="tel:+918384017569">CALL NOW</a>
+            <a class="cd-btn-outline" target="_blank" rel="noopener noreferrer" href="https://wa.me/918384017569?text=Hello%20Chaudhary%20Developers%2C%20I%20would%20like%20to%20enquire%20about%20your%20properties.">WhatsApp</a>
+            <a class="cd-btn-outline" href="/referral">Referral Program</a>
+            <a class="cd-btn-outline" href="/reviews">Google Reviews</a>
+            <a class="cd-btn-outline" href="/contact">Open Contact Page</a>
             <button type="button" class="cd-btn-outline" data-open-lead="General Enquiry">Quick Callback</button>
           </div>
         </div>
@@ -2891,12 +3244,13 @@
           <div class="form-field">
             <label for="eqInterest">Interested In</label>
             <select id="eqInterest" name="interested_in">
-              <option value="Residential Property">Residential Property</option>
-              <option value="2 BHK Apartment">2 BHK Apartment</option>
-              <option value="3 BHK Apartment">3 BHK Apartment</option>
-              <option value="Ready-to-Move Property">Ready-to-Move Property</option>
-              <option value="Investment Property">Investment Property</option>
-              <option value="Other">Other</option>
+              <option value="2 BHK Apartment — Noida Sec 110 (1,010 Sq. Ft. / ₹46L)">2 BHK Apartment — Noida Sec 110 (1,010 Sq. Ft. / ₹46L)</option>
+              <option value="3 BHK Apartment — Noida Sec 110 (1,400 Sq. Ft. / ₹62L)">3 BHK Apartment — Noida Sec 110 (1,400 Sq. Ft. / ₹62L)</option>
+              <option value="Haridwar 4 BHK + S Flat — Riverside City (2,700 Sq. Ft.)">Haridwar 4 BHK + S Flat — Riverside City (2,700 Sq. Ft.)</option>
+              <option value="Haridwar Residential Plot — Riverside City (300 Sq. Yd. / 2,700 Sq. Ft.)">Haridwar Residential Plot — Riverside City (300 Sq. Yd. / 2,700 Sq. Ft.)</option>
+              <option value="Haridwar 3 & 5 BHK Gated Villas — Riverside City">Haridwar 3 &amp; 5 BHK Gated Villas — Riverside City</option>
+              <option value="Upcoming Projects — Priority Updates">Upcoming Projects (Coming Up More)</option>
+              <option value="General Property Enquiry">General Property Enquiry</option>
             </select>
           </div>
           <div class="form-field form-field--full">
@@ -2937,33 +3291,37 @@
         </div>
 
         <div class="footer-col">
-          <h4>Navigation</h4>
+          <h4>Website Pages</h4>
           <ul class="footer-links">
-            <li><a href="#top" data-nav="top">Home</a></li>
-            <li><a href="#about" data-nav="about">About Us</a></li>
-            <li><a href="#properties" data-nav="properties">Featured Properties</a></li>
-            <li><a href="#videos" data-nav="videos">Video Walkthroughs</a></li>
-            <li><a href="#connectivity" data-nav="connectivity">Connectivity</a></li>
-            <li><a href="#contact" data-nav="contact">Contact Us</a></li>
+            <li><a href="/">Home</a></li>
+            <li><a href="/about">About Us</a></li>
+            <li><a href="/projects">Our Projects</a></li>
+            <li><a href="/blog">Blog &amp; Director Portfolio</a></li>
+            <li><a href="/referral">Referral Program</a></li>
+            <li><a href="/reviews">Google Reviews</a></li>
+            <li><a href="/contact">Contact Us</a></li>
+            <li><a href="/privacy">Privacy Policy</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Property Categories</h4>
+          <h4>Project Landing Pages</h4>
           <ul class="footer-links">
-            <li><button type="button" data-footer-cat="2-bhk">2 BHK Apartments</button></li>
-            <li><button type="button" data-footer-cat="3-bhk">3 BHK Apartments</button></li>
-            <li><button type="button" data-footer-cat="ready-to-move">Ready-to-Move Homes</button></li>
-            <li><button type="button" data-footer-cat="premium">Luxury 4 BHK &amp; Villas</button></li>
-            <li><button type="button" data-footer-cat="investment">Residential Plots</button></li>
+            <li><a href="/projects/noida-3bhk-110">3 BHK Noida Sector 110 (₹62L)</a></li>
+            <li><a href="/projects/sky-homes-2bhk">Sky Homes 2 BHK Sec 110 (₹46L)</a></li>
+            <li><a href="/projects/riverside-4bhk">Riverside City 4 BHK + S (Haridwar)</a></li>
+            <li><a href="/projects/riverside-plots">Riverside City 2,700 Sq. Ft. Plots</a></li>
+            <li><a href="/projects/riverside-villas">Riverside City 3 &amp; 5 BHK Villas</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
           <h4>Direct Advisory</h4>
           <ul class="footer-links">
-            <li><a href="tel:+919953903512" style="color:#F8F5EF; font-weight:600;">+91 99539 03512</a></li>
-            <li><a target="_blank" rel="noopener noreferrer" href="https://wa.me/919953903512?text=Hello%20Chaudhary%20Developers%2C%20I%20would%20like%20more%20details.">Chat on WhatsApp</a></li>
+            <li><a href="tel:+918384017569" style="color:#F8F5EF; font-weight:600;">+91 83840 17569</a></li>
+            <li><a href="/blog">Director (Vipin Singh): +91 99539 03512</a></li>
+            <li><a target="_blank" rel="noopener noreferrer" href="https://wa.me/918384017569?text=Hello%20Chaudhary%20Developers%2C%20I%20would%20like%20more%20details.">Chat on WhatsApp</a></li>
+            <li><a target="_blank" rel="noopener noreferrer" href="https://share.google/GkpNKxyzF9D0V36cF">Google Reviews Profile</a></li>
             <li><button type="button" data-open-lead="General Enquiry">Request a Callback</button></li>
             <li style="font-size:12.5px; color:#EAE1D5; line-height:1.55;">Active Locations: Noida Sector 110 &amp; Haridwar (NH-334 Riverside City)</li>
           </ul>
@@ -2971,10 +3329,32 @@
       </div>
 
       <div class="footer-bottom">
-        <span>CHAUDHARY DEVELOPERS — WE MAKE HOMES</span>
-        <span>Call +91 99539 03512 • Pricing &amp; loan figures subject to availability and lender verification.</span>
+        <span>CHAUDHARY DEVELOPERS — WE MAKE HOMES • <a href="/privacy" style="color:#E7B66A; text-decoration:underline; text-underline-offset:3px;">Privacy Policy</a></span>
+        <span>Call +91 83840 17569 • Pricing &amp; loan figures subject to availability and lender verification.</span>
       </div>
     </footer>
+  </div>
+
+  <!-- FLOATING QUICK CALL & WHATSAPP BUTTONS -->
+  <div class="cd-float-actions" aria-label="Quick Contact Actions">
+    <a
+      class="cd-float-btn cd-float-btn--wa"
+      href="https://wa.me/918384017569?text=Hello%20Chaudhary%20Developers%2C%20I%20would%20like%20property%20details%20and%20a%20site%20visit."
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Chat on WhatsApp"
+    >
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .1 5.37.1 11.96c0 2.11.55 4.17 1.6 5.98L0 24l6.23-1.63a11.9 11.9 0 0 0 5.82 1.49h.01c6.59 0 11.96-5.37 11.96-11.96 0-3.19-1.24-6.19-3.5-8.42ZM12.06 21.84h-.01a9.89 9.89 0 0 1-5.04-1.38l-.36-.21-3.7.97.99-3.6-.24-.37a9.87 9.87 0 0 1-1.51-5.29c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.9 9.88Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.05 1.02-1.05 2.49s1.07 2.89 1.22 3.09c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+      </svg>
+      <span>WhatsApp</span>
+    </a>
+    <a class="cd-float-btn cd-float-btn--call" href="tel:+918384017569" aria-label="Call Chaudhary Developers">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92Z"/>
+      </svg>
+      <span>Call Now</span>
+    </a>
   </div>
 
   <!-- SECTION 06: PROPERTY DETAILS MODAL / FULL VIEW -->
@@ -2991,7 +3371,7 @@
     </div>
   </div>
 
-  <!-- LEAD GENERATION POPUP -->
+  <!-- LEAD GENERATION POPUP (PROPERTY ENQUIRY + REFERRAL PROGRAM) -->
   <div class="lead-popup-backdrop" id="leadPopup" role="dialog" aria-modal="true" aria-labelledby="lpHeading">
     <div class="lead-popup-dialog">
       <aside class="lead-popup-aside">
@@ -3004,21 +3384,26 @@
           <ul class="lead-popup-aside-list">
             <li>Ready-to-Move 2 &amp; 3 BHK in Noida Sector 110</li>
             <li>Riverside City Villas, Plots &amp; 4 BHK + S (Haridwar)</li>
-            <li>Transparent Floor Plans, Pricing &amp; Loan Support</li>
+            <li>Refer Friends &amp; Family via Our Referral Program</li>
           </ul>
         </div>
         <div class="lead-popup-desk">
           Direct Sales &amp; Advisory Desk
-          <a href="tel:+919953903512">+91 99539 03512</a>
+          <a href="tel:+918384017569">+91 83840 17569</a>
         </div>
       </aside>
 
       <div class="lead-popup-main">
         <button type="button" class="lead-popup-close" id="lpCloseBtn" aria-label="Close callback form">&times;</button>
         <div class="lead-popup-header">
-          <span class="cd-kicker" style="margin-bottom:8px;">Property Consultation</span>
+          <span class="cd-kicker" style="margin-bottom:8px;">Property Consultation &amp; Referral</span>
           <h2 id="lpHeading">Find Your Dream Home</h2>
-          <p>Share your details and our property consultant will contact you shortly to help you find the right property.</p>
+          <p>Request a property callback or refer a buyer under the Chaudhary Developers Referral Program.</p>
+        </div>
+
+        <div class="lead-mode-bar" role="tablist" aria-label="Lead Popup Mode">
+          <button type="button" class="lead-mode-btn active" data-lp-mode="enquiry" aria-selected="true">Property Enquiry</button>
+          <button type="button" class="lead-mode-btn" data-lp-mode="referral" aria-selected="false">Referral Program</button>
         </div>
 
         <form class="lead-popup-form" id="leadPopupForm" novalidate>
@@ -3028,7 +3413,7 @@
           </div>
           <div class="form-field">
             <label for="lpPhone">Mobile Number *</label>
-            <input type="tel" id="lpPhone" name="phone" placeholder="+91 98XXX XXXXX" required />
+            <input type="tel" id="lpPhone" name="phone" placeholder="+91 83XXX XXXXX" required />
           </div>
           <div class="form-field">
             <label for="lpProperty">Interested Property</label>
@@ -3046,6 +3431,10 @@
             </select>
           </div>
           <div class="form-field form-field--full">
+            <label for="lpReferredBy">Referred By — Referral Program (Optional)</label>
+            <input type="text" id="lpReferredBy" name="referred_by" placeholder="Referrer's Name or Mobile Number (if referred)" />
+          </div>
+          <div class="form-field form-field--full">
             <label for="lpMessage">Message (Optional)</label>
             <textarea id="lpMessage" name="message" placeholder="Preferred location, configuration, or callback timing..."></textarea>
           </div>
@@ -3055,15 +3444,50 @@
           <div class="form-status" id="lpStatus" aria-live="polite"></div>
         </form>
 
+        <form class="lead-popup-form" id="leadReferralForm" style="display:none;" novalidate>
+          <div class="lead-referral-banner">
+            <span><strong>Refer &amp; Earn:</strong> Submit a friend or family member looking for a home or plot.</span>
+            <a href="/referral" style="color:#493329; font-weight:600; text-decoration:underline;">Program Details &rarr;</a>
+          </div>
+          <div class="form-field">
+            <label for="lpRefYourName">Your Full Name *</label>
+            <input type="text" id="lpRefYourName" name="referrer_name" placeholder="Your name" required />
+          </div>
+          <div class="form-field">
+            <label for="lpRefYourPhone">Your Mobile Number *</label>
+            <input type="tel" id="lpRefYourPhone" name="referrer_phone" placeholder="+91 83XXX XXXXX" required />
+          </div>
+          <div class="form-field">
+            <label for="lpRefBuyerName">Friend / Buyer Name *</label>
+            <input type="text" id="lpRefBuyerName" name="name" placeholder="Referred buyer's name" required />
+          </div>
+          <div class="form-field">
+            <label for="lpRefBuyerPhone">Friend / Buyer Mobile *</label>
+            <input type="tel" id="lpRefBuyerPhone" name="phone" placeholder="+91 98XXX XXXXX" required />
+          </div>
+          <div class="form-field form-field--full">
+            <label for="lpRefProperty">Property / Location Interested In</label>
+            <select id="lpRefProperty" name="interested_property"></select>
+          </div>
+          <div class="form-field form-field--full">
+            <label for="lpRefMsg">Notes (Optional)</label>
+            <textarea id="lpRefMsg" name="message" placeholder="Preferred location, timeline, or visit details..."></textarea>
+          </div>
+          <div class="form-field form-field--full">
+            <button type="submit" class="cd-btn-gold" id="lpRefSubmitBtn" style="width:100%;">SUBMIT REFERRAL</button>
+          </div>
+          <div class="form-status" id="lpRefStatus" aria-live="polite"></div>
+        </form>
+
         <div class="lead-popup-success" id="lpSuccess" aria-live="polite">
           <div class="lead-popup-success-badge">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
           </div>
           <h3>Thank You!</h3>
-          <p>Your enquiry has been received successfully. Our team will contact you shortly.</p>
+          <p id="lpSuccessMsg">Your enquiry has been received successfully. Our team will contact you shortly.</p>
           <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:6px;">
             <button type="button" class="cd-btn-gold" id="lpDoneBtn">Continue Browsing</button>
-            <a class="cd-btn-outline" href="tel:+919953903512">Call +91 99539 03512</a>
+            <a class="cd-btn-outline" href="tel:+918384017569">Call +91 83840 17569</a>
           </div>
         </div>
       </div>
@@ -3071,6 +3495,9 @@
   </div>
 
   <script type="module">
+    import { inject } from '@vercel/analytics';
+    inject();
+
     (() => {
       const ROOM_URL =
         'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_114205_7235737c-137f-49d3-b967-ff0d65b5c4d3.png&w=2048&q=85';
@@ -3083,7 +3510,6 @@
       const nav = document.getElementById('nav');
       const navLogo = document.getElementById('navLogo');
       const navPill = document.getElementById('navPill');
-      const navLang = document.getElementById('navLang');
       const navCall = document.getElementById('navCall');
 
       const view = document.getElementById('view');
@@ -3403,7 +3829,7 @@
         const sEnd = phone ? Math.min(1, (0.92 * W) / g.w) : 1;
         L.sEnd = sEnd;
 
-        // 1. Navigation layout
+        // 1. Navigation layout (Eng button removed; Home/About/Projects/Contact centered cleanly)
         let navBottom = 0;
         if (!phone) {
           const cy = (H * 67) / 1012;
@@ -3417,21 +3843,13 @@
           navCall.style.right = callRight + 'px';
           navCall.style.top = (cy - navCall.offsetHeight / 2) + 'px';
 
-          const engRight = Math.max(
-            (W * 216) / 1418,
-            callRight + navCall.offsetWidth + 16 * s
-          );
-          navLang.style.left = 'auto';
-          navLang.style.right = engRight + 'px';
-          navLang.style.top = (cy - navLang.offsetHeight / 2) + 'px';
-
           const pillW = navPill.offsetWidth;
           const logoRight = (W * 93) / 1418 + navLogo.offsetWidth;
-          const engLeft = W - engRight - navLang.offsetWidth;
+          const callLeft = W - callRight - navCall.offsetWidth;
           let pillLeft = (W - pillW) / 2;
-          if (pillLeft < logoRight + 10 * s || pillLeft + pillW > engLeft - 10 * s) {
-            const availMid = 0.5 * (logoRight + engLeft);
-            pillLeft = clamp(availMid - pillW / 2, logoRight + 6 * s, engLeft - pillW - 6 * s);
+          if (pillLeft < logoRight + 10 * s || pillLeft + pillW > callLeft - 10 * s) {
+            const availMid = 0.5 * (logoRight + callLeft);
+            pillLeft = clamp(availMid - pillW / 2, logoRight + 6 * s, callLeft - pillW - 6 * s);
           }
           navPill.style.left = pillLeft + 'px';
           navPill.style.right = 'auto';
@@ -3440,7 +3858,6 @@
           navBottom = Math.max(
             navLogo.offsetTop + navLogo.offsetHeight,
             navPill.offsetTop + navPill.offsetHeight,
-            navLang.offsetTop + navLang.offsetHeight,
             navCall.offsetTop + navCall.offsetHeight
           );
         } else {
@@ -3450,18 +3867,13 @@
           navCall.style.top = topY + 'px';
 
           const callH = navCall.offsetHeight;
-          const callW = navCall.offsetWidth;
 
           navLogo.style.left = (20 * s) + 'px';
           navLogo.style.right = 'auto';
           navLogo.style.top = (topY + (callH - navLogo.offsetHeight) / 2) + 'px';
 
-          navLang.style.left = 'auto';
-          navLang.style.right = (20 * s + callW + 12 * s) + 'px';
-          navLang.style.top = (topY + (callH - navLang.offsetHeight) / 2) + 'px';
-
           const pillY = Math.max(topY + callH, navLogo.offsetTop + navLogo.offsetHeight) + 12 * s;
-          navPill.style.left = ((W - navPill.offsetWidth) / 2) + 'px';
+          navPill.style.left = Math.max(12, (W - navPill.offsetWidth) / 2) + 'px';
           navPill.style.right = 'auto';
           navPill.style.top = pillY + 'px';
 
@@ -3887,16 +4299,6 @@
       });
 
       function syncNavActive() {
-        const threshold = L.phone ? 170 : 145;
-        const contactEl = document.getElementById('contact');
-        const propsEl = document.getElementById('properties');
-        const aboutEl = document.getElementById('about');
-        const pills = navPill.querySelectorAll('a');
-        let activeHref = '#top';
-        if (contactEl && contactEl.getBoundingClientRect().top <= threshold) activeHref = '#contact';
-        else if (propsEl && propsEl.getBoundingClientRect().top <= threshold) activeHref = '#projects';
-        else if (aboutEl && aboutEl.getBoundingClientRect().top <= threshold) activeHref = '#about';
-        pills.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === activeHref));
         nav.classList.toggle('scrolled', window.scrollY > Math.max(0, story.offsetHeight - L.H + 30));
       }
       window.addEventListener('scroll', syncNavActive, { passive: true });
@@ -3940,23 +4342,27 @@
       // ===================================================================
       // SECTIONS 02–10 VERIFIED PROPERTY DATA & INTERACTIVE CONTROLLERS
       // ===================================================================
-      const PHONE_DISPLAY = '+91 99539 03512';
-      const PHONE_TEL = 'tel:+919953903512';
-      const WA_BASE = 'https://wa.me/919953903512?text=';
+      const PHONE_DISPLAY = '+91 83840 17569';
+      const PHONE_TEL = 'tel:+918384017569';
+      const WA_BASE = 'https://wa.me/918384017569?text=';
 
       const PROPERTIES = [
         {
           id: 'noida-3bhk-110',
           title: '3 BHK Ready-to-Move Apartment',
           badge: 'Ready to Move',
-          type: '3 BHK Residential Flat',
+          approvalTag: 'Registry Open • Noida Sector 110 • 40\' × 45\' Plot Floor Plan',
+          type: '3 BHK Residential Flat (Noida Sector 110)',
           location: 'Noida Sector 110 • Near Yatharth Hospital',
+          corridor: 'noida',
           address: 'Sector 110, Noida, Uttar Pradesh (Front / Road-Side Facing)',
           bhk: '3 BHK',
           area: '1,400 Sq. Ft.',
           price: '₹62 Lakh',
           downPayment: '₹10 Lakh Down Payment',
           furnishing: 'Semi-Furnished',
+          pdfUrl: '/assets/aistudio/40_X_45-Model_746bdd2d.pdf',
+          pdfLabel: 'Download 3 BHK 40×45 Layout (PDF)',
           categories: ['all', '3-bhk', 'residential', 'ready-to-move', 'premium'],
           cardImage: '/assets/extracted/noida_living.jpg',
           gallery: [
@@ -3967,28 +4373,29 @@
             { src: '/assets/extracted/noida3bhk_kitchen.jpg', alt: 'Modular Kitchen Storage Cabinets' },
             { src: '/assets/extracted/noida3bhk_balcony.jpg', alt: 'Front Road-Facing Balcony View' },
             { src: '/assets/extracted/noida_smartlock.jpg', alt: 'Sample Unit Smart Main Door Lock' },
-            { src: '/assets/extracted/noida_plan_30x45.jpg', alt: '30 × 45 Typical Floor Plan Reference' }
+            { src: '/assets/extracted/noida3bhk_plan_40x45.jpg', alt: '3 BHK 40\' × 45\' Typical Floor Plan (40 X 45-Model.pdf)' }
           ],
           videos: [
-            { src: '/assets/aistudio/WhatsApp_Video_2026-12-03_at_4.39.21_PM__2__354316a8.mp4', label: '3 BHK Walkthrough (Noida Sec 110)' },
-            { src: '/assets/aistudio/WhatsApp_Video_2026-12-03_at_4.39.21_PM__1__68fe66d2.mp4', label: 'Sample Finished Tour & Amenities' },
-            { src: '/assets/aistudio/WhatsApp_Video_2026-12-03_at_4.39.21_PM_f98a8c06.mp4', label: 'Sample Interior Finishes Tour' }
+            { src: '/assets/aistudio/WhatsApp_Video_2026-12-03_at_4.39.21_PM__2__354316a8.mp4', poster: '/assets/extracted/noida3bhk_wardrobe.jpg', label: '3 BHK Walkthrough (Noida Sec 110)' },
+            { src: '/assets/aistudio/WhatsApp_Video_2026-12-03_at_4.39.21_PM__1__68fe66d2.mp4', poster: '/assets/extracted/noida_living.jpg', label: 'Sample Finished Tour & Amenities' },
+            { src: '/assets/aistudio/WhatsApp_Video_2026-12-03_at_4.39.21_PM_f98a8c06.mp4', poster: '/assets/extracted/noida_kitchen.jpg', label: 'Sample Interior Finishes Tour' }
           ],
-          shortDesc: 'Front road-facing 3 BHK flat near Yatharth Hospital and NSEZ/Sector 101 metro corridor with registry open.',
-          description: 'This ready-to-move 3 BHK apartment in Noida Sector 110 offers front / road-side facing ventilation, registry open status, and semi-furnished interiors completed with ceiling fans, false ceilings, recessed lights, an LED TV panel, wardrobes, and a modular kitchen (RO & chimney showcased in the finished sample tour). Designed for immediate family living with convenient access to daily transit, schools, and healthcare.',
+          shortDesc: '1,400 sq. ft. front road-facing 3 BHK flat on a 40\' × 45\' floor layout near Yatharth Hospital & NSEZ/Sec-101 metro.',
+          description: 'This ready-to-move 1,400 sq. ft. 3 BHK apartment in Noida Sector 110 follows a spacious 40\' × 45\' Typical Floor Plan (2 units per floor with central 5\' × 5\' lift). Each residence includes a Drawing Room (16\'-4.5" × 10\'), dedicated Dining Area (13\' × 10\'-1.5"), Kitchen (9\'-9" × 6\'-6"), 3 Bedrooms, 2 Toilets, and a 4\' front road-facing balcony, plus semi-furnished interiors and registry open status.',
           pricingRows: [
             ['Asking Price', '₹62 Lakh'],
+            ['Unit Area', '1,400 Sq. Ft. (3 BHK)'],
+            ['Floor Plan Layout', '40\' × 45\' Plot (2 Units / Floor + Lift)'],
             ['Estimated Down Payment', '₹10 Lakh'],
             ['Balance / Financing', '80% – 90% Home Loan*'],
-            ['Registry Status', 'Open'],
-            ['Facing', 'Front / Road-Side Facing']
+            ['Registry Status & Facing', 'Open • Front / Road-Side Facing']
           ],
           features: [
-            'Semi-furnished layout with false ceiling, LED cove lighting & fans',
-            'Backlit LED / TV panel & marble-look living room finishes',
-            'Modular kitchen with upper/lower cabinetry (RO & chimney in sample showcase)',
-            'Full-height wardrobes with storage in bedrooms',
-            'Front balcony overlooking road & digital smart door lock (sample unit)'
+            '40\' × 45\' layout: 3 Bedrooms (12\'-10.5"×9\'-6", 12\'×9\'-6", 10\'-6"×10\'-10.5"), Drawing Room (16\'-4.5"×10\') & Dining Area',
+            'Central 5\' × 5\' passenger lift & wide staircase access per floor',
+            'Modular kitchen (9\'-9" × 6\'-6") with soft-close cabinetry (RO & chimney in sample showcase)',
+            'Semi-furnished false ceiling, LED cove lighting, ceiling fans, TV panel & full-height wardrobes',
+            '4\' Front road-facing balcony & 2 toilets (7\'-6"×4\'-6" & 6\'-6"×4\'-6") + digital smart lock (sample)'
           ],
           nearby: [
             'NSEZ & Sector 101 Metro Stations: within ~2 – 3 km',
@@ -4001,8 +4408,10 @@
           id: 'sky-homes-2bhk',
           title: 'Sky Homes — 2 BHK Residence',
           badge: 'Ready to Move',
-          type: '2 BHK Residential Flat',
+          approvalTag: 'Registry Open • Noida Sector 110 • 30\' × 45\' Plot Floor Plan',
+          type: '2 BHK Residential Flat (Noida Sector 110)',
           location: 'Noida Sector 110',
+          corridor: 'noida',
           address: 'Sky Homes, Sector 110, Noida, Uttar Pradesh',
           bhk: '2 BHK',
           area: '1,010 Sq. Ft.',
@@ -4017,16 +4426,17 @@
             { src: '/assets/extracted/sky2bhk_ceiling.jpg', alt: 'Bedroom Geometric LED False Ceiling' },
             { src: '/assets/extracted/sky2bhk_wardrobe.jpg', alt: 'Sliding Marble-Finish Bedroom Almirah' },
             { src: '/assets/extracted/sky2bhk_living.jpg', alt: 'Spacious Drawing Room Wall Moulding & Marble Flooring' },
-            { src: '/assets/extracted/noida_plan_30x45.jpg', alt: '30 × 45 Typical Residential Floor Plan Reference' }
+            { src: '/assets/extracted/noida_plan_30x45.jpg', alt: 'Sky Homes 2 BHK — 30\' × 45\' Typical Floor Plan' }
           ],
           videos: [
-            { src: '/assets/aistudio/WhatsApp_Video_2026-12-03_at_4.53.34_PM_710684c7.mp4', label: 'Sky Homes 2 BHK Walkthrough (1,010 Sq. Ft.)' }
+            { src: '/assets/aistudio/WhatsApp_Video_2026-12-03_at_4.53.34_PM_710684c7.mp4', poster: '/assets/extracted/sky2bhk_tv_unit.jpg', label: 'Sky Homes 2 BHK Walkthrough (1,010 Sq. Ft.)' }
           ],
-          shortDesc: 'Well-planned 1,010 sq. ft. 2 BHK flat with false ceilings, wooden almirah, modular kitchen, and 24-hour CCTV surveillance.',
-          description: 'Sky Homes in Noida Sector 110 delivers a thoughtfully finished 1,010 sq. ft. 2 BHK apartment tailored for nuclear families and working professionals. Every living space features plastic paint, multi-tier LED false ceilings, ceiling fans, a marble-finish sliding wooden almirah, TV panel, and L-shaped modular kitchen—backed by 24-hour CCTV surveillance and walkable access to schools and parks.',
+          shortDesc: 'Well-planned 1,010 sq. ft. 2 BHK flat (30\' × 45\' plan) with false ceilings, wooden almirah, modular kitchen, and 24-hour CCTV.',
+          description: 'Sky Homes in Noida Sector 110 delivers a thoughtfully finished 1,010 sq. ft. 2 BHK apartment (30\' × 45\' Typical Floor Plan) tailored for nuclear families and working professionals. Every living space features plastic paint, multi-tier LED false ceilings, ceiling fans, a marble-finish sliding wooden almirah, TV panel, and L-shaped modular kitchen—backed by 24-hour CCTV surveillance and walkable access to schools and parks.',
           pricingRows: [
             ['Asking Price', '₹46 Lakh'],
-            ['Super Built-Up / Stated Area', '1,010 Sq. Ft.'],
+            ['Unit Area', '1,010 Sq. Ft. (2 BHK)'],
+            ['Floor Plan Layout', '30\' × 45\' Plot (Dual Units + Lift)'],
             ['Estimated Down Payment', '₹6 Lakh'],
             ['Balance / Financing', '~80% Home Loan*'],
             ['Registry Status', 'Open']
@@ -4049,62 +4459,132 @@
           id: 'riverside-4bhk',
           title: 'Riverside City — 4 BHK + S Apartments',
           badge: 'Township Residence',
-          type: '4 BHK + Servant Apartment',
+          approvalTag: 'HRDA Approved • Project RERA: UKREP06260000743 • Golden Avenue Developers',
+          type: '4 BHK + Servant Luxury Flat (Haridwar)',
           location: 'NH-334, Patanjali Corridor, Haridwar',
+          corridor: 'haridwar',
           address: 'NH-334, Patanjali Yogpeeth Corridor, Haridwar, Uttarakhand 247665',
           bhk: '4 BHK + Servant',
-          area: '2,700 Sq. Ft.',
+          area: '2,700 Sq. Ft. (Only Size)',
           price: 'BSP ₹5,500 / Sq. Ft.',
           downPayment: '30:70 & 50:50 Plans',
-          furnishing: '2-Ton Godrej Inverter AC in Living Room (Brochure Spec)',
+          furnishing: '2-Ton Godrej Inverter AC in Living Room',
+          pdfUrl: '/assets/aistudio/Broucher__1__1b245292.pdf',
+          pdfLabel: 'Download Riverside City Brochure (PDF)',
           categories: ['all', 'residential', 'premium', 'investment'],
           cardImage: '/assets/extracted/rc_clubhouse.jpg',
           gallery: [
-            { src: '/assets/extracted/rc_clubhouse.jpg', alt: 'Glass-Fronted Clubhouse & Landscaped Lawns' },
-            { src: '/assets/extracted/rc_gateway.jpg', alt: 'Twin-Arch Entrance Gateway' },
-            { src: '/assets/extracted/rc_parks.jpg', alt: 'Parks & Palm-Lined Avenues' },
-            { src: '/assets/extracted/rc_aerial.jpg', alt: 'Aerial Township Perspective' },
+            { src: '/assets/extracted/rc_clubhouse.jpg', alt: 'Glass-Fronted Clubhouse, Pool & Landscaped Lawns' },
+            { src: '/assets/extracted/rc_gateway.jpg', alt: 'Twin-Arch Signature Entrance Gateway' },
             { src: '/assets/extracted/rc_plan_4bhk.jpg', alt: '2,700 Sq. Ft. 4 BHK + S Architectural Floor Plan' },
-            { src: '/assets/aistudio/WhatsApp_Image_2026-12-03_at_4.30.56_PM_b476efd2.jpeg', alt: '4 BHK + S Pricing & Payment Plan Sheet' }
+            { src: '/assets/aistudio/WhatsApp_Image_2026-12-10_at_9.43.26_PM_496c16b7.jpeg', alt: 'Official 4 BHK + S (2,700 Sq. Ft.) Pricing & Payment Plan' },
+            { src: '/assets/extracted/rc_brochure_p02.jpg', alt: 'Trusted Brand Partners — Godrej, Somany, Jaquar, Legrand, Johnson' },
+            { src: '/assets/extracted/rc_brochure_p01.jpg', alt: 'Close to Home — Key Distances Along NH-334' }
           ],
-          videos: [],
-          shortDesc: 'Expansive 2,700 sq. ft. 100% Vastu-compliant 4 BHK + Servant residences with clubhouse, pool & NH-334 connectivity.',
-          description: 'Riverside City (project by Golden Avenue Developers, HRDA Approved & Project RERA Reg. No. UKREP06260000743) offers expansive 2,700 sq. ft. 4 BHK + S apartments along Haridwar’s NH-334 Patanjali Yogpeeth corridor. Homes feature 100% Vastu-compliant planning, a dedicated temple space in the living room, servant room, 1 covered + 1 open parking allocation, and a Godrej 2-ton inverter AC in the living room.',
+          videos: [
+            { src: '/assets/aistudio/WhatsApp_Video_2026-12-10_at_10.04.24_PM_c5462f16.mp4', poster: '/assets/extracted/rc_vid_walkthrough.jpg', label: 'Riverside City Haridwar — Township & 4 BHK Walkthrough' },
+            { src: '/assets/aistudio/WhatsApp_Video_2026-12-10_at_10.04.23_PM_ca8554d9.mp4', poster: '/assets/extracted/rc_vid_clubhouse.jpg', label: 'Riverside City Clubhouse, Gateway & Gardens' }
+          ],
+          shortDesc: 'Single exclusive 2,700 sq. ft. 4 BHK + Servant flats in HRDA & RERA approved NH-334 Haridwar township with 30:70 & 50:50 plans.',
+          description: 'Riverside City (by Golden Avenue Developers • HRDA Approved • Project RERA Reg. No. UKREP06260000743) offers 4 BHK + Servant luxury apartments exclusively in the expansive 2,700 sq. ft. single size along Haridwar’s NH-334 Patanjali Yogpeeth corridor. Homes feature 100% Vastu-compliant planning, dedicated living-room temple area, servant room, 1 covered + 1 open parking allocation, and a Godrej 2-ton inverter AC in the living room. Corporate Office: A20, Global Business Park, Block A, Sector-63, Noida 201309.',
           pricingRows: [
+            ['Exclusive Unit Size', '2,700 Sq. Ft. Only (4 BHK + Servant)'],
             ['Basic Sale Price (BSP)', '₹5,500 / sq. ft.'],
             ['GST', '5%'],
-            ['Car Parking', '₹3,00,000'],
+            ['Car Parking (1 Covered + 1 Open)', '₹3,00,000'],
             ['Power Backup (4 KVA)', '₹1,40,000'],
-            ['Electricity Infra & Club', '₹1,00,000 + ₹5,00,000'],
-            ['Optional 4th Floor Terrace Right', '+ ₹15,00,000'],
-            ['Payment Plans', '30:70 Plan & 50:50 Plan']
+            ['Electricity Infra Charges', '₹1,00,000'],
+            ['Club Charges', '₹5,00,000'],
+            ['Add-on Terrace Right (4th Floor Only)', '+ ₹15,00,000'],
+            ['Payment Plans', '30:70 Plan & 50:50 Plan'],
+            ['Cheque / Draft in Favour of', 'Paras Jain Productions Private Limited']
           ],
           features: [
-            '2,700 sq. ft. layout with Drawing (18\'-4"×14\'-2"), Dining, Servant Room & 2 Balconies',
-            '100% Vastu-compliant planning with dedicated temple space & lift access',
-            'Glass-fronted Clubhouse with Swimming Pool & Gymnasium + 3 Landscaped Parks',
-            'Trusted spec brands: Godrej AC, Somany, CenturyPly, Asian Paints, Johnson Lifts, Jaquar, Legrand',
-            'Gated township with 24×7 CCTV, STP & rainwater harvesting (Project RERA: UKREP06260000743)'
+            'Exclusive 2,700 sq. ft. layout: Drawing Room (18\'-4"×14\'-2"), Dining, Kitchen, Servant Room & 2 Balconies',
+            '100% Vastu-compliant design with dedicated temple space in living room & Godrej 2-ton inverter AC',
+            'Trusted Brands: Somany, Halonix, CenturyPly, Asian Paints, JK Lakshmi, Jindal Steel, Crompton, Johnson Lifts, Jaquar, Kent, Legrand',
+            'Glass-fronted Clubhouse with Swimming Pool & Gym, 3 Landscaped Parks & 24×7 CCTV Security',
+            'Project RERA: UKREP06260000743 • HRDA Approved • Corporate Office: A20 Global Business Park, Sec-63 Noida'
           ],
           nearby: [
-            'COER University (1 min) • Montfort School Roorkee & Quadra (2 min)',
-            'Patanjali Yogpeeth, Crystal World & IIT Roorkee (5 min) • SIDCUL / Pentagon Mall (7 min)',
-            'Har Ki Pauri Ganga Ghats (15 – 20 min) • 180 km from Noida Office'
+            'COER University (1 min) • Montfort School Roorkee (2 min) • Hyatt Place (3 min)',
+            'Patanjali Yogpeeth, Crystal World Water Park & IIT Roorkee (5 min)',
+            'SIDCUL Haridwar & The Pentagon Mall (7 min) • Har Ki Pauri (15 min) • Noida Office (180 km)'
           ],
-          loanNote: '30:70 & 50:50 payment schedules offered per pricing sheet (bank loan financing subject to lender eligibility and project approvals).'
+          loanNote: '30:70 & 50:50 payment schedules offered per official pricing sheet; cheques/drafts payable to Paras Jain Productions Private Limited.'
+        },
+        {
+          id: 'riverside-plots',
+          title: 'Riverside City — 2,700 Sq. Ft. Plots',
+          badge: 'Township Plots',
+          approvalTag: 'HRDA Approved • Project RERA: UKREP06260000743 • 300 Sq. Yd.* (2,700 Sq. Ft. Only Size)',
+          type: 'Residential Plots (Haridwar)',
+          location: 'NH-334, Patanjali Corridor, Haridwar',
+          corridor: 'haridwar',
+          address: 'NH-334, Patanjali Yogpeeth Corridor, Haridwar, Uttarakhand 247665',
+          bhk: 'Residential Plot',
+          area: '300 Sq. Yd.* (2,700 Sq. Ft.)',
+          price: 'BSP ₹58,500 / Sq. Yd.',
+          downPayment: '10% Booking (DP / Flexi)',
+          furnishing: 'HRDA Approved Gated Infrastructure',
+          pdfUrl: '/assets/aistudio/Broucher__1__1b245292.pdf',
+          pdfLabel: 'Download Riverside City Brochure (PDF)',
+          categories: ['all', 'residential', 'investment'],
+          cardImage: '/assets/extracted/rc_parks.jpg',
+          gallery: [
+            { src: '/assets/extracted/rc_parks.jpg', alt: 'Palm-Lined Avenues & Landscaped Township Plots' },
+            { src: '/assets/extracted/rc_gateway.jpg', alt: 'Twin-Arch Signature Gateway' },
+            { src: '/assets/extracted/rc_brochure_p03.jpg', alt: 'Master Township Aerial Perspective' },
+            { src: '/assets/extracted/rc_brochure_p04.jpg', alt: 'HRDA Approved Service Layout Plan (15m/12m/9m Roads, Parks, STP)' },
+            { src: '/assets/aistudio/WhatsApp_Image_2026-12-10_at_9.43.25_PM_b476efd2.jpeg', alt: 'Official Plot Launch Pricing & Payment Plan Sheet' },
+            { src: '/assets/extracted/rc_location_map.jpg', alt: 'Haridwar Connectivity & Distance Map' }
+          ],
+          videos: [
+            { src: '/assets/aistudio/WhatsApp_Video_2026-12-10_at_10.04.22_PM_911b6c1a.mp4', poster: '/assets/extracted/rc_vid_masterplan.jpg', label: 'Golden Avenue Developers — Township Master Plan & Plots' },
+            { src: '/assets/aistudio/WhatsApp_Video_2026-12-10_at_10.04.24_PM_c5462f16.mp4', poster: '/assets/extracted/rc_vid_walkthrough.jpg', label: 'Riverside City Haridwar — Aerial Plots & Township Reel' }
+          ],
+          shortDesc: 'Single exclusive 300 sq. yd.* (2,700 sq. ft.) plot size along NH-334 with DP (₹1,800/sq.yd. discount) & Flexi 90-day plans.',
+          description: 'Build your bespoke residence inside HRDA & Project RERA approved Riverside City (UKREP06260000743, Golden Avenue Developers). Offered exclusively in the 300 sq. yd.* (2,700 sq. ft.) single plot size, parcels sit along landscaped avenues and 15m/12m/9m wide internal roads with twin-arch gated security, underground electricity infrastructure, 65 KLD STP, rainwater harvesting, DP (30-day) & Flexi (90-day) payment plans.',
+          pricingRows: [
+            ['Exclusive Plot Size', '300 Sq. Yd.* (2,700 Sq. Ft. Only Size)'],
+            ['Launch BSP', '₹58,500 / sq. yd.'],
+            ['Club Charges', '₹5,00,000'],
+            ['Electricity Infra Charges', '₹1,00,000'],
+            ['PLC (15m Road / Park / Corner)', '5%*'],
+            ['DP Plan (10% → 90% in 30 Days)', '₹1,800 / sq. yd. Extra Discount'],
+            ['Flexi Plan', '10% at Booking → 90% in 90 Days'],
+            ['Cheque / Draft in Favour of', 'Paras Jain Productions Private Limited']
+          ],
+          features: [
+            'Exclusive 300 sq. yd.* (2,700 sq. ft.) residential plot size inside gated campus',
+            'DP Plan includes ₹1,800 / sq. yd. additional discount on 30-day balance payment',
+            'PLC (5%*) applicable on 15-metre-wide road-facing, park-facing & corner plots',
+            'HRDA approved layout with 3 landscaped parks, temple/havan space, STP & water softener infrastructure',
+            'Full Clubhouse, Swimming Pool & Gym privileges + 24×7 CCTV security'
+          ],
+          nearby: [
+            'NH-334 Highway Frontage • COER University (1 min) • Montfort School (2 min)',
+            'Patanjali Yogpeeth, Crystal World & IIT Roorkee (5 min) • SIDCUL / Pentagon Mall (7 min)',
+            'Har Ki Pauri (15 – 20 min) • Corporate Office: A20 Global Business Park, Sec-63 Noida'
+          ],
+          loanNote: 'Cheque / Draft to be drawn in favour of Paras Jain Productions Private Limited; DP / Flexi plans subject to developer terms.'
         },
         {
           id: 'riverside-villas',
           title: 'Riverside City — 3 & 5 BHK Gated Villas',
           badge: 'Township Villas',
-          type: '3 BHK & 5 BHK G+1 Villas',
+          approvalTag: 'HRDA Approved • Project RERA: UKREP06260000743 • Golden Avenue Developers',
+          type: '3 BHK & 5 BHK G+1 Villas (Haridwar)',
           location: 'NH-334, Patanjali Corridor, Haridwar',
+          corridor: 'haridwar',
           address: 'NH-334, Patanjali Yogpeeth Corridor, Haridwar, Uttarakhand 247665',
           bhk: '3 & 5 BHK Villas',
           area: '32\'-8" Frontage • Plunge Pool & Porch',
           price: 'Price on Enquiry',
           downPayment: 'Schedule Advisory Call',
           furnishing: 'Gated G+1 Architectural Plan',
+          pdfUrl: '/assets/aistudio/Broucher__1__1b245292.pdf',
+          pdfLabel: 'Download Riverside City Brochure (PDF)',
           categories: ['all', 'residential', 'premium', 'investment'],
           cardImage: '/assets/extracted/rc_family.jpg',
           gallery: [
@@ -4112,94 +4592,107 @@
             { src: '/assets/extracted/rc_security.jpg', alt: '24x7 Gated & Secure Residential Streets' },
             { src: '/assets/extracted/rc_plan_3bhk_villa.jpg', alt: '3 BHK Villa Ground & First Floor Plan' },
             { src: '/assets/extracted/rc_plan_5bhk_villa.jpg', alt: '5 BHK Villa Ground & First Floor Plan' },
-            { src: '/assets/extracted/rc_clubhouse.jpg', alt: 'Clubhouse, Swimming Pool & Gymnasium' }
+            { src: '/assets/extracted/rc_clubhouse.jpg', alt: 'Clubhouse, Swimming Pool & Gymnasium' },
+            { src: '/assets/extracted/rc_brochure_p02.jpg', alt: 'Trusted Brand Partners — Somany, Jaquar, CenturyPly, Legrand' }
           ],
-          videos: [],
+          videos: [
+            { src: '/assets/aistudio/WhatsApp_Video_2026-12-10_at_10.04.23_PM_ca8554d9.mp4', poster: '/assets/extracted/rc_vid_clubhouse.jpg', label: 'Riverside City — Villas, Clubhouse & Fountain Gardens' },
+            { src: '/assets/aistudio/WhatsApp_Video_2026-12-10_at_10.04.24_PM_c5462f16.mp4', poster: '/assets/extracted/rc_vid_walkthrough.jpg', label: 'Riverside City Haridwar — Township Walkthrough' }
+          ],
           shortDesc: 'Two-level 3 BHK & 5 BHK independent villas with front plunge pool, 2-car porch, open terrace, and clubhouse privileges.',
-          description: 'Crafted within the gated Riverside City township in Haridwar (Project RERA Reg. No. UKREP06260000743), the 3 BHK and 5 BHK Ground + First Floor villas combine privacy with full township resort amenities. Plans feature a 32\'-8" frontage, 2-car porch, front open garden with an 8\'-0" × 10\'-0" pool, expansive 28\'-0" × 15\'-0" dining lobby, rear open courtyard, and upper terrace.',
+          description: 'Crafted within the HRDA & Project RERA approved Riverside City township in Haridwar (UKREP06260000743), the 3 BHK and 5 BHK Ground + First Floor villas combine privacy with full township resort amenities. Plans feature a 32\'-8" frontage, 2-car porch, front open garden with an 8\'-0" × 10\'-0" pool, expansive 28\'-0" × 15\'-0" dining lobby, rear open courtyard, and upper terrace.',
           pricingRows: [
             ['Villa Configurations', '3 BHK & 5 BHK (G + 1 Floor)'],
             ['Plot Frontage (per Plan)', '32\'-8" with 2-Car Porch'],
             ['Private Pool Space', '8\'-0" × 10\'-0" Front Court Pool'],
+            ['Approvals', 'HRDA Approved • RERA UKREP06260000743'],
             ['Pricing & Availability', 'Available on Enquiry']
           ],
           features: [
             'Available in both 3 BHK and 5 BHK Ground + 1st Floor layouts',
-            'Private 2-car porch, front green with plunge pool & rear open space',
+            'Private 2-car porch, front green with 8\'×10\' plunge pool & rear open courtyard',
             'Expansive 28\'-0" × 15\'-0" dining lobby, dress rooms & open upper terraces',
             'Full access to Clubhouse, Pool, Gym, Parks, Play Lawns & Temple / Havan Space',
-            '24×7 CCTV monitored gated entrance along NH-334'
+            'Trusted quality partner specifications & 24×7 CCTV gated entrance along NH-334'
           ],
           nearby: [
-            'NH-334 Patanjali Yogpeeth Corridor (~5 min to Patanjali & IIT Roorkee)',
-            'Montfort School (2 min) • Hyatt Place (3–7 min) • Pentagon Mall (7 min)',
+            'NH-334 Patanjali Yogpeeth Corridor • COER (1 min) • Patanjali & IIT Roorkee (5 min)',
+            'Montfort School (2 min) • Hyatt Place (3 min) • Pentagon Mall & SIDCUL (7 min)',
             'Har Ki Pauri Ganga Ghats (~15 – 20 min)'
           ],
-          loanNote: 'Pricing sheet for villa inventory is shared directly on request — call +91 99539 03512 for current villa quotes and bank loan guidance.'
-        },
-        {
-          id: 'riverside-plots',
-          title: 'Riverside City — 300 Sq. Yd.* Plots',
-          badge: 'Township Plots',
-          type: 'Residential Plots',
-          location: 'NH-334, Patanjali Corridor, Haridwar',
-          address: 'NH-334, Patanjali Yogpeeth Corridor, Haridwar, Uttarakhand 247665',
-          bhk: 'Residential Land',
-          area: '300 Sq. Yd.*',
-          price: 'BSP ₹58,500 / Sq. Yd.',
-          downPayment: '10% Booking (DP / Flexi)',
-          furnishing: 'Ready Infrastructure Township',
-          categories: ['all', 'residential', 'investment'],
-          cardImage: '/assets/extracted/rc_parks.jpg',
-          gallery: [
-            { src: '/assets/extracted/rc_parks.jpg', alt: 'Palm-Lined Avenues & Landscaped Township Plots' },
-            { src: '/assets/extracted/rc_gateway.jpg', alt: 'Twin-Arch Signature Gateway' },
-            { src: '/assets/extracted/rc_aerial.jpg', alt: 'Master Township Aerial Perspective' },
-            { src: '/assets/extracted/rc_location_map.jpg', alt: 'Haridwar Connectivity & Distance Map' },
-            { src: '/assets/aistudio/WhatsApp_Image_2026-12-03_at_4.30.57_PM_496c16b7.jpeg', alt: 'Official Plot Launch Pricing & Payment Plan Sheet' }
-          ],
-          videos: [],
-          shortDesc: '300 sq. yd.* gated township plots with 15m road access, DP & Flexi payment plans, and clubhouse infrastructure.',
-          description: 'Build your bespoke residence inside HRDA & Project RERA approved Riverside City (UKREP06260000743). The 300 sq. yd.* residential plots sit along landscaped avenues and palm-lined roads with twin-arch gated security, electricity infrastructure, STP, rainwater harvesting, and flexible 30-day DP or 90-day payment plans.',
-          pricingRows: [
-            ['Plot Size', '300 Sq. Yd.*'],
-            ['Launch BSP', '₹58,500 / sq. yd.'],
-            ['Club Charges', '₹5,00,000'],
-            ['Electricity Infra Charges', '₹1,00,000'],
-            ['PLC (15m Road / Park / Corner)', '5%*'],
-            ['DP Plan (10% -> 90% in 30 days)', '₹1,800/sq.yd. Extra Discount'],
-            ['Flexi Plan', '10% Booking -> 90% in 90 Days']
-          ],
-          features: [
-            '300 sq. yd.* residential plot parcels inside a gated campus',
-            'DP Plan includes ₹1,800 / sq. yd. additional discount within 30 days',
-            '15-metre-wide road-facing, park-facing & corner PLC options available',
-            'Access to 3 landscaped parks, temple/havan space & glass-fronted clubhouse',
-            'Underground services, STP & 24×7 CCTV township security'
-          ],
-          nearby: [
-            'NH-334 Highway frontage • COER University (1 min) • Montfort School (2 min)',
-            'Patanjali Yogpeeth & Crystal World (5 min) • SIDCUL / Pentagon Mall (7 min)',
-            'Har Ki Pauri (15 – 20 min) • 180 km from Noida Corporate Office'
-          ],
-          loanNote: 'Plot loans and installment schedules under DP / Flexi plans are subject to project developer terms and lender eligibility.'
+          loanNote: 'Pricing sheet for villa inventory is shared directly on request — call +91 83840 17569 for current villa quotes and bank loan guidance.'
         }
       ];
 
       const VIDEOS = [
         {
+          id: 'vid-rc-walkthrough',
+          propId: 'riverside-4bhk',
+          projectLoc: 'Haridwar • NH-334',
+          src: '/assets/aistudio/WhatsApp_Video_2026-12-10_at_10.04.24_PM_c5462f16.mp4',
+          poster: '/assets/extracted/rc_vid_walkthrough.jpg',
+          thumbTitle: 'Riverside City Haridwar',
+          thumbSub: 'Plots • 3 & 5 BHK Villas • 4 BHK',
+          tag: 'Haridwar • Riverside City',
+          title: 'Riverside City Haridwar — Township & Residence Tour',
+          desc: 'Experience Haridwar’s NH-334 residential address by Golden Avenue Developers—showcasing the twin-arch entrance gateway, 2,700 sq. ft. (300 sq. yd.*) plots, 3 & 5 BHK gated villas, and 2,700 sq. ft. 4 BHK luxury apartments.',
+          bullets: [
+            'HRDA Approved • RERA: UKREP06260000743',
+            '4 BHK + S Flats: 2,700 Sq. Ft. Only Size',
+            'Residential Plots: 300 Sq. Yd.* (2,700 Sq. Ft.)',
+            'NH-334 Patanjali Yogpeeth Corridor, Haridwar'
+          ]
+        },
+        {
+          id: 'vid-rc-clubhouse',
+          propId: 'riverside-villas',
+          projectLoc: 'Haridwar • NH-334',
+          src: '/assets/aistudio/WhatsApp_Video_2026-12-10_at_10.04.23_PM_ca8554d9.mp4',
+          poster: '/assets/extracted/rc_vid_clubhouse.jpg',
+          thumbTitle: 'Clubhouse & Gardens',
+          thumbSub: 'Haridwar Township Amenities',
+          tag: 'Haridwar • Clubhouse & Parks',
+          title: 'Riverside City — Glass Clubhouse & Fountain Lawns',
+          desc: 'Preview the multi-level glass-fronted Clubhouse, illuminated fountain parklands, palm-lined avenues, and signature Riverside City gateway designed for peaceful family living in Haridwar.',
+          bullets: [
+            'Glass-Fronted Clubhouse with Pool & Gym',
+            '3 Landscaped Parks & Fountain Gardens',
+            'Twin-Arch Gated Security & Palm Avenues',
+            '15 Mins to Har Ki Pauri • 5 Mins to Patanjali'
+          ]
+        },
+        {
+          id: 'vid-rc-masterplan',
+          propId: 'riverside-plots',
+          projectLoc: 'Haridwar • Golden Avenue',
+          src: '/assets/aistudio/WhatsApp_Video_2026-12-10_at_10.04.22_PM_911b6c1a.mp4',
+          poster: '/assets/extracted/rc_vid_masterplan.jpg',
+          thumbTitle: 'Golden Avenue Master Plan',
+          thumbSub: 'Plots 300 Sq.Yd. (2,700 Sq.Ft.)',
+          tag: 'Golden Avenue • Master Vision',
+          title: 'Golden Avenue Developers — Master Plan & Township Vision',
+          desc: 'Explore the master-planned avenues, gated villa clusters, residential plots, and clubhouse courts built under Golden Avenue Developers’ ethos: Building Today, Enriching Tomorrow.',
+          bullets: [
+            'Plot BSP ₹58,500/sq.yd. • DP & Flexi Plans',
+            '15m / 12m / 9m Wide Internal Roads',
+            '24×7 CCTV, STP & Rainwater Harvesting',
+            'Download Official Brochure PDF in Details'
+          ]
+        },
+        {
           id: 'vid-sky2bhk',
           propId: 'sky-homes-2bhk',
+          projectLoc: 'Noida Sec 110 • 2 BHK',
           src: '/assets/aistudio/WhatsApp_Video_2026-12-03_at_4.53.34_PM_710684c7.mp4',
           poster: '/assets/extracted/sky2bhk_tv_unit.jpg',
           thumbTitle: 'Sky Homes 2 BHK',
           thumbSub: '₹46L • 1,010 Sq. Ft.',
-          tag: '2 BHK • 1,010 Sq. Ft. • ₹46 Lakh',
+          tag: 'Noida Sec 110 • 2 BHK • ₹46 Lakh',
           title: 'Sky Homes — 2 BHK Ready Apartment Walkthrough',
-          desc: 'Complete tour of the 1,010 sq. ft. 2 BHK apartment in Noida Sector 110 showing the living room TV console, L-shaped modular kitchen, geometric false ceilings, and sliding bedroom wardrobe.',
+          desc: 'Complete tour of the 1,010 sq. ft. 2 BHK apartment in Noida Sector 110 (30\' × 45\' floor plan) showing the living room TV console, L-shaped modular kitchen, geometric false ceilings, and sliding bedroom wardrobe.',
           bullets: [
             'Asking Price: ₹46 Lakh (₹6L Down Payment)',
-            'Semi-Furnished: Modular Kitchen & Almirah',
+            '30\' × 45\' Typical Plan • 1,010 Sq. Ft.',
             'LED False Ceiling in Bedrooms & Drawing',
             '24-Hour CCTV & Near Schools/Park (~500m)'
           ]
@@ -4207,16 +4700,17 @@
         {
           id: 'vid-noida3bhk',
           propId: 'noida-3bhk-110',
+          projectLoc: 'Noida Sec 110 • 3 BHK',
           src: '/assets/aistudio/WhatsApp_Video_2026-12-03_at_4.39.21_PM__2__354316a8.mp4',
           poster: '/assets/extracted/noida3bhk_wardrobe.jpg',
           thumbTitle: 'Noida Sec-110 3 BHK',
           thumbSub: '₹62L • 1,400 Sq. Ft.',
-          tag: '3 BHK • 1,400 Sq. Ft. • ₹62 Lakh',
+          tag: 'Noida Sec 110 • 3 BHK • ₹62 Lakh',
           title: '3 BHK Apartment Walkthrough — Near Yatharth Hospital',
-          desc: 'Spoken walkthrough inside the front/road-facing 3 BHK residence in Noida Sector 110 showcasing wood trim rooms, kitchen setup, wardrobes, balcony, and nearby NSEZ/Sector 101 metro connectivity.',
+          desc: 'Spoken walkthrough inside the front/road-facing 1,400 sq. ft. 3 BHK residence in Noida Sector 110 (40\' × 45\' floor plan) showcasing wood trim rooms, kitchen setup, wardrobes, balcony, and nearby NSEZ/Sector 101 metro.',
           bullets: [
             'Asking Price: ₹62 Lakh (₹10L Down Payment)',
-            'Registry Open • 80% Loan Available*',
+            '40\' × 45\' Typical Plan with Lift • Registry Open',
             'Near Yatharth Hospital & NSEZ/Sec-101 Metro',
             'Front / Road-Side Facing Balcony'
           ]
@@ -4224,10 +4718,11 @@
         {
           id: 'vid-tour110',
           propId: 'noida-3bhk-110',
+          projectLoc: 'Noida Sec 110 • Ready Tour',
           src: '/assets/aistudio/WhatsApp_Video_2026-12-03_at_4.39.21_PM__1__68fe66d2.mp4',
           poster: '/assets/extracted/noida_living.jpg',
           thumbTitle: 'Ready Units Tour',
-          thumbSub: '2 BHK ₹46L | 3 BHK ₹62L',
+          thumbSub: 'Noida Sec 110 Finished Tour',
           tag: 'Noida Sector 110 • Ready to Move',
           title: 'Finished Sample Apartment & Noida Sec-110 Overview',
           desc: 'Walk through the completed sample flat highlighting chandelier lighting, teal/white modular kitchen drawers, backlit TV panel, bedrooms, washroom, and proximity to NSEZ Metro.',
@@ -4241,18 +4736,19 @@
         {
           id: 'vid-edit110',
           propId: 'noida-3bhk-110',
+          projectLoc: 'Noida Sec 110 • Interiors',
           src: '/assets/aistudio/WhatsApp_Video_2026-12-03_at_4.39.21_PM_f98a8c06.mp4',
           poster: '/assets/extracted/noida_kitchen.jpg',
           thumbTitle: 'Interior Finishes Showcase',
-          thumbSub: 'Sample Unit Details',
-          tag: 'Sample Residence Finishes',
+          thumbSub: 'Modular Kitchen & Smart Lock',
+          tag: 'Noida Sec 110 • Sample Finishes',
           title: 'Detailed Interior Finishes & Kitchen Craftsmanship',
           desc: 'Close-up walkthrough showcasing soft-close modular kitchen drawers, glass showcase cabinets, smart main door lock, bedroom wardrobe, and marble-look drawing room flooring.',
           bullets: [
             'Soft-Close Teal & White Modular Kitchen',
             'Smart Digital Main Door Lock Feature',
             'Dual Fans, Chandelier & False Ceiling Cove',
-            'Ready for Family Visits: +91 99539 03512'
+            'Ready for Family Visits: +91 83840 17569'
           ]
         }
       ];
@@ -4269,15 +4765,15 @@
       function renderPropertyCard(p) {
         return `
           <article class="prop-card">
-            <div class="prop-media">
+            <a class="prop-media" href="/projects/${p.id}" aria-label="View ${p.title}">
               <img src="${p.cardImage}" alt="${p.title}" loading="lazy" />
               <span class="prop-tag">${p.badge}</span>
               <span class="prop-price-pill">${p.price}</span>
-            </div>
+            </a>
             <div class="prop-body">
               <div>
                 <div class="prop-loc">${p.location}</div>
-                <h3 class="prop-title">${p.title}</h3>
+                <h3 class="prop-title"><a href="/projects/${p.id}">${p.title}</a></h3>
               </div>
               <p class="prop-desc">${p.shortDesc}</p>
               <div class="prop-specs-grid">
@@ -4287,7 +4783,7 @@
                 <div class="prop-spec-item"><small>Plan / Down Payment</small><span>${p.downPayment}</span></div>
               </div>
               <div class="prop-actions">
-                <button type="button" class="cd-btn-gold" data-open-prop="${p.id}">View Details</button>
+                <a class="cd-btn-gold" href="/projects/${p.id}">View Project Page</a>
                 <button type="button" class="cd-btn-outline" data-open-lead="${p.id}">Enquire Now</button>
               </div>
             </div>
@@ -4295,28 +4791,130 @@
         `;
       }
 
-      // Render Section 03 Featured Grid
+      const comingUpCardHTML = `
+        <article class="prop-card prop-card--upcoming">
+          <div class="prop-upcoming-banner">
+            <span class="coming-sticker"><span class="coming-sticker-dot"></span> Coming Up More</span>
+            <p>New residential launches across Noida NCR &amp; Uttarakhand corridors are coming soon.</p>
+          </div>
+          <div class="prop-body">
+            <div>
+              <div class="prop-loc">Noida NCR &amp; Haridwar Expansion</div>
+              <h3 class="prop-title">Upcoming Residential Phases &amp; Plots</h3>
+            </div>
+            <p class="prop-desc">
+              Register your family requirements early for upcoming launch floor plans, pre-release BSP details, and guided site tours.
+            </p>
+            <div class="prop-specs-grid">
+              <div class="prop-spec-item"><small>Status</small><span>Coming Up Soon</span></div>
+              <div class="prop-spec-item"><small>Types</small><span>Flats, Villas &amp; Plots</span></div>
+              <div class="prop-spec-item"><small>Access</small><span>Direct Developer Desk</span></div>
+              <div class="prop-spec-item"><small>Updates</small><span>Call &amp; WhatsApp</span></div>
+            </div>
+            <div class="prop-actions">
+              <button type="button" class="cd-btn-gold" data-open-lead="Upcoming Projects — Priority Updates">Notify Me</button>
+              <a class="cd-btn-outline" href="/projects">All Projects</a>
+            </div>
+          </div>
+        </article>
+      `;
+
+      // Render Section 03 Featured Grid (5 active projects + 1 Coming Up More card = clean 3x2 grid)
       const featuredGrid = document.getElementById('featuredGrid');
       if (featuredGrid) {
-        featuredGrid.innerHTML = PROPERTIES.map(renderPropertyCard).join('');
+        featuredGrid.innerHTML = PROPERTIES.map(renderPropertyCard).join('') + comingUpCardHTML;
       }
 
-      // Render Section 05 Filters & Explorer Grid
+      const LOCATION_GROUPS = [
+        { id: 'all', label: 'All Locations', subtitle: 'Noida NCR & Haridwar' },
+        { id: 'noida', label: 'Noida Sector 110', subtitle: 'Ready-to-Move Flats • Registry Open' },
+        { id: 'haridwar', label: 'Haridwar — NH-334 Riverside City', subtitle: 'HRDA & RERA Approved Township' }
+      ];
+
+      // Render Section 05 Location + Category Filters & Grouped Explorer Grid
+      const exploreLocationBar = document.getElementById('exploreLocationBar');
       const filterBar = document.getElementById('filterBar');
       const exploreGrid = document.getElementById('exploreGrid');
+      let currentLocation = 'all';
       let currentCategory = 'all';
 
-      function setCategory(catId) {
-        currentCategory = catId;
-        if (filterBar) {
-          filterBar.querySelectorAll('.filter-btn').forEach((b) => {
-            b.classList.toggle('active', b.getAttribute('data-cat') === catId);
+      function renderExploreGrid() {
+        if (exploreLocationBar) {
+          exploreLocationBar.querySelectorAll('.loc-btn').forEach((b) => {
+            b.classList.toggle('active', b.getAttribute('data-loc') === currentLocation);
           });
         }
-        if (exploreGrid) {
-          const list = PROPERTIES.filter((p) => catId === 'all' || p.categories.includes(catId));
-          exploreGrid.innerHTML = list.map(renderPropertyCard).join('');
+        if (filterBar) {
+          filterBar.querySelectorAll('.filter-btn').forEach((b) => {
+            b.classList.toggle('active', b.getAttribute('data-cat') === currentCategory);
+          });
         }
+        if (!exploreGrid) return;
+
+        const filtered = PROPERTIES.filter((p) => {
+          const matchLoc = currentLocation === 'all' || p.corridor === currentLocation;
+          const matchCat = currentCategory === 'all' || p.categories.includes(currentCategory);
+          return matchLoc && matchCat;
+        });
+
+        const corridorsToShow = currentLocation === 'all' ? ['noida', 'haridwar'] : [currentLocation];
+        const groupsHtml = corridorsToShow
+          .map((corridorKey) => {
+            const groupItems = filtered.filter((p) => p.corridor === corridorKey);
+            if (!groupItems.length) return '';
+            const meta = LOCATION_GROUPS.find((g) => g.id === corridorKey);
+            return `
+              <div class="loc-group">
+                <div class="loc-group-head">
+                  <div>
+                    <small>Location Corridor</small>
+                    <h3>${meta ? meta.label : corridorKey}</h3>
+                  </div>
+                  <span class="loc-group-badge">${meta ? meta.subtitle : ''} • ${groupItems.length} ${groupItems.length === 1 ? 'Listing' : 'Listings'}</span>
+                </div>
+                <div class="prop-grid">
+                  ${groupItems.map(renderPropertyCard).join('')}
+                  ${corridorsToShow.length === 1 || corridorKey === 'haridwar' ? comingUpCardHTML : ''}
+                </div>
+              </div>
+            `;
+          })
+          .filter(Boolean)
+          .join('');
+
+        exploreGrid.innerHTML =
+          groupsHtml ||
+          `
+            <div class="loc-group">
+              <div class="loc-group-head">
+                <div>
+                  <small>No Exact Match</small>
+                  <h3>No listings match this filter combination — explore upcoming phases</h3>
+                </div>
+              </div>
+              <div class="prop-grid">${comingUpCardHTML}</div>
+            </div>
+          `;
+      }
+
+      function setLocationFilter(locId) {
+        currentLocation = locId || 'all';
+        renderExploreGrid();
+      }
+
+      function setCategory(catId) {
+        currentCategory = catId || 'all';
+        renderExploreGrid();
+      }
+
+      if (exploreLocationBar) {
+        exploreLocationBar.innerHTML = LOCATION_GROUPS.map(
+          (loc) => `<button type="button" class="loc-btn ${loc.id === 'all' ? 'active' : ''}" data-loc="${loc.id}">${loc.label}</button>`
+        ).join('');
+        exploreLocationBar.addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-loc]');
+          if (btn) setLocationFilter(btn.getAttribute('data-loc'));
+        });
       }
 
       if (filterBar) {
@@ -4328,7 +4926,7 @@
           if (btn) setCategory(btn.getAttribute('data-cat'));
         });
       }
-      setCategory('all');
+      renderExploreGrid();
 
       // Footer links & categories
       document.querySelectorAll('a[data-nav]').forEach((a) => {
@@ -4391,8 +4989,9 @@
             <button type="button" class="vid-thumb-btn ${idx === 0 ? 'active' : ''}" data-vid-idx="${idx}">
               <img src="${v.poster}" alt="${v.thumbTitle}" loading="lazy" />
               <div>
+                <span class="vid-loc-chip">${v.projectLoc}</span>
                 <strong>${v.thumbTitle}</strong>
-                <span>${v.thumbSub}</span>
+                <span class="vid-thumb-sub">${v.thumbSub}</span>
               </div>
             </button>
           `
@@ -4431,27 +5030,56 @@
       if (vidToggleBtn) vidToggleBtn.addEventListener('click', toggleShowcasePlayback);
       if (vidDetailBtn) {
         vidDetailBtn.addEventListener('click', () => {
-          openPropertyDetail(VIDEOS[activeVidIndex].propId);
+          window.location.href = `/projects/${VIDEOS[activeVidIndex].propId}`;
         });
       }
       selectVideo(0, false);
 
-      // Section 07 Connectivity Tabs
-      document.querySelectorAll('.conn-tab').forEach((tab) => {
-        tab.addEventListener('click', () => {
-          const key = tab.getAttribute('data-conn');
-          document.querySelectorAll('.conn-tab').forEach((t) => t.classList.toggle('active', t === tab));
-          document.querySelectorAll('.conn-panel').forEach((p) => {
-            p.classList.toggle('active', p.id === `conn-${key}`);
-          });
-        });
-      });
+      // Section 07 Client Testimonials rendered statically for instant display & SEO clarity
 
       // Web3Forms Endpoint & Shared Reusable Submission Helper
-      const ENV_WEB3FORMS_KEY = (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_WEB3FORMS_ACCESS_KEY) || '';
-      const WEB3FORMS_ACCESS_KEY = (ENV_WEB3FORMS_KEY || 'YOUR_ACTUAL_ACCESS_KEY').trim();
+      const BUILD_WEB3FORMS_KEY = (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_WEB3FORMS_ACCESS_KEY) || '';
       const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
       const SESSION_SUPPRESS_KEY = 'cd_lead_popup_suppressed';
+
+      function normalizeWeb3FormsKey(val) {
+        const trimmed = String(val || '').trim();
+        if (!trimmed || trimmed === 'YOUR_ACTUAL_ACCESS_KEY' || trimmed.startsWith('YOUR_')) return '';
+        const uuidMatch = trimmed.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i);
+        return uuidMatch ? uuidMatch[0].toLowerCase() : trimmed;
+      }
+
+      function isUsableWeb3FormsKey(val) {
+        return Boolean(normalizeWeb3FormsKey(val));
+      }
+
+      let cachedWeb3FormsKey = normalizeWeb3FormsKey(BUILD_WEB3FORMS_KEY);
+      let pendingConfigFetch = null;
+
+      async function resolveWeb3FormsKey() {
+        if (isUsableWeb3FormsKey(cachedWeb3FormsKey)) return cachedWeb3FormsKey;
+        if (!pendingConfigFetch) {
+          pendingConfigFetch = fetch('/api/form-config', { cache: 'no-store' })
+            .then((res) => (res.ok ? res.json() : null))
+            .then((data) => {
+              const runtimeKey = normalizeWeb3FormsKey(data && data.accessKey);
+              if (runtimeKey) {
+                cachedWeb3FormsKey = runtimeKey;
+              }
+              return cachedWeb3FormsKey;
+            })
+            .catch(() => cachedWeb3FormsKey)
+            .finally(() => {
+              pendingConfigFetch = null;
+            });
+        }
+        return pendingConfigFetch;
+      }
+
+      // Preload runtime config on boot if no build-time key is present
+      if (!cachedWeb3FormsKey) {
+        resolveWeb3FormsKey();
+      }
 
       function normalizeIndianMobile(raw) {
         let digits = String(raw || '').replace(/[^\d]/g, '');
@@ -4526,17 +5154,30 @@
           return;
         }
 
-        if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY === 'YOUR_ACTUAL_ACCESS_KEY' || WEB3FORMS_ACCESS_KEY.includes('YOUR_')) {
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.setAttribute('aria-busy', 'true');
+          submitBtn.textContent = 'SENDING ENQUIRY...';
+        }
+
+        const activeAccessKey = await resolveWeb3FormsKey();
+
+        if (!isUsableWeb3FormsKey(activeAccessKey)) {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.removeAttribute('aria-busy');
+            submitBtn.textContent = defaultBtnText;
+          }
           showFormStatus(
             statusEl,
-            `<strong>Web3Forms Access Key Not Configured:</strong> Replace <code>YOUR_ACTUAL_ACCESS_KEY</code> in <code>VITE_WEB3FORMS_ACCESS_KEY</code> to enable live email delivery. Meanwhile, connect immediately:<div class="form-status-actions"><a class="cd-btn-gold" href="${PHONE_TEL}">Call ${PHONE_DISPLAY}</a><a class="cd-btn-outline" target="_blank" rel="noopener noreferrer" href="${WA_BASE + encodeURIComponent(`Enquiry from ${fields.name} (${fields.phone}): ${fields.interested_property || fields.interested_in || 'General Enquiry'}`)}">WhatsApp Enquiry</a></div>`,
+            `<strong>Web3Forms Access Key Not Detected:</strong> Set <code>VITE_WEB3FORMS_ACCESS_KEY</code> (or <code>WEB3FORMS_ACCESS_KEY</code>) in your environment secrets and restart/redeploy. Meanwhile, connect immediately:<div class="form-status-actions"><a class="cd-btn-gold" href="${PHONE_TEL}">Call ${PHONE_DISPLAY}</a><a class="cd-btn-outline" target="_blank" rel="noopener noreferrer" href="${WA_BASE + encodeURIComponent(`Enquiry from ${fields.name} (${fields.phone}): ${fields.interested_property || fields.interested_in || 'General Enquiry'}`)}">WhatsApp Enquiry</a></div>`,
             'is-error'
           );
           return;
         }
 
         const payload = {
-          access_key: WEB3FORMS_ACCESS_KEY,
+          access_key: activeAccessKey,
           subject,
           from_name: 'Chaudhary Developers Website',
           form_source: formSource,
@@ -4550,13 +5191,10 @@
         if (fields.interested_property) payload.interested_property = fields.interested_property;
         if (fields.interested_in) payload.interested_in = fields.interested_in;
         if (fields.preferred_budget) payload.preferred_budget = fields.preferred_budget;
+        if (fields.referred_by) payload.referred_by = fields.referred_by;
+        if (fields.referrer_name) payload.referrer_name = fields.referrer_name;
+        if (fields.referrer_phone) payload.referrer_phone = `+91 ${normalizeIndianMobile(fields.referrer_phone)}`;
         payload.message = fields.message || 'Callback requested via website form.';
-
-        if (submitBtn) {
-          submitBtn.disabled = true;
-          submitBtn.setAttribute('aria-busy', 'true');
-          submitBtn.textContent = 'SENDING ENQUIRY...';
-        }
 
         try {
           const response = await fetch(WEB3FORMS_ENDPOINT, {
@@ -4616,10 +5254,39 @@
       const lpCloseBtn = document.getElementById('lpCloseBtn');
       const lpDoneBtn = document.getElementById('lpDoneBtn');
       const leadPopupForm = document.getElementById('leadPopupForm');
+      const leadReferralForm = document.getElementById('leadReferralForm');
       const lpProperty = document.getElementById('lpProperty');
+      const lpRefProperty = document.getElementById('lpRefProperty');
       const lpSubmitBtn = document.getElementById('lpSubmitBtn');
+      const lpRefSubmitBtn = document.getElementById('lpRefSubmitBtn');
       const lpStatus = document.getElementById('lpStatus');
+      const lpRefStatus = document.getElementById('lpRefStatus');
       const lpSuccess = document.getElementById('lpSuccess');
+      const lpSuccessMsg = document.getElementById('lpSuccessMsg');
+
+      function setLeadPopupMode(mode) {
+        const isReferral = mode === 'referral';
+        if (leadPopup) {
+          leadPopup.querySelectorAll('[data-lp-mode]').forEach((b) => {
+            const active = b.getAttribute('data-lp-mode') === (isReferral ? 'referral' : 'enquiry');
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+        }
+        if (leadPopupForm) leadPopupForm.style.display = isReferral ? 'none' : 'grid';
+        if (leadReferralForm) leadReferralForm.style.display = isReferral ? 'grid' : 'none';
+        if (lpSuccess) lpSuccess.classList.remove('show');
+        clearFormStatus(lpStatus);
+        clearFormStatus(lpRefStatus);
+      }
+
+      if (leadPopup) {
+        leadPopup.querySelectorAll('[data-lp-mode]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            setLeadPopupMode(btn.getAttribute('data-lp-mode'));
+          });
+        });
+      }
 
       function syncBodyLock() {
         const anyOpen =
@@ -4633,15 +5300,17 @@
         return `${p.title} (${p.location.split('•')[0].trim()} — ${p.price})`;
       }
 
-      if (lpProperty) {
-        lpProperty.innerHTML = [
-          ...PROPERTIES.map((p) => {
-            const label = getPropertySelectValue(p);
-            return `<option value="${label}" data-prop-id="${p.id}">${label}</option>`;
-          }),
-          '<option value="General Enquiry">General Enquiry</option>'
-        ].join('');
-      }
+      const propertyOptionsMarkup = [
+        ...PROPERTIES.map((p) => {
+          const label = getPropertySelectValue(p);
+          return `<option value="${label}" data-prop-id="${p.id}">${label}</option>`;
+        }),
+        '<option value="Upcoming Projects — Priority Updates">Upcoming Projects — Priority Updates (Coming Up More)</option>',
+        '<option value="General Enquiry">General Enquiry</option>'
+      ].join('');
+
+      if (lpProperty) lpProperty.innerHTML = propertyOptionsMarkup;
+      if (lpRefProperty) lpRefProperty.innerHTML = propertyOptionsMarkup;
 
       function markPopupSuppressed() {
         try {
@@ -4666,12 +5335,10 @@
           autoPopupTimer = null;
         }
 
-        // Reset form / success view cleanly when opened
-        if (leadPopupForm) leadPopupForm.style.display = 'grid';
-        if (lpSuccess) lpSuccess.classList.remove('show');
-        clearFormStatus(lpStatus);
+        const startReferral = propIdOrLabel === 'referral';
+        setLeadPopupMode(startReferral ? 'referral' : 'enquiry');
 
-        if (lpProperty && propIdOrLabel) {
+        if (lpProperty && propIdOrLabel && !startReferral) {
           const matchedProp = PROPERTIES.find((x) => x.id === propIdOrLabel);
           if (matchedProp) {
             lpProperty.value = getPropertySelectValue(matchedProp);
@@ -4689,7 +5356,7 @@
         syncBodyLock();
 
         setTimeout(() => {
-          const nameInput = document.getElementById('lpName');
+          const nameInput = document.getElementById(startReferral ? 'lpRefYourName' : 'lpName');
           if (nameInput && leadPopup.classList.contains('open')) nameInput.focus();
         }, 60);
       }
@@ -4726,6 +5393,8 @@
           const phone = document.getElementById('lpPhone').value.trim();
           const interestedProperty = lpProperty ? lpProperty.value : 'General Enquiry';
           const preferredBudget = document.getElementById('lpBudget').value;
+          const referredByEl = document.getElementById('lpReferredBy');
+          const referredBy = referredByEl ? referredByEl.value.trim() : '';
           const message = document.getElementById('lpMessage').value.trim();
 
           submitWeb3Form({
@@ -4740,12 +5409,59 @@
               phone,
               interested_property: interestedProperty,
               preferred_budget: preferredBudget,
+              referred_by: referredBy || undefined,
               message,
               requireMessage: false
             },
             onSuccess: () => {
               markPopupSuppressed();
               leadPopupForm.style.display = 'none';
+              if (lpSuccessMsg) lpSuccessMsg.textContent = 'Your enquiry has been received successfully. Our team will contact you shortly.';
+              if (lpSuccess) lpSuccess.classList.add('show');
+            }
+          });
+        });
+      }
+
+      if (leadReferralForm) {
+        leadReferralForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const referrerName = document.getElementById('lpRefYourName').value.trim();
+          const referrerPhone = document.getElementById('lpRefYourPhone').value.trim();
+          const buyerName = document.getElementById('lpRefBuyerName').value.trim();
+          const buyerPhone = document.getElementById('lpRefBuyerPhone').value.trim();
+          const interestedProperty = lpRefProperty ? lpRefProperty.value : 'General Enquiry';
+          const msg = document.getElementById('lpRefMsg').value.trim();
+
+          if (!referrerName || referrerName.length < 2) {
+            showFormStatus(lpRefStatus, '<strong>Required:</strong> Please enter your full name as referrer.', 'is-error');
+            return;
+          }
+          if (!isValidIndianMobile(referrerPhone)) {
+            showFormStatus(lpRefStatus, '<strong>Valid Mobile Required:</strong> Please enter your valid 10-digit Indian mobile number.', 'is-error');
+            return;
+          }
+
+          submitWeb3Form({
+            formEl: leadReferralForm,
+            submitBtn: lpRefSubmitBtn,
+            defaultBtnText: 'SUBMIT REFERRAL',
+            statusEl: lpRefStatus,
+            formSource: 'Website Lead Popup Referral',
+            subject: 'New Referral Program Lead — Chaudhary Developers',
+            fields: {
+              name: buyerName,
+              phone: buyerPhone,
+              referrer_name: referrerName,
+              referrer_phone: referrerPhone,
+              interested_property: interestedProperty,
+              message: msg || `Referred by ${referrerName} (+91 ${normalizeIndianMobile(referrerPhone)}).`,
+              requireMessage: false
+            },
+            onSuccess: () => {
+              markPopupSuppressed();
+              leadReferralForm.style.display = 'none';
+              if (lpSuccessMsg) lpSuccessMsg.textContent = 'Your referral has been registered! Our team will reach out to the buyer and coordinate rewards with you.';
               if (lpSuccess) lpSuccess.classList.add('show');
             }
           });
@@ -4772,7 +5488,7 @@
                   .map(
                     (vid) => `
                     <div class="detail-video-box">
-                      <video controls playsinline preload="metadata" src="${vid.src}"></video>
+                      <video controls playsinline preload="metadata" ${vid.poster ? `poster="${vid.poster}"` : ''} src="${vid.src}"></video>
                       <div class="detail-video-cap">${vid.label}</div>
                     </div>
                   `
@@ -4781,6 +5497,14 @@
               </div>
             </div>
           `
+          : '';
+
+        const pdfButton = p.pdfUrl
+          ? `<a class="cd-btn-outline" href="${p.pdfUrl}" target="_blank" rel="noopener noreferrer" download>${p.pdfLabel || 'Download Brochure / Plan (PDF)'}</a>`
+          : '';
+
+        const approvalBar = p.approvalTag
+          ? `<div class="detail-approval-strip">${p.approvalTag}</div>`
           : '';
 
         pmBody.innerHTML = `
@@ -4811,17 +5535,19 @@
                 <h2 style="font-family:'Outfit',sans-serif; font-size:clamp(24px,2.8vw,34px); font-weight:600; line-height:1.15; color:#38251F;" id="pmTitle">${p.title}</h2>
                 <p style="font-size:13.5px; color:#705448; font-weight:600; margin-top:6px;">${p.address}</p>
               </div>
+              ${approvalBar}
               <p style="font-size:14px; line-height:1.68; color:#75665D; font-weight:400;">${p.description}</p>
               <div class="detail-specs-list">
-                <div><small>BHK Configuration</small><span>${p.bhk}</span></div>
+                <div><small>BHK / Type</small><span>${p.bhk}</span></div>
                 <div><small>Area / Size</small><span>${p.area}</span></div>
                 <div><small>Price / Pricing</small><span style="color:#F39800;">${p.price}</span></div>
-                <div><small>Furnishing</small><span>${p.furnishing}</span></div>
+                <div><small>Plan / Inclusion</small><span>${p.furnishing}</span></div>
               </div>
               <div style="display:flex; flex-wrap:wrap; gap:10px;">
                 <button type="button" class="cd-btn-gold" data-open-lead="${p.id}">Enquire / Book Visit</button>
                 <a class="cd-btn-outline" href="${PHONE_TEL}">Call Now: ${PHONE_DISPLAY}</a>
                 <a class="cd-btn-outline" target="_blank" rel="noopener noreferrer" href="${WA_BASE + waText}">WhatsApp</a>
+                ${pdfButton}
               </div>
             </div>
           </div>

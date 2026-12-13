@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Blog &amp; Director Portfolio — Vipin Singh | Chaudhary Developers</title>
+  <meta name="description" content="Explore Chaudhary Developers Blog & Founder Portfolio of Vipin Singh (7+ years in real estate, 250+ flats, 100+ independent houses & 1,000 plots delivered). Director Desk: +91 99539 03512." />
+  <meta property="og:title" content="Blog & Director Portfolio — Chaudhary Developers" />
+  <meta property="og:description" content="Founder & Director Vipin Singh's real estate portfolio (7+ years, 250+ flats, 100+ independent houses, 1,000 plots delivered) & property buying guides." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="/src/shared/site.css" />
+</head>
+<body>
+  <div id="siteHeaderMount"></div>
+
+  <section class="cd-page-hero">
+    <div class="cd-wrap">
+      <div class="cd-breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <span>Blog &amp; Director Portfolio</span>
+      </div>
+      <span class="cd-kicker">Leadership Portfolio &amp; Property Journal</span>
+      <h1>Director Portfolio &amp; <span class="accent">Real Estate Blog</span></h1>
+      <p class="cd-lead">
+        Meet Founder &amp; Director Vipin Singh, explore our 7+ year delivery record across flats, independent houses, and residential plots, and read practical homebuying guides.
+      </p>
+    </div>
+  </section>
+
+  <!-- DIRECTOR PORTFOLIO -->
+  <section class="cd-sec cd-sec--offwhite" id="director-portfolio">
+    <div class="cd-wrap" id="directorPortfolioMount"></div>
+  </section>
+
+  <!-- BLOG JOURNAL -->
+  <section class="cd-sec cd-sec--beige" id="blog-articles">
+    <div class="cd-wrap">
+      <div class="sec-head-row">
+        <div>
+          <span class="cd-kicker">Property Guides &amp; Market Insights</span>
+          <h2 class="cd-heading">Insights From <span class="accent">Chaudhary Developers</span></h2>
+          <p class="cd-lead">Helpful comparisons, RERA &amp; home-loan checklists, and Noida Sector 110 &amp; Haridwar NH-334 township briefs.</p>
+        </div>
+        <a class="cd-btn-outline" href="/projects">Browse Active Projects</a>
+      </div>
+      <div class="blog-grid" id="blogArticlesMount"></div>
+    </div>
+  </section>
+
+  <!-- BLOG ARTICLE READER MODAL -->
+  <div class="prop-modal" id="blogModal" role="dialog" aria-modal="true" aria-labelledby="bmTitle">
+    <div class="prop-modal-card" style="max-width:860px;">
+      <div class="prop-modal-bar">
+        <div>
+          <span style="font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#E7B66A;" id="bmCategory">Article</span>
+          <div style="font-family:'Outfit',sans-serif; font-size:18px; font-weight:500; color:#F8F5EF;" id="bmTitle">Loading...</div>
+        </div>
+        <button type="button" class="prop-modal-close" id="bmCloseBtn">Close Article</button>
+      </div>
+      <div class="prop-modal-body" id="bmBody"></div>
+    </div>
+  </div>
+
+  <div id="siteFooterMount"></div>
+  <div id="leadPopupMount"></div>
+
+  <script type="module">
+    import { initSubPage } from '/src/shared/site-ui.ts';
+    initSubPage({ activeNav: 'blog', pageType: 'blog' });
+  </script>
+</body>
+</html>

@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — Chaudhary Developers</title>
+  <meta name="description" content="Privacy Policy for Chaudhary Developers (chaudharydevelopers.in) — how we handle your property enquiry details, callback requests, and website analytics." />
+  <meta property="og:title" content="Privacy Policy — Chaudhary Developers" />
+  <meta property="og:description" content="Learn how Chaudhary Developers protects and handles your personal enquiry information across Noida Sector 110 & Haridwar property consultations." />
+  <meta property="og:type" content="website" />
+  <style>
+    @font-face {
+      font-family: 'Poppins';
+      font-style: normal;
+      font-weight: 300;
+      font-display: swap;
+      src: url('https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLDz8Z1xlFQ.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Poppins';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('https://fonts.gstatic.com/s/poppins/v24/pxiEyp8kv8JHgFVrJJfecg.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Poppins';
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: url('https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLGT9Z1xlFQ.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Poppins';
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: url('https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLEj6Z1xlFQ.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Outfit';
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+      src: url('https://fonts.gstatic.com/s/outfit/v15/QGYvz_MVcBeNP4NJtEtq.woff2') format('woff2');
+    }
+
+    :root {
+      --bg-primary: #F8F5EF;
+      --bg-secondary: #F0E9DF;
+      --surface-card: #FFFFFF;
+      --brown-primary: #493329;
+      --brown-secondary: #705448;
+      --brown-dark: #38251F;
+      --gold: #F39800;
+      --gold-soft: #E7B66A;
+      --text-primary: #38251F;
+      --text-secondary: #75665D;
+      --border: #E5DACE;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+    }
+
+    html, body {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Poppins', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    /* Header */
+    .pv-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(248, 245, 239, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pv-header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 14px clamp(18px, 4vw, 48px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .pv-logo {
+      display: inline-flex;
+      align-items: center;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 5px 12px;
+      box-shadow: 0 4px 16px rgba(56, 37, 31, 0.08);
+    }
+
+    .pv-logo img {
+      display: block;
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .pv-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px;
+      border-radius: 999px;
+      background: var(--brown-primary);
+      border: 1px solid rgba(243, 152, 0, 0.45);
+      box-shadow: 0 8px 22px rgba(56, 37, 31, 0.14);
+    }
+
+    .pv-nav a {
+      font-size: 13.5px;
+      font-weight: 400;
+      padding: 8px 16px;
+      border-radius: 999px;
+      color: #F8F5EF;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .pv-nav a:hover:not(.active) {
+      color: var(--gold-soft);
+    }
+
+    .pv-nav a.active {
+      background: #FFFFFF;
+      color: var(--brown-dark);
+      font-weight: 500;
+    }
+
+    .pv-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #F39800 0%, #E7B66A 100%);
+      color: var(--brown-dark);
+      font-weight: 600;
+      font-size: 13.5px;
+      letter-spacing: 0.03em;
+      padding: 11px 20px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(243, 152, 0, 0.24);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .pv-cta:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+    }
+
+    /* Hero Banner */
+    .pv-hero {
+      background: linear-gradient(165deg, #493329 0%, #38251F 100%);
+      color: #F8F5EF;
+      padding: clamp(48px, 6vw, 84px) clamp(18px, 4vw, 48px);
+      border-bottom: 1px solid rgba(231, 182, 106, 0.25);
+    }
+
+    .pv-wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    .pv-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      margin-bottom: 14px;
+    }
+
+    .pv-kicker::before {
+      content: '';
+      width: 26px;
+      height: 2px;
+      background: var(--gold);
+    }
+
+    .pv-hero h1 {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-weight: 400;
+      font-size: clamp(32px, 4.4vw, 52px);
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      color: #F8F5EF;
+    }
+
+    .pv-hero h1 span {
+      color: var(--gold-soft);
+      border-bottom: 2px solid rgba(243, 152, 0, 0.7);
+    }
+
+    .pv-hero-meta {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      font-size: 13.5px;
+      color: #EAE1D5;
+    }
+
+    /* Main Content */
+    .pv-main {
+      padding: clamp(44px, 6vw, 76px) clamp(18px, 4vw, 48px);
+    }
+
+    .pv-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .pv-summary-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(56, 37, 31, 0.05);
+    }
+
+    .pv-summary-card small {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .pv-summary-card strong {
+      display: block;
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--brown-primary);
+      margin-bottom: 6px;
+    }
+
+    .pv-summary-card p {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    .pv-article {
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: clamp(24px, 4vw, 46px);
+      box-shadow: 0 14px 36px rgba(56, 37, 31, 0.06);
+      display: grid;
+      gap: 28px;
+    }
+
+    .pv-section {
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pv-section:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .pv-section h2 {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: clamp(20px, 2.2vw, 25px);
+      font-weight: 600;
+      color: var(--brown-primary);
+      margin-bottom: 10px;
+    }
+
+    .pv-section p {
+      font-size: 14.5px;
+      line-height: 1.78;
+      color: var(--text-secondary);
+    }
+
+    .pv-section p + p {
+      margin-top: 10px;
+    }
+
+    .pv-list {
+      margin-top: 12px;
+      padding-left: 0;
+      list-style: none;
+      display: grid;
+      gap: 9px;
+    }
+
+    .pv-list li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 14px;
+      line-height: 1.68;
+      color: var(--text-secondary);
+    }
+
+    .pv-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .pv-list li strong {
+      color: var(--brown-dark);
+      font-weight: 600;
+    }
+
+    .pv-contact-box {
+      margin-top: 14px;
+      padding: 20px 22px;
+      border-radius: 16px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .pv-contact-box strong {
+      display: block;
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: 18px;
+      color: var(--brown-dark);
+    }
+
+    .pv-contact-box span {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .pv-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pv-btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--brown-primary);
+      background: #FFFFFF;
+      color: var(--brown-dark);
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .pv-btn-outline:hover {
+      background: var(--brown-primary);
+      color: #F8F5EF;
+    }
+
+    /* Footer */
+    .pv-footer {
+      background: var(--brown-dark);
+      color: #EAE1D5;
+      padding: 36px clamp(18px, 4vw, 48px);
+      border-top: 1px solid rgba(231, 182, 106, 0.22);
+    }
+
+    .pv-footer-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 13px;
+    }
+
+    .pv-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .pv-footer-links a:hover {
+      color: var(--gold-soft);
+    }
+
+    @media (max-width: 1040px) {
+      .pv-summary-grid {
+        grid-template-columns: 1fr;
+      }
+      .pv-nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        border-radius: 18px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .pv-logo img {
+        height: 36px;
+      }
+      .pv-nav {
+        gap: 3px;
+        padding: 4px;
+      }
+      .pv-nav a {
+        font-size: 11.5px;
+        padding: 6px 10px;
+      }
+      .pv-cta {
+        font-size: 12px;
+        padding: 9px 14px;
+      }
+    }
+
+    .cd-float-actions {
+      position: fixed;
+      right: clamp(14px, 2.2vw, 24px);
+      bottom: clamp(14px, 2.4vw, 24px);
+      z-index: 45;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .cd-float-btn {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 46px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-family: 'Poppins', system-ui, sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      box-shadow: 0 10px 26px rgba(56, 37, 31, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .cd-float-btn svg { width: 18px; height: 18px; flex-shrink: 0; display: block; }
+    .cd-float-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(56, 37, 31, 0.36); filter: brightness(1.05); }
+    .cd-float-btn--wa { background: #1B8755; color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.24); }
+    .cd-float-btn--call { background: linear-gradient(135deg, #F39800 0%, #E7B66A 100%); color: #38251F; border: 1px solid rgba(56, 37, 31, 0.16); }
+    @media (max-width: 640px) {
+      .cd-float-actions { flex-direction: row; gap: 8px; right: 12px; bottom: 12px; }
+      .cd-float-btn { min-height: 44px; padding: 10px 14px; font-size: 12px; gap: 7px; }
+      .cd-float-btn svg { width: 16px; height: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="pv-header">
+    <div class="pv-header-inner">
+      <a class="pv-logo" href="/" aria-label="Chaudhary Developers Home">
+        <img src="/assets/aistudio/Chaudhary_Developers_Logo_26e8f692.png" alt="Chaudhary Developers — We Make Homes" />
+      </a>
+      <nav class="pv-nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/about">About Us</a>
+        <a href="/projects">Our Projects</a>
+        <a href="/blog">Blog</a>
+        <a href="/referral">Referral</a>
+        <a href="/reviews">Reviews</a>
+        <a href="/contact">Contact Us</a>
+      </nav>
+      <a class="pv-cta" href="tel:+918384017569">CALL NOW</a>
+    </div>
+  </header>
+
+  <section class="pv-hero">
+    <div class="pv-wrap">
+      <div class="pv-kicker">Legal &amp; Data Privacy</div>
+      <h1>Privacy <span>Policy</span></h1>
+      <div class="pv-hero-meta">
+        <span>Chaudhary Developers — We Make Homes</span>
+        <span>Website: chaudharydevelopers.in</span>
+        <span>Last Updated: December 2026</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="pv-main">
+    <div class="pv-wrap">
+      <div class="pv-summary-grid">
+        <div class="pv-summary-card">
+          <small>01 • Collection</small>
+          <strong>Enquiry Details Only</strong>
+          <p>We collect personal contact details only when you fill out an enquiry, callback popup, or visit-booking form.</p>
+        </div>
+        <div class="pv-summary-card">
+          <small>02 • Usage</small>
+          <strong>Direct Advisory Only</strong>
+          <p>Your phone number and requirements are used solely to arrange property walkthroughs, floor plans, and pricing calls.</p>
+        </div>
+        <div class="pv-summary-card">
+          <small>03 • Protection</small>
+          <strong>Zero Data Selling</strong>
+          <p>We never sell, rent, or distribute your contact information to unrelated telemarketers or third-party brokers.</p>
+        </div>
+      </div>
+
+      <article class="pv-article">
+        <section class="pv-section">
+          <h2>1. Introduction</h2>
+          <p>
+            Chaudhary Developers (“we”, “our”, “us”) respects your privacy and is committed to protecting the personal information you share while exploring residential homes, villas, and plots on <strong>chaudharydevelopers.in</strong>.
+          </p>
+          <p>
+            This Privacy Policy explains what information we collect, how we use it to assist your home search across Noida Sector 110 and Haridwar (NH-334 Riverside City), and how you can request updates or deletion of your details.
+          </p>
+        </section>
+
+        <section class="pv-section">
+          <h2>2. Information We Collect</h2>
+          <p>We collect only the information needed to respond accurately to your property enquiry:</p>
+          <ul class="pv-list">
+            <li><strong>Contact &amp; Enquiry Details:</strong> Full Name, Mobile Number, optional Email Address, Interested Property or Project, Preferred Budget range, and any custom message or preferred visit timing you submit in our Lead Popup, Contact Us form, or Property Details Modal.</li>
+            <li><strong>Aggregated Usage Analytics:</strong> We use privacy-focused Vercel Web Analytics to understand page visits, device categories, and general site performance without relying on invasive third-party advertising trackers.</li>
+            <li><strong>Browser Session Preferences:</strong> We store a temporary <code>sessionStorage</code> flag in your browser solely to remember if you closed the callback popup during your current visit so it does not interrupt you repeatedly.</li>
+          </ul>
+        </section>
+
+        <section class="pv-section">
+          <h2>3. How We Use Your Information</h2>
+          <ul class="pv-list">
+            <li>To call or message you back regarding availability, unit pricing, payment plans, and down-payment structures.</li>
+            <li>To schedule guided physical site visits in Noida Sector 110 or Haridwar (Riverside City).</li>
+            <li>To share floor plans, walkthrough details, and general bank home-loan / registry guidance upon your request.</li>
+            <li>To improve website speed, readability, and visitor experience across mobile and desktop devices.</li>
+          </ul>
+        </section>
+
+        <section class="pv-section">
+          <h2>4. Third-Party Services &amp; Communication Channels</h2>
+          <p>To deliver enquiry messages and support instant communication, our website integrates trusted service providers:</p>
+          <ul class="pv-list">
+            <li><strong>Web3Forms:</strong> Form submissions are transmitted securely via HTTPS through Web3Forms to deliver your enquiry straight to our advisory desk.</li>
+            <li><strong>Phone &amp; WhatsApp Links:</strong> Selecting “Call Now” or “WhatsApp” initiates direct contact outside the website through your telecom carrier or WhatsApp, governed by their respective privacy terms.</li>
+            <li><strong>Vercel Hosting &amp; Analytics:</strong> Serves the website reliably over HTTPS and records anonymized aggregate page-view metrics.</li>
+          </ul>
+        </section>
+
+        <section class="pv-section">
+          <h2>5. Data Retention, Security &amp; Your Rights</h2>
+          <p>
+            We do not store sensitive financial passwords, Aadhaar/PAN documents, or payment card credentials on this website. Enquiry records are retained only as long as reasonably required to fulfill your property consultation or follow-up requests.
+          </p>
+          <p>
+            You may request access to, correction of, or removal of your submitted contact information at any time by reaching out directly to our advisory desk.
+          </p>
+        </section>
+
+        <section class="pv-section">
+          <h2>6. Property &amp; Pricing Notice</h2>
+          <p>
+            All floor areas, unit pricing (e.g., asking prices and BSP figures), payment plans, and bank loan availability percentages displayed on the website are indicative based on current availability and are subject to final developer terms and lender eligibility verification.
+          </p>
+        </section>
+
+        <section class="pv-section">
+          <h2>7. Contact Our Privacy &amp; Advisory Desk</h2>
+          <p>If you have any questions about this Privacy Policy or wish to update/delete your submitted enquiry details, please contact us directly:</p>
+          <div class="pv-contact-box">
+            <div>
+              <strong>Chaudhary Developers — Direct Advisory</strong>
+              <span>Phone / WhatsApp: +91 83840 17569 • Active Locations: Noida Sector 110 &amp; Haridwar (NH-334)</span>
+            </div>
+            <div class="pv-actions">
+              <a class="pv-cta" href="tel:+918384017569">Call +91 83840 17569</a>
+              <a class="pv-btn-outline" target="_blank" rel="noopener noreferrer" href="https://share.google/GkpNKxyzF9D0V36cF">Google Profile</a>
+              <a class="pv-btn-outline" href="/contact">Contact Form</a>
+              <a class="pv-btn-outline" href="/">Back to Home</a>
+            </div>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="pv-footer">
+    <div class="pv-footer-inner">
+      <span>CHAUDHARY DEVELOPERS — WE MAKE HOMES</span>
+      <div class="pv-footer-links">
+        <a href="/">Home</a>
+        <a href="/about">About Us</a>
+        <a href="/projects">Our Projects</a>
+        <a href="/blog">Blog</a>
+        <a href="/referral">Referral</a>
+        <a href="/reviews">Reviews</a>
+        <a href="/contact">Contact Us</a>
+        <a href="/privacy">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cd-float-actions" aria-label="Quick Contact Actions">
+    <a
+      class="cd-float-btn cd-float-btn--wa"
+      href="https://wa.me/918384017569?text=Hello%20Chaudhary%20Developers%2C%20I%20would%20like%20property%20details%20and%20a%20site%20visit."
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Chat on WhatsApp"
+    >
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .1 5.37.1 11.96c0 2.11.55 4.17 1.6 5.98L0 24l6.23-1.63a11.9 11.9 0 0 0 5.82 1.49h.01c6.59 0 11.96-5.37 11.96-11.96 0-3.19-1.24-6.19-3.5-8.42ZM12.06 21.84h-.01a9.89 9.89 0 0 1-5.04-1.38l-.36-.21-3.7.97.99-3.6-.24-.37a9.87 9.87 0 0 1-1.51-5.29c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.9 9.88Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.05 1.02-1.05 2.49s1.07 2.89 1.22 3.09c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+      </svg>
+      <span>WhatsApp</span>
+    </a>
+    <a class="cd-float-btn cd-float-btn--call" href="tel:+918384017569" aria-label="Call Chaudhary Developers">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92Z"/>
+      </svg>
+      <span>Call Now</span>
+    </a>
+  </div>
+
+  <script type="module">
+    import { inject } from '@vercel/analytics';
+    inject();
+  </script>
+</body>
+</html>

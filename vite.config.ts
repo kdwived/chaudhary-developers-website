@@ -2,17 +2,65 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
-import {defineConfig} from 'vite';
+import {defineConfig, loadEnv} from 'vite';
 
-export default defineConfig(() => {
+const PROJECT_SLUGS = [
+  'noida-3bhk-110',
+  'sky-homes-2bhk',
+  'riverside-4bhk',
+  'riverside-plots',
+  'riverside-villas',
+];
+
+export default defineConfig(({mode}) => {
+  const env = loadEnv(mode, '.', '');
+  const rawKey = (
+    env.VITE_WEB3FORMS_ACCESS_KEY ||
+    env.WEB3FORMS_ACCESS_KEY ||
+    env.WEB3FORMS_KEY ||
+    process.env.VITE_WEB3FORMS_ACCESS_KEY ||
+    process.env.WEB3FORMS_ACCESS_KEY ||
+    process.env.WEB3FORMS_KEY ||
+    ''
+  ).trim();
+  const uuidMatch = rawKey.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i);
+  const cleanKey = uuidMatch ? uuidMatch[0].toLowerCase() : rawKey;
+  const hasBuildKey = Boolean(cleanKey && cleanKey !== 'YOUR_ACTUAL_ACCESS_KEY' && !cleanKey.startsWith('YOUR_'));
+
+  const projectInputs = Object.fromEntries(
+    PROJECT_SLUGS.map((slug) => [
+      `project_${slug.replace(/-/g, '_')}`,
+      path.resolve(import.meta.dirname, `projects/${slug}.html`),
+    ])
+  );
+
   return {
-    base: './',
+    ...(hasBuildKey
+      ? {
+          define: {
+            'import.meta.env.VITE_WEB3FORMS_ACCESS_KEY': JSON.stringify(cleanKey),
+          },
+        }
+      : {}),
+    build: {
+      rollupOptions: {
+        input: {
+          main: path.resolve(import.meta.dirname, 'index.html'),
+          about: path.resolve(import.meta.dirname, 'about.html'),
+          projects: path.resolve(import.meta.dirname, 'projects.html'),
+          blog: path.resolve(import.meta.dirname, 'blog.html'),
+          referral: path.resolve(import.meta.dirname, 'referral.html'),
+          reviews: path.resolve(import.meta.dirname, 'reviews.html'),
+          contact: path.resolve(import.meta.dirname, 'contact.html'),
+          privacy: path.resolve(import.meta.dirname, 'privacy.html'),
+          ...projectInputs,
+        },
+      },
+    },
     plugins: [
       react(),
       tailwindcss(),
-      // Copies src/assets into dist/ so root-relative URLs like
-      // "/src/assets/images/..." (e.g. generate_image output) still resolve
-      // in production builds. Do not remove.
+      // Copies src/assets into dist/ and mirrors clean extensionless HTML routes for static hosts.
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
@@ -20,18 +68,38 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
+          const distDir = path.resolve(import.meta.dirname, 'dist');
+          const srcAssets = path.resolve(import.meta.dirname, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          }
+
+          const cleanRoutes = [
+            'about',
+            'projects',
+            'blog',
+            'referral',
+            'reviews',
+            'contact',
+            'privacy',
+            ...PROJECT_SLUGS.map((slug) => `projects/${slug}`),
+          ];
+
+          for (const route of cleanRoutes) {
+            const builtHtml = path.resolve(distDir, `${route}.html`);
+            const routeDir = path.resolve(distDir, route);
+            if (fs.existsSync(builtHtml)) {
+              fs.mkdirSync(routeDir, {recursive: true});
+              fs.copyFileSync(builtHtml, path.resolve(routeDir, 'index.html'));
+            }
           }
         },
       },
     ],
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(import.meta.dirname, '.'),
       },
     },
     server: {
