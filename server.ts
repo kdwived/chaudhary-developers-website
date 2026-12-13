@@ -22,6 +22,7 @@ function resolveWeb3FormsKey(): string {
     process.env.VITE_WEB3FORMS_ACCESS_KEY,
     process.env.WEB3FORMS_ACCESS_KEY,
     process.env.WEB3FORMS_KEY,
+    process.env.Web_three_form,
   ];
   for (const candidate of candidates) {
     const val = typeof candidate === 'string' ? candidate.trim() : '';

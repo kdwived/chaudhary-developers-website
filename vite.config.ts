@@ -18,9 +18,11 @@ export default defineConfig(({mode}) => {
     env.VITE_WEB3FORMS_ACCESS_KEY ||
     env.WEB3FORMS_ACCESS_KEY ||
     env.WEB3FORMS_KEY ||
+    env.Web_three_form ||
     process.env.VITE_WEB3FORMS_ACCESS_KEY ||
     process.env.WEB3FORMS_ACCESS_KEY ||
     process.env.WEB3FORMS_KEY ||
+    process.env.Web_three_form ||
     ''
   ).trim();
   const uuidMatch = rawKey.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i);

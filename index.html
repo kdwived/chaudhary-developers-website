@@ -3496,7 +3496,9 @@
 
   <script type="module">
     import { inject } from '@vercel/analytics';
+    import { injectGoogleAnalytics } from '/src/shared/analytics.ts';
     inject();
+    injectGoogleAnalytics();
 
     (() => {
       const ROOM_URL =

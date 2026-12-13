@@ -1,4 +1,5 @@
 import { inject } from '@vercel/analytics';
+import { injectGoogleAnalytics } from './analytics';
 import {
   BLOG_POSTS,
   CATEGORIES,
@@ -1315,6 +1316,7 @@ function renderFloatActionsHTML(): string {
 
 export function initSubPage(options: PageMountOptions): void {
   inject();
+  injectGoogleAnalytics();
 
   const headerMount = document.getElementById('siteHeaderMount');
   if (headerMount) headerMount.innerHTML = renderHeader(options.activeNav);
