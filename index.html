@@ -735,6 +735,15 @@
       scroll-margin-top: 96px;
     }
 
+    .cd-sec[data-section-link] {
+      cursor: pointer;
+    }
+
+    .cd-sec[data-section-link]:focus-visible {
+      outline: 3px solid #E7B66A;
+      outline-offset: -3px;
+    }
+
     body.phone .cd-sec {
       scroll-margin-top: 124px;
     }
@@ -2922,7 +2931,7 @@
     </div>
 
     <!-- SECTION 02: INTRODUCTION -->
-    <section class="cd-sec cd-sec--offwhite" id="about">
+    <section class="cd-sec cd-sec--offwhite" id="about" data-section-link="/about" role="link" tabindex="0" aria-label="Open About Us page">
       <div class="cd-wrap intro-grid">
         <div>
           <span class="cd-kicker">Section 02 — About Us</span>
@@ -2982,7 +2991,7 @@
     </section>
 
     <!-- SECTION 03: FEATURED PROPERTIES -->
-    <section class="cd-sec cd-sec--beige" id="properties">
+    <section class="cd-sec cd-sec--beige" id="properties" data-section-link="/projects" role="link" tabindex="0" aria-label="Open Our Projects page">
       <div class="cd-wrap">
         <div class="sec-head-row">
           <div>
@@ -3000,7 +3009,7 @@
     </section>
 
     <!-- SECTION 04: PROPERTY VIDEO SHOWCASE -->
-    <section class="cd-sec cd-sec--brown" id="videos">
+    <section class="cd-sec cd-sec--brown" id="videos" data-section-link="/projects" role="link" tabindex="0" aria-label="Open Our Projects page">
       <div class="cd-wrap">
         <div class="sec-head-row">
           <div>
@@ -3045,7 +3054,7 @@
     </section>
 
     <!-- SECTION 05: EXPLORE OUR PROPERTIES (BY LOCATION & TYPE) -->
-    <section class="cd-sec cd-sec--offwhite" id="explore">
+    <section class="cd-sec cd-sec--offwhite" id="explore" data-section-link="/projects" role="link" tabindex="0" aria-label="Open Our Projects page">
       <div class="cd-wrap">
         <div class="sec-head-row">
           <div>
@@ -3062,7 +3071,7 @@
     </section>
 
     <!-- SECTION 07: CLIENT TESTIMONIALS & GOOGLE REVIEWS -->
-    <section class="cd-sec cd-sec--beige" id="testimonials">
+    <section class="cd-sec cd-sec--beige" id="testimonials" data-section-link="/reviews" role="link" tabindex="0" aria-label="Open Reviews page">
       <div class="cd-wrap">
         <div class="sec-head-row">
           <div>
@@ -3167,7 +3176,7 @@
     </section>
 
     <!-- SECTION 08: WHY CHOOSE CHAUDHARY DEVELOPERS -->
-    <section class="cd-sec cd-sec--brown" id="why-us">
+    <section class="cd-sec cd-sec--brown" id="why-us" data-section-link="/about" role="link" tabindex="0" aria-label="Open About Us page">
       <div class="cd-wrap">
         <span class="cd-kicker">Section 08 — Why Choose Us</span>
         <h2 class="cd-heading">A Thoughtful Approach to <span class="accent">Finding Your Home</span></h2>
@@ -3199,7 +3208,7 @@
     </section>
 
     <!-- SECTION 09: CONTACT US & ENQUIRY FORM -->
-    <section class="cd-sec cd-sec--beige" id="contact">
+    <section class="cd-sec cd-sec--beige" id="contact" data-section-link="/contact" role="link" tabindex="0" aria-label="Open Contact Us page">
       <div class="cd-wrap enquiry-grid">
         <div class="enquiry-direct">
           <div>
@@ -5681,6 +5690,23 @@
           e.preventDefault();
           openLeadPopup(leadBtn.getAttribute('data-open-lead'), false);
         }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (e.defaultPrevented) return;
+        if (e.target.closest('a, button, input, select, textarea, label, video, [role="button"], [role="tab"]')) return;
+        const section = e.target.closest('[data-section-link]');
+        if (!section) return;
+        window.location.href = section.getAttribute('data-section-link');
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.target.getAttribute('role') !== 'link') return;
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        const href = e.target.getAttribute('data-section-link');
+        if (!href) return;
+        e.preventDefault();
+        window.location.href = href;
       });
 
       if (pmCloseBtn) pmCloseBtn.addEventListener('click', closePropertyDetail);
