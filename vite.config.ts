@@ -7,6 +7,7 @@ import {defineConfig, loadEnv} from 'vite';
 const PROJECT_SLUGS = [
   'noida-3bhk-110',
   'sky-homes-2bhk',
+  'sidh-apartment-4bhk',
   'riverside-4bhk',
   'riverside-plots',
   'riverside-villas',

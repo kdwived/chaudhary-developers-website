@@ -32,7 +32,7 @@ export interface PropertyItem {
   approvalTag: string;
   type: string;
   location: string;
-  corridor: 'noida' | 'haridwar';
+  corridor: 'noida' | 'noida73' | 'haridwar';
   address: string;
   bhk: string;
   area: string;
@@ -59,7 +59,7 @@ export interface CategoryOption {
 }
 
 export interface LocationOption {
-  id: 'all' | 'noida' | 'haridwar';
+  id: 'all' | 'noida' | 'noida73' | 'haridwar';
   label: string;
   subtitle: string;
 }
@@ -97,7 +97,7 @@ export const SITE_INFO = {
   googleBusinessUrl: 'https://share.google/GkpNKxyzF9D0V36cF',
   logoUrl: '/assets/aistudio/Chaudhary_Developers_Logo_26e8f692.png',
   noidaSiteAddress: 'Sector 110, Noida, Uttar Pradesh',
-  haridwarSiteAddress: 'Riverside City, NH-334 Patanjali Yogpeeth Corridor, Haridwar, Uttarakhand 247665',
+  haridwarSiteAddress: 'Riverside City, Near Patanjali, Delhi–Haridwar Highway (NH-334), Haridwar, Uttarakhand 247665',
   corporateOffice: 'A20, Global Business Park, Block A, Sector-63, Noida 201309',
   reraNumber: 'UKREP06260000743',
 };
@@ -258,6 +258,43 @@ export const PROPERTIES: PropertyItem[] = [
       'Approx. 80% loan facility available with ₹6 Lakh down payment (subject to lender eligibility and property verification).',
   },
   {
+    id: 'sidh-apartment-4bhk',
+    slug: 'sidh-apartment-4bhk',
+    url: '/projects/sidh-apartment-4bhk',
+    title: 'Sidh Apartment — 4 BHK',
+    badge: '4 BHK',
+    approvalTag: 'Noida Sector 73 • Near Sector 51 & 52 Metro',
+    type: '4 BHK Apartment',
+    location: 'Noida Sector 73 • Near Sector 51 & 52 Metro',
+    corridor: 'noida73',
+    address: 'Sidh Apartment, Sector 73, Noida, Uttar Pradesh',
+    bhk: '4 BHK',
+    area: '1,600 / 1,700 Sq. Ft.',
+    price: '₹72 / ₹75 Lakh',
+    downPayment: 'On enquiry',
+    furnishing: 'Modular kitchen & almirah',
+    categories: ['all', '4-bhk', 'residential'],
+    cardImage: '/assets/sidh73/1.jpg',
+    gallery: [
+      { src: '/assets/sidh73/1.jpg', alt: 'Bedroom with fitted almirah and TV panel' },
+      { src: '/assets/sidh73/2.jpg', alt: 'Modular kitchen with under-cabinet lights' },
+      { src: '/assets/sidh73/3.jpg', alt: 'Living area with chandelier' },
+      { src: '/assets/sidh73/4.jpg', alt: 'Built-in wardrobe and shelving' },
+      { src: '/assets/sidh73/5.jpg', alt: 'Bedroom with recessed ceiling lights' },
+      { src: '/assets/sidh73/6.jpg', alt: 'Wood-finish bedroom floor' },
+      { src: '/assets/sidh73/7.jpg', alt: 'Bedroom window and ceiling fan' },
+      { src: '/assets/sidh73/8.jpg', alt: 'View from bedroom into hallway' },
+      { src: '/assets/sidh73/9.jpg', alt: 'Window and doorway from the hall' },
+    ],
+    videos: [{ src: '/assets/sidh73/tour.mp4', poster: '/assets/sidh73/3.jpg', label: 'Sidh Apartment • 4 BHK walkthrough' }],
+    shortDesc: '1,600 sq. ft. for ₹72 lakh or 1,700 sq. ft. for ₹75 lakh. Includes a modular kitchen, almirah, lights and fans.',
+    description: 'Sidh Apartment offers two 4 BHK sizes in Noida Sector 73, near the Sector 51 and Sector 52 metro stations. The park is 200 m away and the local market is 300 m away.',
+    pricingRows: [['1,600 sq. ft. • 4 BHK', '₹72 lakh'], ['1,700 sq. ft. • 4 BHK', '₹75 lakh']],
+    features: ['Lift', 'Parking', 'Security guard', 'Almirah', 'Lights and ceiling fans', 'Modular kitchen'],
+    nearby: ['Metro • 2.5 km (Sector 51 / 52)', 'Park • 200 m', 'Market • 300 m', 'School • 500 m', 'SRS Hospital • 500 m'],
+    loanNote: 'Please confirm availability and payment terms for your preferred size.',
+  },
+  {
     id: 'riverside-4bhk',
     slug: 'riverside-4bhk',
     url: '/projects/riverside-4bhk',
@@ -265,9 +302,9 @@ export const PROPERTIES: PropertyItem[] = [
     badge: 'Township Residence',
     approvalTag: 'HRDA Approved • Project RERA: UKREP06260000743 • Golden Avenue Developers',
     type: '4 BHK + Servant Luxury Flat (Haridwar)',
-    location: 'NH-334, Patanjali Corridor, Haridwar',
+    location: 'Near Patanjali, Delhi–Haridwar Highway (NH-334), Haridwar',
     corridor: 'haridwar',
-    address: 'NH-334, Patanjali Yogpeeth Corridor, Haridwar, Uttarakhand 247665',
+    address: 'Near Patanjali, Delhi–Haridwar Highway (NH-334), Haridwar, Uttarakhand 247665',
     bhk: '4 BHK + Servant',
     area: '2,700 Sq. Ft. (Only Size)',
     price: 'BSP ₹5,500 / Sq. Ft.',
@@ -275,7 +312,7 @@ export const PROPERTIES: PropertyItem[] = [
     furnishing: '2-Ton Godrej Inverter AC in Living Room',
     pdfUrl: '/assets/aistudio/Broucher__1__1b245292.pdf',
     pdfLabel: 'Download Riverside City Brochure (PDF)',
-    categories: ['all', 'residential', 'premium', 'investment'],
+    categories: ['all', '4-bhk', 'residential', 'premium', 'investment'],
     cardImage: '/assets/extracted/rc_clubhouse.jpg',
     gallery: [
       { src: '/assets/extracted/rc_clubhouse.jpg', alt: 'Glass-Fronted Clubhouse, Pool & Landscaped Lawns' },
@@ -303,7 +340,7 @@ export const PROPERTIES: PropertyItem[] = [
     shortDesc:
       'Single exclusive 2,700 sq. ft. 4 BHK + Servant flats in HRDA & RERA approved NH-334 Haridwar township with 30:70 & 50:50 plans.',
     description:
-      'Riverside City (by Golden Avenue Developers • HRDA Approved • Project RERA Reg. No. UKREP06260000743) offers 4 BHK + Servant luxury apartments exclusively in the expansive 2,700 sq. ft. single size along Haridwar’s NH-334 Patanjali Yogpeeth corridor. Homes feature 100% Vastu-compliant planning, dedicated living-room temple area, servant room, 1 covered + 1 open parking allocation, and a Godrej 2-ton inverter AC in the living room. Corporate Office: A20, Global Business Park, Block A, Sector-63, Noida 201309.',
+      'Riverside City (by Golden Avenue Developers • HRDA Approved • Project RERA Reg. No. UKREP06260000743) offers 4 BHK + Servant luxury apartments exclusively in the expansive 2,700 sq. ft. single size along Haridwar’s Near Patanjali, Delhi–Haridwar Highway (NH-334). Homes feature 100% Vastu-compliant planning, dedicated living-room temple area, servant room, 1 covered + 1 open parking allocation, and a Godrej 2-ton inverter AC in the living room. Corporate Office: A20, Global Business Park, Block A, Sector-63, Noida 201309.',
     pricingRows: [
       ['Exclusive Unit Size', '2,700 Sq. Ft. Only (4 BHK + Servant)'],
       ['Basic Sale Price (BSP)', '₹5,500 / sq. ft.'],
@@ -339,9 +376,9 @@ export const PROPERTIES: PropertyItem[] = [
     badge: 'Township Plots',
     approvalTag: 'HRDA Approved • Project RERA: UKREP06260000743 • 300 Sq. Yd.* (2,700 Sq. Ft. Only Size)',
     type: 'Residential Plots (Haridwar)',
-    location: 'NH-334, Patanjali Corridor, Haridwar',
+    location: 'Near Patanjali, Delhi–Haridwar Highway (NH-334), Haridwar',
     corridor: 'haridwar',
-    address: 'NH-334, Patanjali Yogpeeth Corridor, Haridwar, Uttarakhand 247665',
+    address: 'Near Patanjali, Delhi–Haridwar Highway (NH-334), Haridwar, Uttarakhand 247665',
     bhk: 'Residential Plot',
     area: '300 Sq. Yd.* (2,700 Sq. Ft.)',
     price: 'BSP ₹58,500 / Sq. Yd.',
@@ -411,9 +448,9 @@ export const PROPERTIES: PropertyItem[] = [
     badge: 'Township Villas',
     approvalTag: 'HRDA Approved • Project RERA: UKREP06260000743 • Golden Avenue Developers',
     type: '3 BHK & 5 BHK G+1 Villas (Haridwar)',
-    location: 'NH-334, Patanjali Corridor, Haridwar',
+    location: 'Near Patanjali, Delhi–Haridwar Highway (NH-334), Haridwar',
     corridor: 'haridwar',
-    address: 'NH-334, Patanjali Yogpeeth Corridor, Haridwar, Uttarakhand 247665',
+    address: 'Near Patanjali, Delhi–Haridwar Highway (NH-334), Haridwar, Uttarakhand 247665',
     bhk: '3 & 5 BHK Villas',
     area: "32'-8\" Frontage • Plunge Pool & Porch",
     price: 'Price on Enquiry',
@@ -462,7 +499,7 @@ export const PROPERTIES: PropertyItem[] = [
       'Trusted quality partner specifications & 24×7 CCTV gated entrance along NH-334',
     ],
     nearby: [
-      'NH-334 Patanjali Yogpeeth Corridor • COER (1 min) • Patanjali & IIT Roorkee (5 min)',
+      'Near Patanjali, Delhi–Haridwar Highway (NH-334) • COER (1 min) • Patanjali & IIT Roorkee (5 min)',
       'Montfort School (2 min) • Hyatt Place (3 min) • Pentagon Mall & SIDCUL (7 min)',
       'Har Ki Pauri Ganga Ghats (~15 – 20 min)',
     ],
@@ -487,7 +524,7 @@ export const SHOWCASE_VIDEOS: ShowcaseVideo[] = [
       'HRDA Approved • RERA: UKREP06260000743',
       '4 BHK + S Flats: 2,700 Sq. Ft. Only Size',
       'Residential Plots: 300 Sq. Yd.* (2,700 Sq. Ft.)',
-      'NH-334 Patanjali Yogpeeth Corridor, Haridwar',
+      'Near Patanjali, Delhi–Haridwar Highway (NH-334), Haridwar',
     ],
   },
   {
@@ -543,6 +580,15 @@ export const SHOWCASE_VIDEOS: ShowcaseVideo[] = [
       'LED False Ceiling in Bedrooms & Drawing',
       '24-Hour CCTV & Near Schools/Park (~500m)',
     ],
+  },
+  {
+    id: 'vid-sidh73', propId: 'sidh-apartment-4bhk',
+    projectLoc: 'Noida Sector 73', src: '/assets/sidh73/tour.mp4',
+    poster: '/assets/sidh73/3.jpg', thumbTitle: 'Sidh Apartment • 4 BHK',
+    thumbSub: '1,600 / 1,700 sq. ft.', tag: 'Noida Sector 73',
+    title: 'Sidh Apartment — 4 BHK walkthrough',
+    desc: 'Explore the living area, bedrooms and modular kitchen near Sector 51 and Sector 52 metro stations.',
+    bullets: ['1,600 sq. ft. • ₹72 lakh', '1,700 sq. ft. • ₹75 lakh', 'Lift, parking and security guard', 'Metro • 2.5 km'],
   },
   {
     id: 'vid-noida3bhk',
@@ -604,13 +650,14 @@ export const LOCATION_GROUPS: LocationOption[] = [
   {
     id: 'all',
     label: 'All Locations',
-    subtitle: 'Noida Sector 110 & Haridwar NH-334 Corridors',
+    subtitle: 'Noida Sectors 73 and 110 & Haridwar',
   },
   {
     id: 'noida',
     label: 'Noida Sector 110',
     subtitle: 'Ready-to-Move 2 BHK & 3 BHK Apartments (Open Registry)',
   },
+  { id: 'noida73', label: 'Noida Sector 73', subtitle: 'Sidh Apartment • Near Sector 51 & 52 Metro' },
   {
     id: 'haridwar',
     label: 'Haridwar — NH-334 Riverside City',
@@ -621,6 +668,7 @@ export const LOCATION_GROUPS: LocationOption[] = [
 export const CATEGORIES: CategoryOption[] = [
   { id: 'all', label: 'All Properties' },
   { id: '2-bhk', label: '2 BHK Apartments' },
+  { id: '4-bhk', label: '4 BHK Apartments' },
   { id: '3-bhk', label: '3 BHK Apartments' },
   { id: 'ready-to-move', label: 'Ready-to-Move Properties' },
   { id: 'premium', label: 'Premium Homes & Villas' },
@@ -714,7 +762,7 @@ export const BLOG_POSTS: BlogArticle[] = [
     category: 'Township Insights • Haridwar',
     readTime: '5 Min Read',
     date: 'December 2026',
-    title: 'Why Haridwar’s NH-334 Patanjali Corridor Is Rising for Families & Long-Term Investors',
+    title: 'Why Haridwar’s Near Patanjali, Delhi–Haridwar Highway (NH-334) Is Rising for Families & Long-Term Investors',
     excerpt:
       'Discover how HRDA & RERA approvals, university/industrial growth around SIDCUL & IIT Roorkee, and gated living make Riverside City a standout address.',
     image: '/assets/extracted/rc_clubhouse.jpg',

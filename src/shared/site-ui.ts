@@ -337,7 +337,7 @@ function renderFooter(): string {
           </div>
           <div style="font-size:12px; letter-spacing:0.2em; color:#E7B66A; margin-top:4px;">${SITE_INFO.tagline}</div>
           <p style="font-size:13px; line-height:1.65; color:#EAE1D5; margin-top:12px; max-width:320px;">
-            Thoughtfully curated homes and residential opportunities across Noida Sector 110 and the NH-334 Haridwar corridor.
+            Thoughtfully curated homes and residential opportunities across Noida Sectors 73 and 110 and near Patanjali on the Delhi–Haridwar Highway.
           </p>
         </div>
 
@@ -370,7 +370,7 @@ function renderFooter(): string {
             <li><a target="_blank" rel="noopener noreferrer" href="${SITE_INFO.waBase}Hello%20Chaudhary%20Developers%2C%20I%20would%20like%20more%20details.">Chat on WhatsApp</a></li>
             <li><a target="_blank" rel="noopener noreferrer" href="${SITE_INFO.googleBusinessUrl}">Google Reviews Profile</a></li>
             <li><button type="button" data-open-lead="General Enquiry">Request a Callback</button></li>
-            <li style="font-size:12.5px; color:#EAE1D5; line-height:1.55;">Active Locations: Noida Sector 110 &amp; Haridwar (NH-334 Riverside City)</li>
+            <li style="font-size:12.5px; color:#EAE1D5; line-height:1.55;">Active Locations: Noida Sectors 73 and 110 &amp; Haridwar (NH-334 Riverside City)</li>
           </ul>
         </div>
       </div>
@@ -404,6 +404,7 @@ function renderLeadPopupHTML(): string {
               <img src="/assets/extracted/noida_living.jpg" alt="Chaudhary Developers Featured Interior" loading="lazy" />
             </div>
             <ul class="lead-popup-aside-list">
+              <li>Sidh Apartment • 4 BHK in Noida Sector 73</li>
               <li>Ready-to-Move 2 &amp; 3 BHK in Noida Sector 110</li>
               <li>Riverside City Villas, Plots &amp; 4 BHK + S (Haridwar)</li>
               <li>Refer Friends &amp; Family via Our Referral Program</li>
@@ -748,7 +749,7 @@ function initProjectsDirectory(): void {
   const grid = document.getElementById('projectsCatalogGrid');
   if (!grid) return;
 
-  let activeLocation: 'all' | 'noida' | 'haridwar' = 'all';
+  let activeLocation: 'all' | 'noida' | 'noida73' | 'haridwar' = 'all';
   let activeCat = 'all';
 
   const renderGrid = () => {
@@ -769,8 +770,8 @@ function initProjectsDirectory(): void {
       return matchLoc && matchCat;
     });
 
-    const corridorsToShow: Array<'noida' | 'haridwar'> =
-      activeLocation === 'all' ? ['noida', 'haridwar'] : [activeLocation];
+    const corridorsToShow: Array<'noida' | 'noida73' | 'haridwar'> =
+      activeLocation === 'all' ? ['noida', 'noida73', 'haridwar'] : [activeLocation];
 
     const groupsHtml = corridorsToShow
       .map((corridorKey) => {
@@ -821,7 +822,7 @@ function initProjectsDirectory(): void {
     locBar.addEventListener('click', (e) => {
       const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-loc]');
       if (btn) {
-        const nextLoc = btn.getAttribute('data-loc') as 'all' | 'noida' | 'haridwar' | null;
+        const nextLoc = btn.getAttribute('data-loc') as 'all' | 'noida' | 'noida73' | 'haridwar' | null;
         activeLocation = nextLoc || 'all';
         renderGrid();
       }
@@ -846,7 +847,7 @@ function initProjectsDirectory(): void {
   const urlCat = params.get('category');
   const urlLoc = params.get('location');
   if (urlCat && CATEGORIES.some((c) => c.id === urlCat)) activeCat = urlCat;
-  if (urlLoc === 'noida' || urlLoc === 'haridwar') activeLocation = urlLoc;
+  if (urlLoc === 'noida' || urlLoc === 'noida73' || urlLoc === 'haridwar') activeLocation = urlLoc;
   renderGrid();
 }
 

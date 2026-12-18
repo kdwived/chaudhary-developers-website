@@ -12,6 +12,7 @@ const STATIC_PAGE_ROUTES = ['about', 'projects', 'blog', 'referral', 'reviews', 
 const PROJECT_SLUGS = new Set([
   'noida-3bhk-110',
   'sky-homes-2bhk',
+  'sidh-apartment-4bhk',
   'riverside-4bhk',
   'riverside-plots',
   'riverside-villas',
