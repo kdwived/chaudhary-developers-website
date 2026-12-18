@@ -33,6 +33,18 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Resolve site links under the GitHub Pages project path
+        run: |
+          python3 - <<'PY'
+          import os, re
+          from pathlib import Path
+          prefix = '/' + os.environ['GITHUB_REPOSITORY'].split('/')[1]
+          paths = re.compile(r'''(?<=["'`(])/(?=(?:assets|src/assets|projects|about|blog|referral|reviews|contact|privacy)(?:/|\b)|["'`#])''')
+          for file in Path('dist').rglob('*'):
+              if file.suffix in {'.html', '.css', '.js'}:
+                  file.write_text(paths.sub(prefix + '/', file.read_text(encoding='utf8')), encoding='utf8')
+          PY
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
