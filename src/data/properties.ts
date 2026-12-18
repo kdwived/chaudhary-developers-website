@@ -667,6 +667,7 @@ export const LOCATION_GROUPS: LocationOption[] = [
 
 export const CATEGORIES: CategoryOption[] = [
   { id: 'all', label: 'All Properties' },
+  { id: '1-bhk', label: '1 BHK Apartments' },
   { id: '2-bhk', label: '2 BHK Apartments' },
   { id: '4-bhk', label: '4 BHK Apartments' },
   { id: '3-bhk', label: '3 BHK Apartments' },
@@ -815,4 +816,22 @@ export const BLOG_POSTS: BlogArticle[] = [
 
 export function getPropertyBySlug(slug: string): PropertyItem | undefined {
   return PROPERTIES.find((p) => p.slug === slug || p.id === slug);
+}
+
+export const sectorPrices = [
+  { corridor: 'noida73', bhk: 2, price: '₹46 lakh' },
+  { corridor: 'noida73', bhk: 3, price: '₹62–72 lakh' },
+  { corridor: 'noida', bhk: 1, price: '₹30 lakh' },
+].map(item => ({
+  ...item,
+  label: `${item.bhk} BHK — Noida Sector ${item.corridor === 'noida73' ? '73' : '110'} (${item.price})`,
+}));
+
+export function priceOptions(corridor: string, category = 'all') {
+  const options = sectorPrices.filter(o => o.corridor === corridor &&
+    (category === 'all' || category === o.bhk + '-bhk'));
+  if (!options.length) return '';
+  return `<div style="display:flex;flex-wrap:wrap;gap:10px;margin:16px 0">
+    ${options.map(o => `<button type="button" class="cd-btn-outline" data-open-lead="${o.label}" aria-label="Enquire about ${o.label}">${o.bhk} BHK · ${o.price} ↗</button>`).join('')}
+  </div>`;
 }

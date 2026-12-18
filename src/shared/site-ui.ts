@@ -5,7 +5,7 @@ import {
   CATEGORIES,
   DIRECTOR_INFO,
   LOCATION_GROUPS,
-  PROPERTIES,
+  PROPERTIES, sectorPrices, priceOptions,
   SITE_INFO,
   TESTIMONIALS,
   getPropertyBySlug,
@@ -390,7 +390,8 @@ function renderLeadPopupHTML(): string {
       return `<option value="${label}" data-prop-id="${p.id}">${label}</option>`;
     }),
     '<option value="Upcoming Projects — Priority Updates">Upcoming Projects — Priority Updates (Coming Up More)</option>',
-    '<option value="General Enquiry">General Enquiry</option>',
+    ...sectorPrices.map(o => `<option>${o.label}</option>`),
+          '<option value="General Enquiry">General Enquiry</option>',
   ].join('');
 
   return `
@@ -776,7 +777,8 @@ function initProjectsDirectory(): void {
     const groupsHtml = corridorsToShow
       .map((corridorKey) => {
         const groupItems = filtered.filter((p) => p.corridor === corridorKey);
-        if (!groupItems.length) return '';
+        const prices = priceOptions(corridorKey, activeCat);
+            if (!groupItems.length && !prices) return '';
         const meta = LOCATION_GROUPS.find((g) => g.id === corridorKey);
         return `
           <div class="loc-group">
@@ -785,8 +787,9 @@ function initProjectsDirectory(): void {
                 <small>Location Corridor</small>
                 <h3>${meta ? meta.label : corridorKey}</h3>
               </div>
-              <span class="loc-group-badge">${meta ? meta.subtitle : ''} • ${groupItems.length} ${groupItems.length === 1 ? 'Listing' : 'Listings'}</span>
+              <span class="loc-group-badge">${prices ? 'Apartment prices • Enquire by size' : meta?.subtitle || ''}</span>
             </div>
+            ${prices}
             <div class="prop-grid">
               ${groupItems.map(renderPropertyCardHTML).join('')}
               ${corridorsToShow.length === 1 || corridorKey === 'haridwar' ? renderComingUpCardHTML() : ''}
@@ -943,6 +946,7 @@ function initProjectDetailLanding(slug: string): void {
           </div>
         </div>
 
+        ${p.corridor === 'haridwar' ? '' : `<div class="detail-panel" style="margin-top:20px"><h3>Other apartment prices in Noida Sector ${p.corridor === 'noida73' ? '73' : '110'}</h3>${priceOptions(p.corridor)}</div>`}
         <div class="detail-two-col">
           <div class="detail-panel">
             <h3>Pricing &amp; Payment Breakdown</h3>

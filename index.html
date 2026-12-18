@@ -477,6 +477,7 @@
       background-size: cover;
       background-position: center;
     }
+    .card .photo { display:grid; place-items:center; color:#fff; font-size:clamp(16px,2vw,25px); text-decoration:none; }
     .card .photo-wrap { position: relative; }
     .card .switch-project {
       position: absolute; right: 5px; top: 50%; transform: translateY(-50%);
@@ -595,6 +596,7 @@
       background-size: cover;
       background-position: center;
     }
+    .card .photo { display:grid; place-items:center; color:#fff; font-size:clamp(16px,2vw,25px); text-decoration:none; }
     .card .photo-wrap { position: relative; }
     .card .switch-project {
       position: absolute; right: 5px; top: 50%; transform: translateY(-50%);
@@ -3271,7 +3273,10 @@
             <select id="eqInterest" name="interested_in">
               <option value="2 BHK Apartment — Noida Sec 110 (1,010 Sq. Ft. / ₹46L)">2 BHK Apartment — Noida Sec 110 (1,010 Sq. Ft. / ₹46L)</option>
               <option value="3 BHK Apartment — Noida Sec 110 (1,400 Sq. Ft. / ₹62L)">3 BHK Apartment — Noida Sec 110 (1,400 Sq. Ft. / ₹62L)</option>
-              <option>Sidh Apartment — 4 BHK, Noida Sector 73 (₹72 / ₹75 lakh)</option>
+              <option>1 BHK — Noida Sector 110 (₹30 lakh)</option>
+                <option>2 BHK — Noida Sector 73 (₹46 lakh)</option>
+                <option>3 BHK — Noida Sector 73 (₹62–72 lakh)</option>
+                <option>Sidh Apartment — 4 BHK, Noida Sector 73 (₹72 / ₹75 lakh)</option>
                 <option value="Haridwar 4 BHK + S Flat — Riverside City (2,700 Sq. Ft.)">Haridwar 4 BHK + S Flat — Riverside City (2,700 Sq. Ft.)</option>
               <option value="Haridwar Residential Plot — Riverside City (300 Sq. Yd. / 2,700 Sq. Ft.)">Haridwar Residential Plot — Riverside City (300 Sq. Yd. / 2,700 Sq. Ft.)</option>
               <option value="Haridwar 3 & 5 BHK Gated Villas — Riverside City">Haridwar 3 &amp; 5 BHK Gated Villas — Riverside City</option>
@@ -3523,7 +3528,7 @@
   </div>
 
   <script type="module">
-    import { PROPERTIES, SHOWCASE_VIDEOS as VIDEOS, CATEGORIES, LOCATION_GROUPS } from '/src/data/properties.ts';
+    import { PROPERTIES, sectorPrices, priceOptions, SHOWCASE_VIDEOS as VIDEOS, CATEGORIES, LOCATION_GROUPS } from '/src/data/properties.ts';
     import { inject } from '@vercel/analytics';
     import { injectGoogleAnalytics } from '/src/shared/analytics.ts';
     inject();
@@ -3564,11 +3569,15 @@
         document.getElementById('card3')
       ];
       const heroProjects = [
-        [['sidh-apartment-4bhk', 'Sidh Apartment', 'Sec 73 • 4 BHK']],
+        [['sidh-apartment-4bhk', 'Sidh • Sec 73', '4 BHK • ₹72/75L']],
         [['noida-3bhk-110', 'Noida Sec 110', '3 BHK • ₹62L'], ['sky-homes-2bhk', 'Sky Homes', 'Sec 110 • 2 BHK']],
         [['riverside-villas', 'Riverside Villas', 'Haridwar • 3/5 BHK'], ['riverside-plots', 'Riverside Plots', 'Haridwar • 300 yd²']],
         [['riverside-4bhk', 'Riverside City', 'Haridwar • 4 BHK + S']]
       ];
+      sectorPrices.forEach(({ corridor, bhk, price, label }) => {
+        const sector = corridor === 'noida73' ? 73 : 110;
+        heroProjects[sector === 73 ? 0 : 1].push([label, 'Noida Sec ' + sector, bhk + ' BHK • ' + price.replace(' lakh','L')]);
+      });
       heroProjects.forEach((options, i) => {
         const card = cards[i];
         const photo = card.querySelector('.photo');
@@ -3576,9 +3585,11 @@
         function showProject() {
           const [id, title, sub] = options[current];
           const project = PROPERTIES.find(p => p.id === id);
-          photo.href = project.url;
-          photo.setAttribute('aria-label', project.title);
-          photo.style.backgroundImage = 'url("' + project.cardImage + '")';
+          const offer = sectorPrices.find(o => o.label === id);
+          photo.href = offer ? '/projects?location=' + offer.corridor + '&category=' + offer.bhk + '-bhk' : project.url;
+          photo.setAttribute('aria-label', offer?.label || project.title);
+          photo.style.backgroundImage = offer ? 'linear-gradient(135deg,#37251f,#97603b)' : 'url("' + project.cardImage + '")';
+          photo.textContent = offer ? offer.bhk + ' BHK' : '';
           card.querySelector('.title').textContent = title;
           card.querySelector('.sub').textContent = sub;
           card.querySelectorAll('[data-open-lead]').forEach(btn => btn.dataset.openLead = id);
@@ -3589,7 +3600,7 @@
           next.type = 'button';
           next.className = 'switch-project';
           next.textContent = '›';
-          next.setAttribute('aria-label', 'Next project in ' + (i === 1 ? 'Noida Sector 110' : 'Haridwar'));
+          next.setAttribute('aria-label', 'Next project in ' + (i === 0 ? 'Noida Sector 73' : i === 1 ? 'Noida Sector 110' : 'Haridwar'));
           card.querySelector('.titles').setAttribute('aria-live', 'polite');
           next.addEventListener('click', () => {
             current = (current + 1) % options.length;
@@ -4510,7 +4521,8 @@
         const groupsHtml = corridorsToShow
           .map((corridorKey) => {
             const groupItems = filtered.filter((p) => p.corridor === corridorKey);
-            if (!groupItems.length) return '';
+            const prices = priceOptions(corridorKey, currentCategory);
+            if (!groupItems.length && !prices) return '';
             const meta = LOCATION_GROUPS.find((g) => g.id === corridorKey);
             return `
               <div class="loc-group">
@@ -4519,9 +4531,10 @@
                     <small>Location Corridor</small>
                     <h3>${meta ? meta.label : corridorKey}</h3>
                   </div>
-                  <span class="loc-group-badge">${meta ? meta.subtitle : ''} • ${groupItems.length} ${groupItems.length === 1 ? 'Listing' : 'Listings'}</span>
-                </div>
-                <div class="prop-grid">
+                  <span class="loc-group-badge">${prices ? 'Apartment prices • Enquire by size' : meta?.subtitle || ''}</span>
+            </div>
+            ${prices}
+            <div class="prop-grid">
                   ${groupItems.map(renderPropertyCard).join('')}
                   ${corridorsToShow.length === 1 || corridorKey === 'haridwar' ? comingUpCardHTML : ''}
                 </div>
@@ -4955,7 +4968,8 @@
           return `<option value="${label}" data-prop-id="${p.id}">${label}</option>`;
         }),
         '<option value="Upcoming Projects — Priority Updates">Upcoming Projects — Priority Updates (Coming Up More)</option>',
-        '<option value="General Enquiry">General Enquiry</option>'
+        ...sectorPrices.map(o => `<option>${o.label}</option>`),
+          '<option value="General Enquiry">General Enquiry</option>'
       ].join('');
 
       if (lpProperty) lpProperty.innerHTML = propertyOptionsMarkup;
