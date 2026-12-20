@@ -405,6 +405,10 @@ function renderLeadPopupHTML(): string {
               <img src="/assets/extracted/noida_living.jpg" alt="Chaudhary Developers Featured Interior" loading="lazy" />
             </div>
             <ul class="lead-popup-aside-list">
+              <li>Ambika Apartment • 1 &amp; 3 BHK in Noida Sector 73</li>
+              <li>Ashirwad Apartment • 4 BHK in Noida Sector 73</li>
+              <li>Grah Pravesh • 3 &amp; 4 BHK in Noida Sector 73</li>
+              <li>Shoolin Home • 3 BHK in Noida Sector 73</li>
               <li>Sidh Apartment • 4 BHK in Noida Sector 73</li>
               <li>Ready-to-Move 2 &amp; 3 BHK in Noida Sector 110</li>
               <li>Riverside City Villas, Plots &amp; 4 BHK + S (Haridwar)</li>
@@ -865,7 +869,10 @@ function initProjectDetailLanding(slug: string): void {
 
   const otherProjects = PROPERTIES.filter((item) => item.id !== p.id).slice(0, 2);
 
-  const pdfButton = p.pdfUrl
+  const pdfButton = p.floorPlanUrl
+      ? `<a class="cd-btn-outline" href="${p.floorPlanUrl}" target="_blank" rel="noopener noreferrer">View full floor plan</a>
+         <a class="cd-btn-outline" href="${p.floorPlanUrl}" download="Ambika-Apartment-Floor-Plan.png">Download floor plan</a>`
+      : p.pdfUrl
     ? `<a class="cd-btn-outline" href="${p.pdfUrl}" target="_blank" rel="noopener noreferrer" download>${p.pdfLabel || 'Download Brochure / Plan (PDF)'}</a>`
     : '';
 
@@ -910,11 +917,11 @@ function initProjectDetailLanding(slug: string): void {
         <div class="detail-hero-grid">
           <div>
             <div class="detail-gallery-main">
-              <img id="pdMainImg" src="${p.gallery[0].src}" alt="${p.gallery[0].alt}" />
-              <button type="button" class="detail-gal-nav detail-gal-prev" id="pdPrev" aria-label="Previous photo">&lsaquo;</button>
-              <button type="button" class="detail-gal-nav detail-gal-next" id="pdNext" aria-label="Next photo">&rsaquo;</button>
+              <img id="pdMainImg" ${p.floorPlanUrl ? 'style="object-fit:contain;background:white"' : ''} src="${p.gallery[0].src}" alt="${p.gallery[0].alt}" />
+              <button type="button" class="detail-gal-nav detail-gal-prev" id="pdPrev" ${p.gallery.length < 2 ? 'style="display:none"' : ''} aria-label="Previous photo">&lsaquo;</button>
+              <button type="button" class="detail-gal-nav detail-gal-next" id="pdNext" ${p.gallery.length < 2 ? 'style="display:none"' : ''} aria-label="Next photo">&rsaquo;</button>
             </div>
-            <div class="detail-thumbs" id="pdThumbs">
+            <div class="detail-thumbs" id="pdThumbs" ${p.gallery.length < 2 ? 'style="display:none"' : ''}>
               ${p.gallery
                 .map(
                   (g, i) => `

@@ -39,6 +39,7 @@ export interface PropertyItem {
   price: string;
   downPayment: string;
   furnishing: string;
+  floorPlanUrl?: string;
   pdfUrl?: string;
   pdfLabel?: string;
   categories: string[];
@@ -293,6 +294,102 @@ export const PROPERTIES: PropertyItem[] = [
     features: ['Lift', 'Parking', 'Security guard', 'Almirah', 'Lights and ceiling fans', 'Modular kitchen'],
     nearby: ['Metro • 2.5 km (Sector 51 / 52)', 'Park • 200 m', 'Market • 300 m', 'School • 500 m', 'SRS Hospital • 500 m'],
     loanNote: 'Please confirm availability and payment terms for your preferred size.',
+  },
+  {
+    id: 'shoolin-home-3bhk', slug: 'shoolin-home-3bhk', url: '/projects/shoolin-home-3bhk',
+    title: 'Shoolin Home — 3 BHK', badge: '3 BHK',
+    approvalTag: 'Noida Sector 73 • Metro 2 km away',
+    type: 'Semi-furnished 3 BHK Apartment',
+    location: 'Noida Sector 73 • Metro 2 km away', corridor: 'noida73',
+    address: 'Shoolin Home, Sector 73, Noida, Uttar Pradesh',
+    bhk: '3 BHK', area: '1,300 / 1,350 sq. ft.', price: '₹50–51 lakh',
+    furnishing: 'Semi-furnished', downPayment: 'On enquiry',
+    pdfUrl: '/assets/shoolin/brochure.pdf', pdfLabel: 'Download Shoolin Home brochure & floor plan (PDF)',
+    categories: ['all', '3-bhk', 'residential'],
+    cardImage: '/assets/shoolin/living.jpg',
+    gallery: [
+      {src: '/assets/shoolin/living.jpg', alt: 'Living area with chandelier and modular kitchen'},
+      {src: '/assets/shoolin/building.jpg', alt: 'Shoolin Homes-1 exterior illustration from the brochure'},
+      {src: '/assets/shoolin/room.jpg', alt: 'Bedroom with ceiling fan and recessed lighting'},
+      {src: '/assets/shoolin/wall.jpg', alt: 'Wood-finish feature wall'},
+      {src: '/assets/shoolin/hall.jpg', alt: 'Hall with patterned wallpaper'},
+      {src: '/assets/shoolin/plan.jpg', alt: 'Floor layouts from the Shoolin Home brochure'},
+    ],
+    videos: [{src: '/assets/shoolin/tour.mp4', poster: '/assets/shoolin/living.jpg', label: 'Shoolin Home • 3 BHK walkthrough'}],
+    shortDesc: '1,300 sq. ft. for ₹50 lakh or 1,350 sq. ft. for ₹51 lakh. Both sizes include a modular kitchen and wooden wardrobes.',
+    description: 'Shoolin Home offers semi-furnished 3 BHK flats in Sector 73. The 1,300 sq. ft. flat is listed at ₹50 lakh and the 1,350 sq. ft. flat at ₹51 lakh. An international school and a children’s play area are each 500 m away.',
+    pricingRows: [['3 BHK • 1,300 sq. ft.', '₹50 lakh'], ['3 BHK • 1,350 sq. ft.', '₹51 lakh'], ['Electricity meter (brochure)', '₹70,000 extra'], ['Registration', 'Extra as applicable']],
+    features: ['Modular kitchen', 'Ceiling fans and LED lights', 'Wooden wardrobes', 'Plastic paint and wallpaper', 'False ceiling', '24/7 security guard and CCTV surveillance'],
+    nearby: ['Metro station • 2 km', 'International school • 500 m', 'Multi-speciality hospital • 1 km', 'Shopping malls • 2 km', 'Children’s play area • 500 m', 'Sports stadium • 500 m'],
+    loanNote: 'Please confirm the total charges and payment schedule before booking.',
+  },
+  {
+    id: 'grah-pravesh', slug: 'grah-pravesh', url: '/projects/grah-pravesh',
+    title: 'Grah Pravesh — 3 & 4 BHK', badge: '3 & 4 BHK',
+    approvalTag: 'Near Sector 51 & 52 Metro • Noida Sector 73',
+    type: '3 & 4 BHK Apartments', corridor: 'noida73',
+    location: 'Noida Sector 73 • Near Sector 51 & 52 Metro',
+    address: 'Grah Pravesh, Sector 73, Noida, Uttar Pradesh',
+    bhk: '3 & 4 BHK', area: '1,400 / 1,500 / 1,700 sq. ft.', price: '₹64–75 lakh',
+    furnishing: 'Modular kitchen & almirah', downPayment: 'On enquiry',
+    categories: ['all', '3-bhk', '4-bhk', 'residential'],
+    cardImage: '/assets/grah-pravesh/living.jpg',
+    gallery: [
+      {src: '/assets/grah-pravesh/living.jpg', alt: 'Living area and entrance to the modular kitchen'},
+      {src: '/assets/grah-pravesh/kitchen.jpg', alt: 'Kitchen cabinets and worktop'},
+      {src: '/assets/grah-pravesh/hall.jpg', alt: 'Hall with recessed lighting'},
+      {src: '/assets/grah-pravesh/room.jpg', alt: 'Room overlooking the balcony'},
+      {src: '/assets/grah-pravesh/balcony.jpg', alt: 'Balcony railing and tiled floor'},
+      {src: '/assets/grah-pravesh/wardrobe.jpg', alt: 'Fitted almirah with open shelves'},
+    ],
+    videos: [{src: '/assets/grah-pravesh/tour.mp4', poster: '/assets/grah-pravesh/living.jpg', label: 'Grah Pravesh • Apartment walkthrough'}],
+    shortDesc: '3 BHK flats cost ₹64 lakh for 1,400 sq. ft. or ₹65 lakh for 1,500 sq. ft. The 1,700 sq. ft. 4 BHK is ₹75 lakh.',
+    description: 'Grah Pravesh offers two 3 BHK layouts and a 1,700 sq. ft. 4 BHK in Noida Sector 73. Each flat includes a modular kitchen, an almirah, lights and fans. The market is 600 m away and the school is 650 m away.',
+    pricingRows: [['3 BHK • 1,400 sq. ft.', '₹64 lakh'], ['3 BHK • 1,500 sq. ft.', '₹65 lakh'], ['4 BHK • 1,700 sq. ft.', '₹75 lakh']],
+    features: ['Lift', 'Parking', 'Security guard', 'Almirah', 'Lights and fans', 'Modular kitchen'],
+    nearby: ['Metro • 2.5 km (Sector 51 / 52)', 'Market • 600 m', 'School • 650 m', 'Park • 700 m', 'Hospital • 800 m'],
+    loanNote: 'Please confirm availability and payment terms for your preferred size.',
+  },
+  {
+    id: 'ashirwad-apartment-4bhk', slug: 'ashirwad-apartment-4bhk', url: '/projects/ashirwad-apartment-4bhk',
+    title: 'Ashirwad Apartment — 4 BHK', badge: '4 BHK',
+    approvalTag: 'Noida Sector 73 • Near Sector 51 & 52 Metro',
+    type: '4 BHK Apartment', corridor: 'noida73',
+    location: 'Noida Sector 73 • Near Sector 51 & 52 Metro',
+    address: 'Ashirwad Apartment, Sector 73, Noida, Uttar Pradesh',
+    bhk: '4 BHK', area: '1,600 sq. ft.', price: '₹60 lakh',
+    furnishing: 'Modular kitchen & almirah', downPayment: 'On enquiry',
+    categories: ['all', '4-bhk', 'residential'],
+    cardImage: '/assets/ashirwad/room.jpg',
+    gallery: [{src: '/assets/ashirwad/room.jpg', alt: 'Ashirwad Apartment room with an almirah, ceiling fan and recessed lighting'}],
+    videos: [],
+    shortDesc: '1,600 sq. ft. flat with a modular kitchen and almirah. The market is 500 m away and Authority Park is 600 m away.',
+    description: 'This 1,600 sq. ft. 4 BHK at Ashirwad Apartment is listed at ₹60 lakh. The flat includes a modular kitchen, almirah, lights and fans. The building has a lift, parking and a security guard.',
+    pricingRows: [['4 BHK • 1,600 sq. ft.', '₹60 lakh']],
+    features: ['Lift', 'Parking', 'Security guard', 'Almirah', 'Lights and fans', 'Modular kitchen'],
+    nearby: ['Metro • 2.5 km (Sector 51 / 52)', 'Market • 500 m', 'Authority Park • 600 m', 'School • 650 m', 'SRS Hospital • 750 m'],
+    loanNote: 'Please confirm availability and payment terms before booking.',
+  },
+  {
+    id: 'ambika-apartment', slug: 'ambika-apartment', url: '/projects/ambika-apartment',
+    title: 'Ambika Apartment — 1 & 3 BHK', badge: '1 & 3 BHK',
+    approvalTag: 'Noida Sector 73 • Metro 1.5–2 km away',
+    type: 'Semi-finished apartments', corridor: 'noida73',
+    location: 'Noida Sector 73 • Metro 1.5–2 km away',
+    address: 'Ambika Apartment, Sector 73, Noida, Uttar Pradesh',
+    bhk: '1 & 3 BHK', area: '600 / 1,400 sq. ft.', price: '₹30 / ₹65 lakh',
+    furnishing: 'Semi-finished', downPayment: 'On enquiry',
+    categories: ['all', '1-bhk', '3-bhk', 'residential'],
+    cardImage: '/assets/ambika/floor-plan.png',
+    gallery: [{src: '/assets/ambika/floor-plan.png', alt: 'Ambika Apartment floor plan with a central 1 BHK and 3 BHK flats on either side'}],
+    floorPlanUrl: '/assets/ambika/floor-plan.png',
+    videos: [],
+    shortDesc: 'The 600 sq. ft. 1 BHK is ₹30 lakh and the 1,400 sq. ft. 3 BHK is ₹65 lakh. Both include a modular kitchen and wooden almirah.',
+    description: 'Ambika Apartment offers two semi-finished layouts in Noida Sector 73. The 600 sq. ft. 1 BHK is listed at ₹30 lakh and the 1,400 sq. ft. 3 BHK at ₹65 lakh. Both have false ceilings in every bedroom and the drawing room.',
+    pricingRows: [['1 BHK • 600 sq. ft.', '₹30 lakh'], ['3 BHK • 1,400 sq. ft.', '₹65 lakh']],
+    features: ['Modular kitchen', 'False ceilings in all bedrooms and the drawing room', 'Wooden almirah', 'LED lights and ceiling fans', 'Plastic paint', 'TV panel', '24-hour CCTV surveillance'],
+    nearby: ['Metro station • 1.5–2 km', 'Park • within 500 m', '4–5 schools • 500 m to 1 km, including DPS, Raghav Global School, Global Public School and Yadu Public School', 'Multi-speciality hospital • 1 km', '2–3 shopping malls • within 2 km'],
+    loanNote: 'Please confirm availability and payment terms for your preferred layout.',
   },
   {
     id: 'riverside-4bhk',
@@ -582,6 +679,22 @@ export const SHOWCASE_VIDEOS: ShowcaseVideo[] = [
     ],
   },
   {
+    id: 'vid-shoolin', propId: 'shoolin-home-3bhk', projectLoc: 'Noida Sector 73',
+    src: '/assets/shoolin/tour.mp4', poster: '/assets/shoolin/living.jpg',
+    thumbTitle: 'Shoolin Home • 3 BHK', thumbSub: '₹50–51 lakh • Sector 73',
+    tag: 'Noida Sector 73', title: 'Shoolin Home — 3 BHK walkthrough',
+    desc: 'See the living area, modular kitchen and bedrooms at Shoolin Home.',
+    bullets: ['1,300 sq. ft. • ₹50 lakh', '1,350 sq. ft. • ₹51 lakh', '24/7 security and CCTV', 'Metro station • 2 km'],
+  },
+  {
+    id: 'vid-grah-pravesh', propId: 'grah-pravesh', projectLoc: 'Noida Sector 73',
+    src: '/assets/grah-pravesh/tour.mp4', poster: '/assets/grah-pravesh/living.jpg',
+    thumbTitle: 'Grah Pravesh • 3 & 4 BHK', thumbSub: '₹64–75 lakh • Sector 73',
+    tag: 'Noida Sector 73', title: 'Grah Pravesh — Apartment walkthrough',
+    desc: 'Explore the living area, modular kitchen and rooms at Grah Pravesh near Sector 51 and 52 Metro.',
+    bullets: ['3 BHK • 1,400 sq. ft. • ₹64 lakh', '3 BHK • 1,500 sq. ft. • ₹65 lakh', '4 BHK • 1,700 sq. ft. • ₹75 lakh'],
+  },
+  {
     id: 'vid-sidh73', propId: 'sidh-apartment-4bhk',
     projectLoc: 'Noida Sector 73', src: '/assets/sidh73/tour.mp4',
     poster: '/assets/sidh73/3.jpg', thumbTitle: 'Sidh Apartment • 4 BHK',
@@ -657,7 +770,7 @@ export const LOCATION_GROUPS: LocationOption[] = [
     label: 'Noida Sector 110',
     subtitle: 'Ready-to-Move 2 BHK & 3 BHK Apartments (Open Registry)',
   },
-  { id: 'noida73', label: 'Noida Sector 73', subtitle: 'Sidh Apartment • Near Sector 51 & 52 Metro' },
+  { id: 'noida73', label: 'Noida Sector 73', subtitle: 'Ambika Apartment, Ashirwad Apartment, Grah Pravesh, Shoolin Home & Sidh Apartment' },
   {
     id: 'haridwar',
     label: 'Haridwar — NH-334 Riverside City',
@@ -824,7 +937,7 @@ export const sectorPrices = [
   { corridor: 'noida', bhk: 1, price: '₹30 lakh' },
 ].map(item => ({
   ...item,
-  label: `${item.bhk} BHK — Noida Sector ${item.corridor === 'noida73' ? '73' : '110'} (${item.price})`,
+  label: `${item.corridor === 'noida73' && item.bhk === 3 ? 'Other ' : ''}${item.bhk} BHK — Noida Sector ${item.corridor === 'noida73' ? '73' : '110'} (${item.price})`,
 }));
 
 export function priceOptions(corridor: string, category = 'all') {
@@ -832,6 +945,6 @@ export function priceOptions(corridor: string, category = 'all') {
     (category === 'all' || category === o.bhk + '-bhk'));
   if (!options.length) return '';
   return `<div style="display:flex;flex-wrap:wrap;gap:10px;margin:16px 0">
-    ${options.map(o => `<button type="button" class="cd-btn-outline" data-open-lead="${o.label}" aria-label="Enquire about ${o.label}">${o.bhk} BHK · ${o.price} ↗</button>`).join('')}
+    ${options.map(o => `<button type="button" class="cd-btn-outline" data-open-lead="${o.label}" aria-label="Enquire about ${o.label}">${o.label.startsWith('Other ') ? 'Other ' : ''}${o.bhk} BHK · ${o.price} ↗</button>`).join('')}
   </div>`;
 }
